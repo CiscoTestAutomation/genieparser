@@ -4,7 +4,7 @@ expected_output = {
          "switch_port_id":"1/1",
          "status":"DOWN",
          "loopback":"No",
-         "cable_length":"50cm",
+         "cable_length":"No cable",
          "neighbor":"NONE",
          "link_ok":"Yes",
          "sync_ok":"Yes",
