@@ -9260,7 +9260,7 @@ class ShowSwitchStackPortsDetail(ShowSwitchStackPortsDetailSchema):
         p1 = re.compile(r'^(?P<switch_port_id>\S+) is (?P<status>\S+) Loopback (?P<loopback>\S+)$')
 
         # Cable Length 50cm     Neighbor NONE
-        p2 = re.compile(r'^Cable Length (?P<cable_length>.+?)\s+Neighbor (?P<neighbor>\S+)$')
+        p2 = re.compile(r'^Cable Length\s+(?P<cable_length>\S.*?)\s+Neighbor\s+(?P<neighbor>\S+)$')
 
         # Link Ok Yes Sync Ok Yes Link Active No
         p3 = re.compile(r'^Link Ok (?P<link_ok>\S+) Sync Ok (?P<sync_ok>\S+) Link Active (?P<link_active>\S+)$')
