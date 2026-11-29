@@ -1179,9 +1179,9 @@ class ShowVlanBrief(ShowVlanBriefSchema):
             output = self.device.execute(self.cli_command)
 
         # 10   VLAN0010                         active
-        p1 = re.compile(r"^(?P<vlan>[0-9]+)+\s+(?P<vlan_name>[\w\-]+)+\s+(?P<vlan_status>[a-zA-Z\/\s]+)$")
+        p1 = re.compile(r"^(?P<vlan>[0-9]+)\s+(?P<vlan_name>[\w:-]+)\s+(?P<vlan_status>[a-zA-Z\/\s]+)$")
         # 666  VLAN0666                         active    Te1/1/6, Te1/1/7
-        p2 = re.compile(r"^(?P<vlan>[0-9]+)+\s+(?P<vlan_name>[\w\-]+)+\s+(?P<vlan_status>[a-zA-Z\/]+)\s+(?P<vlan_port>[a-zA-Z0-9\,\/\ ]+)$")
+        p2 = re.compile(r"^(?P<vlan>[0-9]+)\s+(?P<vlan_name>[\w:-]+)\s+(?P<vlan_status>[a-zA-Z\/]+)\s+(?P<vlan_port>[a-zA-Z0-9\,\/\ ]+)$")
 
         ret_dict = {}
         for line in output.splitlines():

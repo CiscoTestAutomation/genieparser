@@ -1,0 +1,5 @@
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+10   default                          active
+20   WEST:VOICE                       active
+30   EAST:DATA                        active    Gi1/0/1, Gi1/0/2
