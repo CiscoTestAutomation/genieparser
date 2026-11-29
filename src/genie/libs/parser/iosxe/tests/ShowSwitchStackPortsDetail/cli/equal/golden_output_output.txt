@@ -1,5 +1,5 @@
 1/1 is DOWN Loopback No
-Cable Length 50cm     Neighbor NONE
+Cable Length   No cable     Neighbor   NONE
 Link Ok Yes Sync Ok Yes Link Active No
 Changes to LinkOK 0
 Five minute input rate  0 bytes/sec
