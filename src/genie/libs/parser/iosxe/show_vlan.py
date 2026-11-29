@@ -1205,12 +1205,7 @@ class ShowVlanBrief(ShowVlanBriefSchema):
                 vlan['vlan_status'] = dict_val['vlan_status'].replace(' ','')
                 vlan_port = dict_val['vlan_port']
                 if not vlan_port == ' ':
-                    my_list = list(vlan_port.split())
-                    for port in range(len(my_list)):
-                        if isinstance(my_list[port], str) and ',' in my_list[port]:
-                            my_list[port] = my_list[port].replace(',', '')
-                    dict_val['vlan_port'] = my_list
-                    vlan['vlan_port'] = dict_val['vlan_port']
+                    vlan['vlan_port'] = vlan_port.replace(',', ' ').split()
                 continue   
 
         return ret_dict
