@@ -49,4 +49,3 @@ for line in out.splitlines():
     if m:
         stats.update({'rxversion': int(m.groupdict()['rxversion'])})
         stats.update({'lastrxsrcmac': m.groupdict()['lastrxsrcmac']})
-print(dict)
