@@ -276,9 +276,10 @@ class ShowAccessLists(ShowAccessListsSchema):
         # 10 deny   10.4.1.2 log (18 matches)
         p_ip_acl_standard = re.compile(r'^(?P<seq>\d+)? '
                                        r'?(?P<actions_forwarding>permit|deny) '
-                                       r'+(?P<src>[\d\.]+|any)( (?P<log>log))?(?:, +wildcard '
-                                       r'+bits +(?P<wildcard_bits>any|\S+))'
-                                       r'?(?: +\((?P<matched_packets>\d+|\S+)+ matches\))?$')
+                                       r'+(?P<src>[\d\.]+|any)(?: (?P<log_before>log))?'
+                                       r'(?:, +wildcard +bits +(?P<wildcard_bits>any|\S+))?'
+                                       r'(?: (?P<log_after>log))?'
+                                       r'(?: +\((?P<matched_packets>\d+|\S+)+ matches\))?$')
 
         # 10 permit ip host 10.3.3.3 host 10.5.5.34
         # 20 permit icmp any any
@@ -348,6 +349,12 @@ class ShowAccessLists(ShowAccessListsSchema):
         p_mac_acl = re.compile(
             r'^(?P<actions_forwarding>(deny|permit)) +(?P<src>(host *)?[\w\.]+) '
             r'+(?P<dst>(host *)?[\w\.]+)( *(?P<left>.*))?$')
+
+        # Role-based ACL ACEs can omit source/destination fields entirely.
+        # Example: 10 permit icmp (5 matches)
+        p_role_based_acl = re.compile(
+            r'^(?P<seq>\d+) +(?P<actions_forwarding>permit|deny) +'
+            r'(?P<protocol>\w+)(?: +\((?P<matched_packets>\d+) matches\))?$')
             
         # 70 permit ip object-group grt-interface-nets object-group grt-interface-nets
         # 90 permit esp object-group vpn-endpoints-dummydpd host 10.4.1.1 (14 matches)
@@ -364,6 +371,7 @@ class ShowAccessLists(ShowAccessListsSchema):
             r'+(?P<dst_port>(?:\S?)+))?(?: +(?P<msg_type>ttl-exceeded|unreachable|packet-too-big|echo-reply|echo|'
             r'router-advertisement|mld-query+))?(?P<left>.+)?$')
 
+        acl_dict = {}
         for line in out.splitlines():
             line = line.strip()
 
@@ -400,6 +408,26 @@ class ShowAccessLists(ShowAccessListsSchema):
                 acl_dict['acl_type'] = group['acl_type'].lower()
                 acl_dict.setdefault('per_user', True) if group['per_user'] else None
                 continue
+
+            if acl_dict.get('acl_type') == 'role-based':
+                # Match role-based ACEs: sequence, action, protocol, and optional hit count.
+                m_role = p_role_based_acl.match(line)
+                # Preserve the established ACL parsing for role-based ACEs
+                # that already match the general IPv4 ACE pattern.
+                if m_role and not p_ip_acl.match(line):
+                    group = m_role.groupdict()
+                    seq_dict = acl_dict.setdefault('aces', {}).setdefault(
+                        group['seq'], {})
+                    seq_dict['name'] = group['seq']
+                    seq_dict.setdefault('actions', {}).setdefault(
+                        'forwarding', group['actions_forwarding'])
+                    seq_dict.setdefault('matches', {}).setdefault(
+                        'l3', {}).setdefault('ipv4', {}).setdefault(
+                            'protocol', group['protocol'])
+                    if group['matched_packets'] is not None:
+                        seq_dict.setdefault('statistics', {}).update(
+                            {'matched_packets': group['matched_packets']})
+                    continue
 
             # permit 172.20.10.10
             # 10 permit 10.2.0.0, wildcard bits 0.0.255.255
@@ -455,7 +483,7 @@ class ShowAccessLists(ShowAccessListsSchema):
 
                 # Optional keys
                 # actions
-                log = group['log']
+                log = group['log_before'] or group['log_after']
                 seq_dict.setdefault('actions', {}) \
                     .setdefault('forwarding', actions_forwarding)
 

@@ -1,0 +1,37 @@
+ACL Tree Root 0x00005e527cc92c60
+  ACL Proto: IPV4
+  ACL ID: 2
+  CGID: acl-cg:2
+  Number of Aces: 1
+  Number of  Hardware Instances: 1
+    ACL Instances Shared:
+    QFP Number Shared: 0
+    Reference Count Shared: 10
+    SBS Handle Shared 0x00005e527ea78c10
+    FM Handle Shared: 3
+    Lookup Info W0 0x10003
+    Lookup Information W1: 543809
+    Lookup Info W1 0x84c41
+      ACE Class ID: 1
+      ACE Action: 1
+      ACE Action Log: 0
+      ACE Action Dynamic: 0
+      ACE Action Idle Timeout: 0
+  ACL Proto: IPV6
+  ACL ID: 3
+  CGID: acl-cg:3
+  Number of Aces: 1
+  Number of  Hardware Instances: 1
+    ACL Instances Shared:
+    QFP Number Shared: 0
+    Reference Count Shared: 10
+    SBS Handle Shared 0x00005e527cdd4c80
+    FM Handle Shared: 4
+    Lookup Info W0 0x10004
+    Lookup Information W1: 45124673
+    Lookup Info W1 0x2b08c41
+      ACE Class ID: 1
+      ACE Action: 1
+      ACE Action Log: 0
+      ACE Action Dynamic: 0
+      ACE Action Idle Timeout: 0

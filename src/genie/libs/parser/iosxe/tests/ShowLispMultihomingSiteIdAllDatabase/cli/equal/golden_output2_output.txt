@@ -1,0 +1,10 @@
+router#show lisp multihoming site-id * database
+L2-xTRs-00064, locator-set l2mh-loc-set-100, auto-discover-rlocs
+  Uptime: 1d06h, Last-change: 02:17:22
+  Domain-ID: local
+  L2 Multihoming Site ID: 100
+  Service-Insertion: N/A
+  Locator                  Pri/Wgt  Source     State
+  2001:db8:100:11::11       10/10   cfg-intf   site-self, reachable
+  2001:db8:100:22::22       10/10   auto-disc  site-other, unknown
+router#

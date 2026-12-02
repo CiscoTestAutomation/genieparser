@@ -1,0 +1,6 @@
+Slot 1 dpu 1 dpctl show flow --summary
+
+Please wait while flows are being fetched...
+P4 active policy ID : 2
+___________________________________________________________________________________________________________________________________________________________
+No. of flow records : 156

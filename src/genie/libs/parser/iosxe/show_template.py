@@ -186,6 +186,9 @@ class ShowTemplateBrief(ShowTemplateBriefSchema):
         if output is None:
             output = self.device.execute(self.cli_command)
 
+        if not output.strip():
+            return {}
+
         # Interface Templates
         # Service Templates
         p1 = re.compile(r'^(?P<template_type>(Interface|Service))\s+Templates$')
@@ -253,6 +256,9 @@ class ShowTemplateTemplate(ShowTemplateTemplateSchema):
             cmd = self.cli_command.format(template=template)
             output = self.device.execute(cmd)
 
+        if not output.strip():
+            return {}
+
         ret_dict = {}
 
         # Template                                         Class      Type
@@ -316,6 +322,9 @@ class ShowTemplateInterfaceBindingTarget(ShowTemplateInterfaceBindingTargetSchem
     def cli(self, interface, output=None):
         if output is None:
             output = self.device.execute(self.cli_command.format(interface=interface))
+
+        if not output.strip():
+            return {}
 
         # Interface: Gi1/0/1
         p1 = re.compile(r'^Interface:\s+(?P<interface>\S+)$')

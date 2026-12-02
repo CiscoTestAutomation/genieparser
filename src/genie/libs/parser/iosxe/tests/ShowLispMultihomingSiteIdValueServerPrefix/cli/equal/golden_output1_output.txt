@@ -1,0 +1,49 @@
+LISP Site Registration Information
+
+Site name: site_uci
+Allowed configured locators: any
+Requested EID-prefix:
+
+  EID-prefix: L2-xTRs-00064 instance-id 16777214
+    First registered:     4d08h
+    Last registered:      00:18:08
+    Routing table tag:    0
+    Origin:               Dynamic, more specific of all-named-services
+    Merge active:         Yes
+    Proxy reply:          Yes
+    Skip Publication:     No
+    Force Withdraw:       No
+    TTL:                  1d00h
+    State:                complete
+    Extranet IID:         Unspecified
+    Registration errors:
+      Authentication failures:   0
+      Allowed locators mismatch: 0
+    ETR 2001:100:11:11::11.34630
+      last registered 00:18:08, proxy-reply, map-notify
+      TTL 1d00h, merge, hash-function sha1
+      state complete, no security-capability
+      nonce 0x418BF025-0xE6FE5DC2
+      xTR-ID 0x0F25BB34-0x199734E1-0x43B1A4EC-0xA76D1A88
+      site-ID unspecified
+      Domain-ID 3185129776
+      Multihoming-ID 14640
+      sourced by reliable transport
+      Locator             Local  State      Pri/Wgt  Scope       RDP
+      2001:100:11:11::11  yes    up          10/10   IPv6 none   [-]
+    ETR 2001:100:22:22::22.33043
+      last registered 00:18:08, proxy-reply, map-notify
+      TTL 1d00h, merge, hash-function sha1
+      state complete, no security-capability
+      nonce 0x64DF7D54-0xD7F9B88E
+      xTR-ID 0xA7035F3A-0xEE5F14C8-0x8E38D123-0xFFC81561
+      site-ID unspecified
+      Domain-ID 3185129776
+      Multihoming-ID unspecified
+      sourced by reliable transport
+      Locator             Local  State      Pri/Wgt  Scope       RDP
+      2001:100:22:22::22  yes    up          10/10   IPv6 none   [-]
+    Merged locators
+      Locator             Local  State      Pri/Wgt  Scope        Registering ETR           RDP
+      2001:100:11:11::11  yes    up          10/10   IPv6 none    2001:100:11:11::11.34630  [-]
+      2001:100:22:22::22  yes    up          10/10   IPv6 none    2001:100:22:22::22.33043  [-]

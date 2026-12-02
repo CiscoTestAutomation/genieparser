@@ -1,0 +1,3 @@
+show crypto eli
+CryptoEngine IOSXE-ESG(9) details: state = Active
+IPSec-Session : 4 active, 16000 max, 0 failed, 4 created

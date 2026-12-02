@@ -1,0 +1,23 @@
+=== IMAP AIC ucode info ===
+Total packets parsed:
+   request: 54
+   response: 54
+
+Total packets policy-inspected:
+   request: 54
+
+Memory management:
+   scb - alloc 18, free 18, low mem req 0, alloc fail 0
+
+Reset session:
+   CLI match: 0
+   no imap engine: 0
+   dirty-bit - new session: 0, exist session: 0, after parse: 0, after match: 0
+
+Drop packets info:
+   no regex table: 0
+   fragmanted packet: 0
+   command pending: 0
+
+Abort inspection info:
+   policy not-exist: 0

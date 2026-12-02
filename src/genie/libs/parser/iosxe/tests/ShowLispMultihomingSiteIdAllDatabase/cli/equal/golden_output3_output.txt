@@ -1,0 +1,13 @@
+show lisp multihoming site-id * database
+LISP ETR DN Mapping Database for LISP 0 EID-table N/A (IID 16777214), LSBs: 0x3
+Entries total 1, no-route 0, inactive 0, do-not-register 0
+
+L2-xTRs-00064, locator-set l2mh-loc-set-100, auto-discover-rlocs
+  Uptime: 00:02:53, Last-change: 00:01:49
+  Domain-ID: local
+  L2 Multihoming Site ID: 100
+  Service-Insertion: N/A
+  Locator       Pri/Wgt  Source     State
+  100.11.11.11   10/50   cfg-intf   site-self, reachable
+  100.22.22.22   10/50   auto-disc  site-other, unknown
+iolxtr11#

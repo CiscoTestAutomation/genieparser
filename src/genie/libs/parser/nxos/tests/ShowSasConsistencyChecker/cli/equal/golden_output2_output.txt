@@ -1,0 +1,1398 @@
+show consistency-checker service-acceleration vlan 2001-2031
+
+
+=========================================
+PROCESSING VLAN CONSISTENCY CHECK REQUEST
+=========================================
+
+VLAN '2001' is configured in Service-acceleration
+Executing Service-acceleration consistency check for VLAN '2001'
+
+****************************************
+SERVICE-ACCELERATION CONFIG CONSISTENCY
+****************************************
+ SUCCESS: Firewall admin state is in-service.
+
+
+****************************************
+SAS MODULE AFFINITY CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2001' is configured with dynamic module affinity (0)
+
+ SUCCESS: Module affinity matches for VLAN '2001' - Configured: 0, Programmed: 1-2
+
+
+****************************************
+SAS OPERATIONAL CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2001' operational state 'forwarding ready' is consistent with admin state 'in-service'
+
+
+****************************************
+SAS VLAN ACCESS MAP CONSISTENCY
+****************************************
+ SUCCESS: VLAN access map '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2001'
+
+
+****************************************
+SAS VLAN FILTER CONSISTENCY
+****************************************
+ SUCCESS: VLAN filter '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2001'
+
+
+****************************************
+SAS VLAN TCAM REDIRECT CONSISTENCY
+****************************************
+ SUCCESS: ACL: Vlan 2001 has 2 redirect rule(s)
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-1(__epbr_dpu_inside___dpu_all_dpu_vlan_redir) on vlan 2001 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ip_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ipv6_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: L2 Pass 2 ACL (Service-Port-Channel512) has 2 redirect rule(s)
+
+VLAN '2002' is configured in Service-acceleration
+Executing Service-acceleration consistency check for VLAN '2002'
+
+****************************************
+SERVICE-ACCELERATION CONFIG CONSISTENCY
+****************************************
+ SUCCESS: Firewall admin state is in-service.
+
+
+****************************************
+SAS MODULE AFFINITY CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2002' is configured with dynamic module affinity (0)
+
+ SUCCESS: Module affinity matches for VLAN '2002' - Configured: 0, Programmed: 1-2
+
+
+****************************************
+SAS OPERATIONAL CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2002' operational state 'forwarding ready' is consistent with admin state 'in-service'
+
+
+****************************************
+SAS VLAN ACCESS MAP CONSISTENCY
+****************************************
+ SUCCESS: VLAN access map '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2002'
+
+
+****************************************
+SAS VLAN FILTER CONSISTENCY
+****************************************
+ SUCCESS: VLAN filter '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2002'
+
+
+****************************************
+SAS VLAN TCAM REDIRECT CONSISTENCY
+****************************************
+ SUCCESS: ACL: Vlan 2002 has 2 redirect rule(s)
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-1(__epbr_dpu_inside___dpu_all_dpu_vlan_redir) on vlan 2002 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ip_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ipv6_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: L2 Pass 2 ACL (Service-Port-Channel512) has 2 redirect rule(s)
+
+VLAN '2003' is configured in Service-acceleration
+Executing Service-acceleration consistency check for VLAN '2003'
+
+****************************************
+SERVICE-ACCELERATION CONFIG CONSISTENCY
+****************************************
+ SUCCESS: Firewall admin state is in-service.
+
+
+****************************************
+SAS MODULE AFFINITY CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2003' is configured with dynamic module affinity (0)
+
+ SUCCESS: Module affinity matches for VLAN '2003' - Configured: 0, Programmed: 1-2
+
+
+****************************************
+SAS OPERATIONAL CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2003' operational state 'forwarding ready' is consistent with admin state 'in-service'
+
+
+****************************************
+SAS VLAN ACCESS MAP CONSISTENCY
+****************************************
+ SUCCESS: VLAN access map '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2003'
+
+
+****************************************
+SAS VLAN FILTER CONSISTENCY
+****************************************
+ SUCCESS: VLAN filter '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2003'
+
+
+****************************************
+SAS VLAN TCAM REDIRECT CONSISTENCY
+****************************************
+ SUCCESS: ACL: Vlan 2003 has 2 redirect rule(s)
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-1(__epbr_dpu_inside___dpu_all_dpu_vlan_redir) on vlan 2003 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ip_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ipv6_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: L2 Pass 2 ACL (Service-Port-Channel512) has 2 redirect rule(s)
+
+VLAN '2004' is configured in Service-acceleration
+Executing Service-acceleration consistency check for VLAN '2004'
+
+****************************************
+SERVICE-ACCELERATION CONFIG CONSISTENCY
+****************************************
+ SUCCESS: Firewall admin state is in-service.
+
+
+****************************************
+SAS MODULE AFFINITY CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2004' is configured with dynamic module affinity (0)
+
+ SUCCESS: Module affinity matches for VLAN '2004' - Configured: 0, Programmed: 1-2
+
+
+****************************************
+SAS OPERATIONAL CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2004' operational state 'forwarding ready' is consistent with admin state 'in-service'
+
+
+****************************************
+SAS VLAN ACCESS MAP CONSISTENCY
+****************************************
+ SUCCESS: VLAN access map '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2004'
+
+
+****************************************
+SAS VLAN FILTER CONSISTENCY
+****************************************
+ SUCCESS: VLAN filter '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2004'
+
+
+****************************************
+SAS VLAN TCAM REDIRECT CONSISTENCY
+****************************************
+ SUCCESS: ACL: Vlan 2004 has 2 redirect rule(s)
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-1(__epbr_dpu_inside___dpu_all_dpu_vlan_redir) on vlan 2004 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ip_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ipv6_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: L2 Pass 2 ACL (Service-Port-Channel512) has 2 redirect rule(s)
+
+VLAN '2005' is configured in Service-acceleration
+Executing Service-acceleration consistency check for VLAN '2005'
+
+****************************************
+SERVICE-ACCELERATION CONFIG CONSISTENCY
+****************************************
+ SUCCESS: Firewall admin state is in-service.
+
+
+****************************************
+SAS MODULE AFFINITY CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2005' is configured with dynamic module affinity (0)
+
+ SUCCESS: Module affinity matches for VLAN '2005' - Configured: 0, Programmed: 1-2
+
+
+****************************************
+SAS OPERATIONAL CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2005' operational state 'forwarding ready' is consistent with admin state 'in-service'
+
+
+****************************************
+SAS VLAN ACCESS MAP CONSISTENCY
+****************************************
+ SUCCESS: VLAN access map '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2005'
+
+
+****************************************
+SAS VLAN FILTER CONSISTENCY
+****************************************
+ SUCCESS: VLAN filter '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2005'
+
+
+****************************************
+SAS VLAN TCAM REDIRECT CONSISTENCY
+****************************************
+ SUCCESS: ACL: Vlan 2005 has 2 redirect rule(s)
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-1(__epbr_dpu_inside___dpu_all_dpu_vlan_redir) on vlan 2005 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ip_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ipv6_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: L2 Pass 2 ACL (Service-Port-Channel512) has 2 redirect rule(s)
+
+VLAN '2006' is configured in Service-acceleration
+Executing Service-acceleration consistency check for VLAN '2006'
+
+****************************************
+SERVICE-ACCELERATION CONFIG CONSISTENCY
+****************************************
+ SUCCESS: Firewall admin state is in-service.
+
+
+****************************************
+SAS MODULE AFFINITY CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2006' is configured with dynamic module affinity (0)
+
+ SUCCESS: Module affinity matches for VLAN '2006' - Configured: 0, Programmed: 1-2
+
+
+****************************************
+SAS OPERATIONAL CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2006' operational state 'forwarding ready' is consistent with admin state 'in-service'
+
+
+****************************************
+SAS VLAN ACCESS MAP CONSISTENCY
+****************************************
+ SUCCESS: VLAN access map '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2006'
+
+
+****************************************
+SAS VLAN FILTER CONSISTENCY
+****************************************
+ SUCCESS: VLAN filter '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2006'
+
+
+****************************************
+SAS VLAN TCAM REDIRECT CONSISTENCY
+****************************************
+ SUCCESS: ACL: Vlan 2006 has 2 redirect rule(s)
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-1(__epbr_dpu_inside___dpu_all_dpu_vlan_redir) on vlan 2006 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ip_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ipv6_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: L2 Pass 2 ACL (Service-Port-Channel512) has 2 redirect rule(s)
+
+VLAN '2007' is configured in Service-acceleration
+Executing Service-acceleration consistency check for VLAN '2007'
+
+****************************************
+SERVICE-ACCELERATION CONFIG CONSISTENCY
+****************************************
+ SUCCESS: Firewall admin state is in-service.
+
+
+****************************************
+SAS MODULE AFFINITY CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2007' is configured with dynamic module affinity (0)
+
+ SUCCESS: Module affinity matches for VLAN '2007' - Configured: 0, Programmed: 1-2
+
+
+****************************************
+SAS OPERATIONAL CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2007' operational state 'forwarding ready' is consistent with admin state 'in-service'
+
+
+****************************************
+SAS VLAN ACCESS MAP CONSISTENCY
+****************************************
+ SUCCESS: VLAN access map '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2007'
+
+
+****************************************
+SAS VLAN FILTER CONSISTENCY
+****************************************
+ SUCCESS: VLAN filter '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2007'
+
+
+****************************************
+SAS VLAN TCAM REDIRECT CONSISTENCY
+****************************************
+ SUCCESS: ACL: Vlan 2007 has 2 redirect rule(s)
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-1(__epbr_dpu_inside___dpu_all_dpu_vlan_redir) on vlan 2007 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ip_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ipv6_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: L2 Pass 2 ACL (Service-Port-Channel512) has 2 redirect rule(s)
+
+VLAN '2008' is configured in Service-acceleration
+Executing Service-acceleration consistency check for VLAN '2008'
+
+****************************************
+SERVICE-ACCELERATION CONFIG CONSISTENCY
+****************************************
+ SUCCESS: Firewall admin state is in-service.
+
+
+****************************************
+SAS MODULE AFFINITY CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2008' is configured with dynamic module affinity (0)
+
+ SUCCESS: Module affinity matches for VLAN '2008' - Configured: 0, Programmed: 1-2
+
+
+****************************************
+SAS OPERATIONAL CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2008' operational state 'forwarding ready' is consistent with admin state 'in-service'
+
+
+****************************************
+SAS VLAN ACCESS MAP CONSISTENCY
+****************************************
+ SUCCESS: VLAN access map '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2008'
+
+
+****************************************
+SAS VLAN FILTER CONSISTENCY
+****************************************
+ SUCCESS: VLAN filter '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2008'
+
+
+****************************************
+SAS VLAN TCAM REDIRECT CONSISTENCY
+****************************************
+ SUCCESS: ACL: Vlan 2008 has 2 redirect rule(s)
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-1(__epbr_dpu_inside___dpu_all_dpu_vlan_redir) on vlan 2008 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ip_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ipv6_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: L2 Pass 2 ACL (Service-Port-Channel512) has 2 redirect rule(s)
+
+VLAN '2009' is configured in Service-acceleration
+Executing Service-acceleration consistency check for VLAN '2009'
+
+****************************************
+SERVICE-ACCELERATION CONFIG CONSISTENCY
+****************************************
+ SUCCESS: Firewall admin state is in-service.
+
+
+****************************************
+SAS MODULE AFFINITY CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2009' is configured with dynamic module affinity (0)
+
+ SUCCESS: Module affinity matches for VLAN '2009' - Configured: 0, Programmed: 1-2
+
+
+****************************************
+SAS OPERATIONAL CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2009' operational state 'forwarding ready' is consistent with admin state 'in-service'
+
+
+****************************************
+SAS VLAN ACCESS MAP CONSISTENCY
+****************************************
+ SUCCESS: VLAN access map '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2009'
+
+
+****************************************
+SAS VLAN FILTER CONSISTENCY
+****************************************
+ SUCCESS: VLAN filter '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2009'
+
+
+****************************************
+SAS VLAN TCAM REDIRECT CONSISTENCY
+****************************************
+ SUCCESS: ACL: Vlan 2009 has 2 redirect rule(s)
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-1(__epbr_dpu_inside___dpu_all_dpu_vlan_redir) on vlan 2009 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ip_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ipv6_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: L2 Pass 2 ACL (Service-Port-Channel512) has 2 redirect rule(s)
+
+VLAN '2010' is configured in Service-acceleration
+Executing Service-acceleration consistency check for VLAN '2010'
+
+****************************************
+SERVICE-ACCELERATION CONFIG CONSISTENCY
+****************************************
+ SUCCESS: Firewall admin state is in-service.
+
+
+****************************************
+SAS MODULE AFFINITY CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2010' is configured with dynamic module affinity (0)
+
+ SUCCESS: Module affinity matches for VLAN '2010' - Configured: 0, Programmed: 1-2
+
+
+****************************************
+SAS OPERATIONAL CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2010' operational state 'forwarding ready' is consistent with admin state 'in-service'
+
+
+****************************************
+SAS VLAN ACCESS MAP CONSISTENCY
+****************************************
+ SUCCESS: VLAN access map '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2010'
+
+
+****************************************
+SAS VLAN FILTER CONSISTENCY
+****************************************
+ SUCCESS: VLAN filter '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2010'
+
+
+****************************************
+SAS VLAN TCAM REDIRECT CONSISTENCY
+****************************************
+ SUCCESS: ACL: Vlan 2010 has 2 redirect rule(s)
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-1(__epbr_dpu_inside___dpu_all_dpu_vlan_redir) on vlan 2010 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ip_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ipv6_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: L2 Pass 2 ACL (Service-Port-Channel512) has 2 redirect rule(s)
+
+VLAN '2011' is configured in Service-acceleration
+Executing Service-acceleration consistency check for VLAN '2011'
+
+****************************************
+SERVICE-ACCELERATION CONFIG CONSISTENCY
+****************************************
+ SUCCESS: Firewall admin state is in-service.
+
+
+****************************************
+SAS MODULE AFFINITY CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2011' is configured with dynamic module affinity (0)
+
+ SUCCESS: Module affinity matches for VLAN '2011' - Configured: 0, Programmed: 1-2
+
+
+****************************************
+SAS OPERATIONAL CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2011' operational state 'forwarding ready' is consistent with admin state 'in-service'
+
+
+****************************************
+SAS VLAN ACCESS MAP CONSISTENCY
+****************************************
+ SUCCESS: VLAN access map '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2011'
+
+
+****************************************
+SAS VLAN FILTER CONSISTENCY
+****************************************
+ SUCCESS: VLAN filter '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2011'
+
+
+****************************************
+SAS VLAN TCAM REDIRECT CONSISTENCY
+****************************************
+ SUCCESS: ACL: Vlan 2011 has 2 redirect rule(s)
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-1(__epbr_dpu_inside___dpu_all_dpu_vlan_redir) on vlan 2011 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ip_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ipv6_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: L2 Pass 2 ACL (Service-Port-Channel512) has 2 redirect rule(s)
+
+VLAN '2012' is configured in Service-acceleration
+Executing Service-acceleration consistency check for VLAN '2012'
+
+****************************************
+SERVICE-ACCELERATION CONFIG CONSISTENCY
+****************************************
+ SUCCESS: Firewall admin state is in-service.
+
+
+****************************************
+SAS MODULE AFFINITY CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2012' is configured with dynamic module affinity (0)
+
+ SUCCESS: Module affinity matches for VLAN '2012' - Configured: 0, Programmed: 1-2
+
+
+****************************************
+SAS OPERATIONAL CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2012' operational state 'forwarding ready' is consistent with admin state 'in-service'
+
+
+****************************************
+SAS VLAN ACCESS MAP CONSISTENCY
+****************************************
+ SUCCESS: VLAN access map '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2012'
+
+
+****************************************
+SAS VLAN FILTER CONSISTENCY
+****************************************
+ SUCCESS: VLAN filter '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2012'
+
+
+****************************************
+SAS VLAN TCAM REDIRECT CONSISTENCY
+****************************************
+ SUCCESS: ACL: Vlan 2012 has 2 redirect rule(s)
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-1(__epbr_dpu_inside___dpu_all_dpu_vlan_redir) on vlan 2012 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ip_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ipv6_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: L2 Pass 2 ACL (Service-Port-Channel512) has 2 redirect rule(s)
+
+VLAN '2013' is configured in Service-acceleration
+Executing Service-acceleration consistency check for VLAN '2013'
+
+****************************************
+SERVICE-ACCELERATION CONFIG CONSISTENCY
+****************************************
+ SUCCESS: Firewall admin state is in-service.
+
+
+****************************************
+SAS MODULE AFFINITY CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2013' is configured with dynamic module affinity (0)
+
+ SUCCESS: Module affinity matches for VLAN '2013' - Configured: 0, Programmed: 1-2
+
+
+****************************************
+SAS OPERATIONAL CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2013' operational state 'forwarding ready' is consistent with admin state 'in-service'
+
+
+****************************************
+SAS VLAN ACCESS MAP CONSISTENCY
+****************************************
+ SUCCESS: VLAN access map '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2013'
+
+
+****************************************
+SAS VLAN FILTER CONSISTENCY
+****************************************
+ SUCCESS: VLAN filter '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2013'
+
+
+****************************************
+SAS VLAN TCAM REDIRECT CONSISTENCY
+****************************************
+ SUCCESS: ACL: Vlan 2013 has 2 redirect rule(s)
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-1(__epbr_dpu_inside___dpu_all_dpu_vlan_redir) on vlan 2013 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ip_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ipv6_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: L2 Pass 2 ACL (Service-Port-Channel512) has 2 redirect rule(s)
+
+VLAN '2014' is configured in Service-acceleration
+Executing Service-acceleration consistency check for VLAN '2014'
+
+****************************************
+SERVICE-ACCELERATION CONFIG CONSISTENCY
+****************************************
+ SUCCESS: Firewall admin state is in-service.
+
+
+****************************************
+SAS MODULE AFFINITY CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2014' is configured with dynamic module affinity (0)
+
+ SUCCESS: Module affinity matches for VLAN '2014' - Configured: 0, Programmed: 1-2
+
+
+****************************************
+SAS OPERATIONAL CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2014' operational state 'forwarding ready' is consistent with admin state 'in-service'
+
+
+****************************************
+SAS VLAN ACCESS MAP CONSISTENCY
+****************************************
+ SUCCESS: VLAN access map '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2014'
+
+
+****************************************
+SAS VLAN FILTER CONSISTENCY
+****************************************
+ SUCCESS: VLAN filter '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2014'
+
+
+****************************************
+SAS VLAN TCAM REDIRECT CONSISTENCY
+****************************************
+ SUCCESS: ACL: Vlan 2014 has 2 redirect rule(s)
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-1(__epbr_dpu_inside___dpu_all_dpu_vlan_redir) on vlan 2014 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ip_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ipv6_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: L2 Pass 2 ACL (Service-Port-Channel512) has 2 redirect rule(s)
+
+VLAN '2015' is configured in Service-acceleration
+Executing Service-acceleration consistency check for VLAN '2015'
+
+****************************************
+SERVICE-ACCELERATION CONFIG CONSISTENCY
+****************************************
+ SUCCESS: Firewall admin state is in-service.
+
+
+****************************************
+SAS MODULE AFFINITY CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2015' is configured with dynamic module affinity (0)
+
+ SUCCESS: Module affinity matches for VLAN '2015' - Configured: 0, Programmed: 1-2
+
+
+****************************************
+SAS OPERATIONAL CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2015' operational state 'forwarding ready' is consistent with admin state 'in-service'
+
+
+****************************************
+SAS VLAN ACCESS MAP CONSISTENCY
+****************************************
+ SUCCESS: VLAN access map '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2015'
+
+
+****************************************
+SAS VLAN FILTER CONSISTENCY
+****************************************
+ SUCCESS: VLAN filter '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2015'
+
+
+****************************************
+SAS VLAN TCAM REDIRECT CONSISTENCY
+****************************************
+ SUCCESS: ACL: Vlan 2015 has 2 redirect rule(s)
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-1(__epbr_dpu_inside___dpu_all_dpu_vlan_redir) on vlan 2015 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ip_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ipv6_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: L2 Pass 2 ACL (Service-Port-Channel512) has 2 redirect rule(s)
+
+VLAN '2016' is configured in Service-acceleration
+Executing Service-acceleration consistency check for VLAN '2016'
+
+****************************************
+SERVICE-ACCELERATION CONFIG CONSISTENCY
+****************************************
+ SUCCESS: Firewall admin state is in-service.
+
+
+****************************************
+SAS MODULE AFFINITY CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2016' is configured with dynamic module affinity (0)
+
+ SUCCESS: Module affinity matches for VLAN '2016' - Configured: 0, Programmed: 1-2
+
+
+****************************************
+SAS OPERATIONAL CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2016' operational state 'forwarding ready' is consistent with admin state 'in-service'
+
+
+****************************************
+SAS VLAN ACCESS MAP CONSISTENCY
+****************************************
+ SUCCESS: VLAN access map '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2016'
+
+
+****************************************
+SAS VLAN FILTER CONSISTENCY
+****************************************
+ SUCCESS: VLAN filter '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2016'
+
+
+****************************************
+SAS VLAN TCAM REDIRECT CONSISTENCY
+****************************************
+ SUCCESS: ACL: Vlan 2016 has 2 redirect rule(s)
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-1(__epbr_dpu_inside___dpu_all_dpu_vlan_redir) on vlan 2016 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ip_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ipv6_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: L2 Pass 2 ACL (Service-Port-Channel512) has 2 redirect rule(s)
+
+VLAN '2017' is configured in Service-acceleration
+Executing Service-acceleration consistency check for VLAN '2017'
+
+****************************************
+SERVICE-ACCELERATION CONFIG CONSISTENCY
+****************************************
+ SUCCESS: Firewall admin state is in-service.
+
+
+****************************************
+SAS MODULE AFFINITY CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2017' is configured with dynamic module affinity (0)
+
+ SUCCESS: Module affinity matches for VLAN '2017' - Configured: 0, Programmed: 1-2
+
+
+****************************************
+SAS OPERATIONAL CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2017' operational state 'forwarding ready' is consistent with admin state 'in-service'
+
+
+****************************************
+SAS VLAN ACCESS MAP CONSISTENCY
+****************************************
+ SUCCESS: VLAN access map '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2017'
+
+
+****************************************
+SAS VLAN FILTER CONSISTENCY
+****************************************
+ SUCCESS: VLAN filter '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2017'
+
+
+****************************************
+SAS VLAN TCAM REDIRECT CONSISTENCY
+****************************************
+ SUCCESS: ACL: Vlan 2017 has 2 redirect rule(s)
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-1(__epbr_dpu_inside___dpu_all_dpu_vlan_redir) on vlan 2017 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ip_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ipv6_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: L2 Pass 2 ACL (Service-Port-Channel512) has 2 redirect rule(s)
+
+VLAN '2018' is configured in Service-acceleration
+Executing Service-acceleration consistency check for VLAN '2018'
+
+****************************************
+SERVICE-ACCELERATION CONFIG CONSISTENCY
+****************************************
+ SUCCESS: Firewall admin state is in-service.
+
+
+****************************************
+SAS MODULE AFFINITY CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2018' is configured with dynamic module affinity (0)
+
+ SUCCESS: Module affinity matches for VLAN '2018' - Configured: 0, Programmed: 1-2
+
+
+****************************************
+SAS OPERATIONAL CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2018' operational state 'forwarding ready' is consistent with admin state 'in-service'
+
+
+****************************************
+SAS VLAN ACCESS MAP CONSISTENCY
+****************************************
+ SUCCESS: VLAN access map '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2018'
+
+
+****************************************
+SAS VLAN FILTER CONSISTENCY
+****************************************
+ SUCCESS: VLAN filter '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2018'
+
+
+****************************************
+SAS VLAN TCAM REDIRECT CONSISTENCY
+****************************************
+ SUCCESS: ACL: Vlan 2018 has 2 redirect rule(s)
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-1(__epbr_dpu_inside___dpu_all_dpu_vlan_redir) on vlan 2018 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ip_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ipv6_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: L2 Pass 2 ACL (Service-Port-Channel512) has 2 redirect rule(s)
+
+VLAN '2019' is configured in Service-acceleration
+Executing Service-acceleration consistency check for VLAN '2019'
+
+****************************************
+SERVICE-ACCELERATION CONFIG CONSISTENCY
+****************************************
+ SUCCESS: Firewall admin state is in-service.
+
+
+****************************************
+SAS MODULE AFFINITY CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2019' is configured with dynamic module affinity (0)
+
+ SUCCESS: Module affinity matches for VLAN '2019' - Configured: 0, Programmed: 1-2
+
+
+****************************************
+SAS OPERATIONAL CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2019' operational state 'forwarding ready' is consistent with admin state 'in-service'
+
+
+****************************************
+SAS VLAN ACCESS MAP CONSISTENCY
+****************************************
+ SUCCESS: VLAN access map '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2019'
+
+
+****************************************
+SAS VLAN FILTER CONSISTENCY
+****************************************
+ SUCCESS: VLAN filter '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2019'
+
+
+****************************************
+SAS VLAN TCAM REDIRECT CONSISTENCY
+****************************************
+ SUCCESS: ACL: Vlan 2019 has 2 redirect rule(s)
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-1(__epbr_dpu_inside___dpu_all_dpu_vlan_redir) on vlan 2019 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ip_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ipv6_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: L2 Pass 2 ACL (Service-Port-Channel512) has 2 redirect rule(s)
+
+VLAN '2020' is configured in Service-acceleration
+Executing Service-acceleration consistency check for VLAN '2020'
+
+****************************************
+SERVICE-ACCELERATION CONFIG CONSISTENCY
+****************************************
+ SUCCESS: Firewall admin state is in-service.
+
+
+****************************************
+SAS MODULE AFFINITY CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2020' is configured with dynamic module affinity (0)
+
+ SUCCESS: Module affinity matches for VLAN '2020' - Configured: 0, Programmed: 1-2
+
+
+****************************************
+SAS OPERATIONAL CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2020' operational state 'forwarding ready' is consistent with admin state 'in-service'
+
+
+****************************************
+SAS VLAN ACCESS MAP CONSISTENCY
+****************************************
+ SUCCESS: VLAN access map '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2020'
+
+
+****************************************
+SAS VLAN FILTER CONSISTENCY
+****************************************
+ SUCCESS: VLAN filter '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2020'
+
+
+****************************************
+SAS VLAN TCAM REDIRECT CONSISTENCY
+****************************************
+ SUCCESS: ACL: Vlan 2020 has 2 redirect rule(s)
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-1(__epbr_dpu_inside___dpu_all_dpu_vlan_redir) on vlan 2020 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ip_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ipv6_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: L2 Pass 2 ACL (Service-Port-Channel512) has 2 redirect rule(s)
+
+VLAN '2021' is configured in Service-acceleration
+Executing Service-acceleration consistency check for VLAN '2021'
+
+****************************************
+SERVICE-ACCELERATION CONFIG CONSISTENCY
+****************************************
+ SUCCESS: Firewall admin state is in-service.
+
+
+****************************************
+SAS MODULE AFFINITY CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2021' is configured with dynamic module affinity (0)
+
+ SUCCESS: Module affinity matches for VLAN '2021' - Configured: 0, Programmed: 1-2
+
+
+****************************************
+SAS OPERATIONAL CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2021' operational state 'forwarding ready' is consistent with admin state 'in-service'
+
+
+****************************************
+SAS VLAN ACCESS MAP CONSISTENCY
+****************************************
+ SUCCESS: VLAN access map '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2021'
+
+
+****************************************
+SAS VLAN FILTER CONSISTENCY
+****************************************
+ SUCCESS: VLAN filter '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2021'
+
+
+****************************************
+SAS VLAN TCAM REDIRECT CONSISTENCY
+****************************************
+ SUCCESS: ACL: Vlan 2021 has 2 redirect rule(s)
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-1(__epbr_dpu_inside___dpu_all_dpu_vlan_redir) on vlan 2021 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ip_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ipv6_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: L2 Pass 2 ACL (Service-Port-Channel512) has 2 redirect rule(s)
+
+VLAN '2022' is configured in Service-acceleration
+Executing Service-acceleration consistency check for VLAN '2022'
+
+****************************************
+SERVICE-ACCELERATION CONFIG CONSISTENCY
+****************************************
+ SUCCESS: Firewall admin state is in-service.
+
+
+****************************************
+SAS MODULE AFFINITY CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2022' is configured with dynamic module affinity (0)
+
+ SUCCESS: Module affinity matches for VLAN '2022' - Configured: 0, Programmed: 1-2
+
+
+****************************************
+SAS OPERATIONAL CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2022' operational state 'forwarding ready' is consistent with admin state 'in-service'
+
+
+****************************************
+SAS VLAN ACCESS MAP CONSISTENCY
+****************************************
+ SUCCESS: VLAN access map '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2022'
+
+
+****************************************
+SAS VLAN FILTER CONSISTENCY
+****************************************
+ SUCCESS: VLAN filter '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2022'
+
+
+****************************************
+SAS VLAN TCAM REDIRECT CONSISTENCY
+****************************************
+ SUCCESS: ACL: Vlan 2022 has 2 redirect rule(s)
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-1(__epbr_dpu_inside___dpu_all_dpu_vlan_redir) on vlan 2022 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ip_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ipv6_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: L2 Pass 2 ACL (Service-Port-Channel512) has 2 redirect rule(s)
+
+VLAN '2023' is configured in Service-acceleration
+Executing Service-acceleration consistency check for VLAN '2023'
+
+****************************************
+SERVICE-ACCELERATION CONFIG CONSISTENCY
+****************************************
+ SUCCESS: Firewall admin state is in-service.
+
+
+****************************************
+SAS MODULE AFFINITY CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2023' is configured with dynamic module affinity (0)
+
+ SUCCESS: Module affinity matches for VLAN '2023' - Configured: 0, Programmed: 1-2
+
+
+****************************************
+SAS OPERATIONAL CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2023' operational state 'forwarding ready' is consistent with admin state 'in-service'
+
+
+****************************************
+SAS VLAN ACCESS MAP CONSISTENCY
+****************************************
+ SUCCESS: VLAN access map '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2023'
+
+
+****************************************
+SAS VLAN FILTER CONSISTENCY
+****************************************
+ SUCCESS: VLAN filter '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2023'
+
+
+****************************************
+SAS VLAN TCAM REDIRECT CONSISTENCY
+****************************************
+ SUCCESS: ACL: Vlan 2023 has 2 redirect rule(s)
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-1(__epbr_dpu_inside___dpu_all_dpu_vlan_redir) on vlan 2023 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ip_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ipv6_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: L2 Pass 2 ACL (Service-Port-Channel512) has 2 redirect rule(s)
+
+VLAN '2024' is configured in Service-acceleration
+Executing Service-acceleration consistency check for VLAN '2024'
+
+****************************************
+SERVICE-ACCELERATION CONFIG CONSISTENCY
+****************************************
+ SUCCESS: Firewall admin state is in-service.
+
+
+****************************************
+SAS MODULE AFFINITY CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2024' is configured with dynamic module affinity (0)
+
+ SUCCESS: Module affinity matches for VLAN '2024' - Configured: 0, Programmed: 1-2
+
+
+****************************************
+SAS OPERATIONAL CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2024' operational state 'forwarding ready' is consistent with admin state 'in-service'
+
+
+****************************************
+SAS VLAN ACCESS MAP CONSISTENCY
+****************************************
+ SUCCESS: VLAN access map '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2024'
+
+
+****************************************
+SAS VLAN FILTER CONSISTENCY
+****************************************
+ SUCCESS: VLAN filter '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2024'
+
+
+****************************************
+SAS VLAN TCAM REDIRECT CONSISTENCY
+****************************************
+ SUCCESS: ACL: Vlan 2024 has 2 redirect rule(s)
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-1(__epbr_dpu_inside___dpu_all_dpu_vlan_redir) on vlan 2024 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ip_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ipv6_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: L2 Pass 2 ACL (Service-Port-Channel512) has 2 redirect rule(s)
+
+VLAN '2025' is configured in Service-acceleration
+Executing Service-acceleration consistency check for VLAN '2025'
+
+****************************************
+SERVICE-ACCELERATION CONFIG CONSISTENCY
+****************************************
+ SUCCESS: Firewall admin state is in-service.
+
+
+****************************************
+SAS MODULE AFFINITY CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2025' is configured with dynamic module affinity (0)
+
+ SUCCESS: Module affinity matches for VLAN '2025' - Configured: 0, Programmed: 1-2
+
+
+****************************************
+SAS OPERATIONAL CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2025' operational state 'forwarding ready' is consistent with admin state 'in-service'
+
+
+****************************************
+SAS VLAN ACCESS MAP CONSISTENCY
+****************************************
+ SUCCESS: VLAN access map '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2025'
+
+
+****************************************
+SAS VLAN FILTER CONSISTENCY
+****************************************
+ SUCCESS: VLAN filter '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2025'
+
+
+****************************************
+SAS VLAN TCAM REDIRECT CONSISTENCY
+****************************************
+ SUCCESS: ACL: Vlan 2025 has 2 redirect rule(s)
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-1(__epbr_dpu_inside___dpu_all_dpu_vlan_redir) on vlan 2025 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ip_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ipv6_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: L2 Pass 2 ACL (Service-Port-Channel512) has 2 redirect rule(s)
+
+VLAN '2028' is configured in Service-acceleration
+Executing Service-acceleration consistency check for VLAN '2028'
+
+****************************************
+SERVICE-ACCELERATION CONFIG CONSISTENCY
+****************************************
+ SUCCESS: Firewall admin state is in-service.
+
+
+****************************************
+SAS MODULE AFFINITY CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2028' is configured with dynamic module affinity (0)
+
+ SUCCESS: Module affinity matches for VLAN '2028' - Configured: 0, Programmed: 1-2
+
+
+****************************************
+SAS OPERATIONAL CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2028' operational state 'forwarding ready' is consistent with admin state 'in-service'
+
+
+****************************************
+SAS VLAN ACCESS MAP CONSISTENCY
+****************************************
+ SUCCESS: VLAN access map '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2028'
+
+
+****************************************
+SAS VLAN FILTER CONSISTENCY
+****************************************
+ SUCCESS: VLAN filter '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2028'
+
+
+****************************************
+SAS VLAN TCAM REDIRECT CONSISTENCY
+****************************************
+ SUCCESS: ACL: Vlan 2028 has 2 redirect rule(s)
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-1(__epbr_dpu_inside___dpu_all_dpu_vlan_redir) on vlan 2028 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ip_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ipv6_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: L2 Pass 2 ACL (Service-Port-Channel512) has 2 redirect rule(s)
+
+VLAN '2029' is configured in Service-acceleration
+Executing Service-acceleration consistency check for VLAN '2029'
+
+****************************************
+SERVICE-ACCELERATION CONFIG CONSISTENCY
+****************************************
+ SUCCESS: Firewall admin state is in-service.
+
+
+****************************************
+SAS MODULE AFFINITY CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2029' is configured with dynamic module affinity (0)
+
+ SUCCESS: Module affinity matches for VLAN '2029' - Configured: 0, Programmed: 1-2
+
+
+****************************************
+SAS OPERATIONAL CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2029' operational state 'forwarding ready' is consistent with admin state 'in-service'
+
+
+****************************************
+SAS VLAN ACCESS MAP CONSISTENCY
+****************************************
+ SUCCESS: VLAN access map '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2029'
+
+
+****************************************
+SAS VLAN FILTER CONSISTENCY
+****************************************
+ SUCCESS: VLAN filter '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2029'
+
+
+****************************************
+SAS VLAN TCAM REDIRECT CONSISTENCY
+****************************************
+ SUCCESS: ACL: Vlan 2029 has 2 redirect rule(s)
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-1(__epbr_dpu_inside___dpu_all_dpu_vlan_redir) on vlan 2029 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ip_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ipv6_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: L2 Pass 2 ACL (Service-Port-Channel512) has 2 redirect rule(s)
+
+VLAN '2030' is configured in Service-acceleration
+Executing Service-acceleration consistency check for VLAN '2030'
+
+****************************************
+SERVICE-ACCELERATION CONFIG CONSISTENCY
+****************************************
+ SUCCESS: Firewall admin state is in-service.
+
+
+****************************************
+SAS MODULE AFFINITY CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2030' is configured with dynamic module affinity (0)
+
+ SUCCESS: Module affinity matches for VLAN '2030' - Configured: 0, Programmed: 1-2
+
+
+****************************************
+SAS OPERATIONAL CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2030' operational state 'forwarding ready' is consistent with admin state 'in-service'
+
+
+****************************************
+SAS VLAN ACCESS MAP CONSISTENCY
+****************************************
+ SUCCESS: VLAN access map '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2030'
+
+
+****************************************
+SAS VLAN FILTER CONSISTENCY
+****************************************
+ SUCCESS: VLAN filter '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2030'
+
+
+****************************************
+SAS VLAN TCAM REDIRECT CONSISTENCY
+****************************************
+ SUCCESS: ACL: Vlan 2030 has 2 redirect rule(s)
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-1(__epbr_dpu_inside___dpu_all_dpu_vlan_redir) on vlan 2030 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ip_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ipv6_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: L2 Pass 2 ACL (Service-Port-Channel512) has 2 redirect rule(s)
+
+VLAN '2031' is configured in Service-acceleration
+Executing Service-acceleration consistency check for VLAN '2031'
+
+****************************************
+SERVICE-ACCELERATION CONFIG CONSISTENCY
+****************************************
+ SUCCESS: Firewall admin state is in-service.
+
+
+****************************************
+SAS MODULE AFFINITY CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2031' is configured with dynamic module affinity (0)
+
+ SUCCESS: Module affinity matches for VLAN '2031' - Configured: 0, Programmed: 1-2
+
+
+****************************************
+SAS OPERATIONAL CONSISTENCY
+****************************************
+ SUCCESS: VLAN '2031' operational state 'forwarding ready' is consistent with admin state 'in-service'
+
+
+****************************************
+SAS VLAN ACCESS MAP CONSISTENCY
+****************************************
+ SUCCESS: VLAN access map '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2031'
+
+
+****************************************
+SAS VLAN FILTER CONSISTENCY
+****************************************
+ SUCCESS: VLAN filter '__epbr_dpu_inside___dpu_all_dpu_vlan_redir' matches policy '__dpu_all_dpu_vlan_redir' for VLAN '2031'
+
+
+****************************************
+SAS VLAN TCAM REDIRECT CONSISTENCY
+****************************************
+ SUCCESS: ACL: Vlan 2031 has 2 redirect rule(s)
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-1(__epbr_dpu_inside___dpu_all_dpu_vlan_redir) on vlan 2031 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ip_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L2 Policy Pass-2(__epbr_ipv6_dpu_post_fwd_all) on interface Service-Port-Channel512 has valid Redirect interface Service-Port-Channel512 in HW
+
+ SUCCESS: ACL: L2 Pass 2 ACL (Service-Port-Channel512) has 2 redirect rule(s)

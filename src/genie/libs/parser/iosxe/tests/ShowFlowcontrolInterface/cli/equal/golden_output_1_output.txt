@@ -1,0 +1,4 @@
+Port          Send FlowControl  Receive FlowControl  RxPause TxPause
+              admin    oper     admin    oper
+------------  -------- -------- -------- --------    ------- -------
+Gi1/0/1       Unsupp.  Unsupp.  on       on          920384  0

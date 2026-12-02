@@ -1,0 +1,187 @@
+slot 1 dpu 1 quoted "pdsctl show port statistics"
+
+-------------------------------------
+PortId  Field                    Count
+-------------------------------------
+Eth1/1  FRAMES RX OK             6571 
+        FRAMES RX ALL            6571 
+        FRAMES RX BAD FCS        0    
+        FRAMES RX BAD ALL        0    
+        OCTETS RX OK             1110396
+        OCTETS RX ALL            1110396
+        FRAMES RX UNICAST        6571 
+        FRAMES RX MULTICAST      0    
+        FRAMES RX BROADCAST      0    
+        FRAMES RX PAUSE          0    
+        FRAMES RX BAD LENGTH     0    
+        FRAMES RX UNDERSIZED     0    
+        FRAMES RX OVERSIZED      0    
+        FRAMES RX FRAGMENTS      0    
+        FRAMES RX JABBER         0    
+        FRAMES RX PRIPAUSE       0    
+        FRAMES RX STOMPED CRC    0    
+        FRAMES RX TOO LONG       0    
+        FRAMES RX VLAN GOOD      3082 
+        FRAMES RX DROPPED        0    
+        FRAMES RX LESS THAN 64B  0    
+        FRAMES RX 64B            0    
+        FRAMES RX 65B 127B       5    
+        FRAMES RX 128B 255B      6566 
+        FRAMES RX 256B 511B      0    
+        FRAMES RX 512B 1023B     0    
+        FRAMES RX 1024B 1518B    0    
+        FRAMES RX 1519B 2047B    0    
+        FRAMES RX 2048B 4095B    0    
+        FRAMES RX 4096B 8191B    0    
+        FRAMES RX 8192B 9215B    0    
+        FRAMES RX OTHER          0    
+        FRAMES TX OK             6571 
+        FRAMES TX ALL            6571 
+        FRAMES TX BAD            0    
+        OCTETS TX OK             1075556
+        OCTETS TX TOTAL          1075556
+        FRAMES TX UNICAST        6571 
+        FRAMES TX MULTICAST      0    
+        FRAMES TX BROADCAST      0    
+        FRAMES TX PAUSE          0    
+        FRAMES TX PRIPAUSE       0    
+        FRAMES TX VLAN           3752 
+        FRAMES TX LESS THAN 64B  0    
+        FRAMES TX 64B            0    
+        FRAMES TX 65B 127B       5    
+        FRAMES TX 128B 255B      6566 
+        FRAMES TX 256B 511B      0    
+        FRAMES TX 512B 1023B     0    
+        FRAMES TX 1024B 1518B    0    
+        FRAMES TX 1519B 2047B    0    
+        FRAMES TX 2048B 4095B    0    
+        FRAMES TX 4096B 8191B    0    
+        FRAMES TX 8192B 9215B    0    
+        FRAMES TX OTHER          0    
+        FRAMES TX PRI 0          0    
+        FRAMES TX PRI 1          0    
+        FRAMES TX PRI 2          0    
+        FRAMES TX PRI 3          0    
+        FRAMES TX PRI 4          0    
+        FRAMES TX PRI 5          0    
+        FRAMES TX PRI 6          0    
+        FRAMES TX PRI 7          0    
+        FRAMES RX PRI 0          0    
+        FRAMES RX PRI 1          0    
+        FRAMES RX PRI 2          0    
+        FRAMES RX PRI 3          0    
+        FRAMES RX PRI 4          0    
+        FRAMES RX PRI 5          0    
+        FRAMES RX PRI 6          0    
+        FRAMES RX PRI 7          0    
+        TX PRIPAUSE 0 1US COUNT  0    
+        TX PRIPAUSE 1 1US COUNT  0    
+        TX PRIPAUSE 2 1US COUNT  0    
+        TX PRIPAUSE 3 1US COUNT  0    
+        TX PRIPAUSE 4 1US COUNT  0    
+        TX PRIPAUSE 5 1US COUNT  0    
+        TX PRIPAUSE 6 1US COUNT  0    
+        TX PRIPAUSE 7 1US COUNT  0    
+        RX PRIPAUSE 0 1US COUNT  0    
+        RX PRIPAUSE 1 1US COUNT  0    
+        RX PRIPAUSE 2 1US COUNT  0    
+        RX PRIPAUSE 3 1US COUNT  0    
+        RX PRIPAUSE 4 1US COUNT  0    
+        RX PRIPAUSE 5 1US COUNT  0    
+        RX PRIPAUSE 6 1US COUNT  0    
+        RX PRIPAUSE 7 1US COUNT  0    
+        RX PAUSE 1US COUNT       0    
+        FRAMES TX TRUNCATED      0    
+        RSFEC CORRECTABLE WORD   0    
+        RSFEC CH SYMBOL ERR CNT  18   
+Eth1/2  FRAMES RX OK             3484 
+        FRAMES RX ALL            3484 
+        FRAMES RX BAD FCS        0    
+        FRAMES RX BAD ALL        0    
+        OCTETS RX OK             496336
+        OCTETS RX ALL            496336
+        FRAMES RX UNICAST        3484 
+        FRAMES RX MULTICAST      0    
+        FRAMES RX BROADCAST      0    
+        FRAMES RX PAUSE          0    
+        FRAMES RX BAD LENGTH     0    
+        FRAMES RX UNDERSIZED     0    
+        FRAMES RX OVERSIZED      0    
+        FRAMES RX FRAGMENTS      0    
+        FRAMES RX JABBER         0    
+        FRAMES RX PRIPAUSE       0    
+        FRAMES RX STOMPED CRC    0    
+        FRAMES RX TOO LONG       0    
+        FRAMES RX VLAN GOOD      3484 
+        FRAMES RX DROPPED        0    
+        FRAMES RX LESS THAN 64B  0    
+        FRAMES RX 64B            0    
+        FRAMES RX 65B 127B       0    
+        FRAMES RX 128B 255B      3484 
+        FRAMES RX 256B 511B      0    
+        FRAMES RX 512B 1023B     0    
+        FRAMES RX 1024B 1518B    0    
+        FRAMES RX 1519B 2047B    0    
+        FRAMES RX 2048B 4095B    0    
+        FRAMES RX 4096B 8191B    0    
+        FRAMES RX 8192B 9215B    0    
+        FRAMES RX OTHER          0    
+        FRAMES TX OK             3484 
+        FRAMES TX ALL            3484 
+        FRAMES TX BAD            0    
+        OCTETS TX OK             531176
+        OCTETS TX TOTAL          531176
+        FRAMES TX UNICAST        3484 
+        FRAMES TX MULTICAST      0    
+        FRAMES TX BROADCAST      0    
+        FRAMES TX PAUSE          0    
+        FRAMES TX PRIPAUSE       0    
+        FRAMES TX VLAN           2814 
+        FRAMES TX LESS THAN 64B  0    
+        FRAMES TX 64B            0    
+        FRAMES TX 65B 127B       0    
+        FRAMES TX 128B 255B      3484 
+        FRAMES TX 256B 511B      0    
+        FRAMES TX 512B 1023B     0    
+        FRAMES TX 1024B 1518B    0    
+        FRAMES TX 1519B 2047B    0    
+        FRAMES TX 2048B 4095B    0    
+        FRAMES TX 4096B 8191B    0    
+        FRAMES TX 8192B 9215B    0    
+        FRAMES TX OTHER          0    
+        FRAMES TX PRI 0          0    
+        FRAMES TX PRI 1          0    
+        FRAMES TX PRI 2          0    
+        FRAMES TX PRI 3          0    
+        FRAMES TX PRI 4          0    
+        FRAMES TX PRI 5          0    
+        FRAMES TX PRI 6          0    
+        FRAMES TX PRI 7          0    
+        FRAMES RX PRI 0          0    
+        FRAMES RX PRI 1          0    
+        FRAMES RX PRI 2          0    
+        FRAMES RX PRI 3          0    
+        FRAMES RX PRI 4          0    
+        FRAMES RX PRI 5          0    
+        FRAMES RX PRI 6          0    
+        FRAMES RX PRI 7          0    
+        TX PRIPAUSE 0 1US COUNT  0    
+        TX PRIPAUSE 1 1US COUNT  0    
+        TX PRIPAUSE 2 1US COUNT  0    
+        TX PRIPAUSE 3 1US COUNT  0    
+        TX PRIPAUSE 4 1US COUNT  0    
+        TX PRIPAUSE 5 1US COUNT  0    
+        TX PRIPAUSE 6 1US COUNT  0    
+        TX PRIPAUSE 7 1US COUNT  0    
+        RX PRIPAUSE 0 1US COUNT  0    
+        RX PRIPAUSE 1 1US COUNT  0    
+        RX PRIPAUSE 2 1US COUNT  0    
+        RX PRIPAUSE 3 1US COUNT  0    
+        RX PRIPAUSE 4 1US COUNT  0    
+        RX PRIPAUSE 5 1US COUNT  0    
+        RX PRIPAUSE 6 1US COUNT  0    
+        RX PRIPAUSE 7 1US COUNT  0    
+        RX PAUSE 1US COUNT       0    
+        FRAMES TX TRUNCATED      0    
+        RSFEC CORRECTABLE WORD   0    
+        RSFEC CH SYMBOL ERR CNT  239

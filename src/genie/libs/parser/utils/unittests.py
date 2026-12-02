@@ -403,25 +403,6 @@ class SuperFileBasedTesting(aetest.Testcase):
                             glo_values.missingCount += 1
                             continue
 
-                        # If empty folder is missing, then throw warning and skip further execution for that parser
-                        if not folder_root_empty.exists():
-                            if _show_missing_unittests or _class:
-                                if tokens:
-                                    log.warning(
-                                        f"Empty unittests for {operating_system} -> {' -> '.join(tokens)} -> {name} don\'t exist"
-                                    )
-                                    glo_values.missingParsers.append(
-                                        f" {operating_system} -> {' -> '.join(tokens)} -> {name}"
-                                    )
-                                else:
-                                    log.warning(
-                                        f'Empty unittests for {operating_system} -> {name} don\'t exist'
-                                    )
-                                    glo_values.missingParsers.append(
-                                        f" {operating_system} -> {name}")
-                            glo_values.missingCount += 1
-                            continue
-
                         # skips over classes that do not contain the local variable cli_command
                         # this works to ignore outdated classes that use tcl
                         if not hasattr(local_class, 'cli_command') and not hasattr(local_class, 'parser_command'):
@@ -515,7 +496,8 @@ class ParserTest(aetest.Testcase):
                         continue_=True,
                 ) as empty_steps:
                     self.test_empty(empty_steps, local_class, operating_system,
-                                    folder_root_empty, tokens)
+                                    folder_root_empty, tokens,
+                                    _display_only_failed)
             else:
                 class_step.skipped(
                     f"Parser class {name} is in EXCLUDE_CLASSES.")
@@ -701,17 +683,10 @@ class ParserTest(aetest.Testcase):
                    folder_root_empty,
                    tokens=None,
                    display_only_failed=None):
-        """Test step that looks for empty output."""
+        """Run empty fixtures or generate an in-memory empty-output case."""
         folder_root = folder_root_empty
-        # Below lines of code are not valid anymore due to the new abstraction logic introduced in 24.4
-        # if tokens:
-        #     folder_root = pathlib.Path(
-        #         f"{operating_system}/{'/'.join(tokens)}/{local_class.__name__}/cli/empty")
-        # else:
-        #     folder_root = pathlib.Path(
-        #         f"{operating_system}/{local_class.__name__}/cli/empty")
 
-        output_glob = glob.glob(f"{folder_root}/*_output.txt")
+        output_glob = sorted(glob.glob(f"{folder_root}/*_output.txt"))
 
         all_txt_glob = sorted(glob.glob(f"{folder_root}/*.txt"))
 
@@ -719,35 +694,54 @@ class ParserTest(aetest.Testcase):
             fil for fil in all_txt_glob if fil not in output_glob
         ]
 
-        for user_defined in output_glob:
+        # None represents an in-memory case when no empty fixtures exist.
+        for user_defined in output_glob or [None]:
             glo_values.parserTotal += 1
-            user_test = os.path.basename(user_defined[:-len("_output.txt")])
+            generated = user_defined is None
+            user_test = ('generated_empty_output' if generated else
+                         os.path.basename(user_defined[:-len("_output.txt")]))
             if tokens:
                 msg = f"Empty -> {operating_system} -> {' -> '.join(tokens)} -> {local_class.__name__} -> {user_test}"
             else:
                 msg = f"Empty -> {operating_system} -> {local_class.__name__} -> {user_test}"
             with steps.start(msg, continue_=True) as step_within:
 
-                try:
-                    empty_output_str = read_from_file(
-                        f"{folder_root}/{user_test}_output.txt")
-                except Exception:
-                    empty_output_str = ""
+                empty_output_str = ""
+                arguments = {}
+                if not generated:
+                    try:
+                        empty_output_str = read_from_file(user_defined)
+                    except Exception:
+                        empty_output_str = ""
+                    if os.path.exists(
+                            f"{folder_root}/{user_test}_arguments.json"):
+                        arguments = read_json_file(
+                            f"{folder_root}/{user_test}_arguments.json")
                 empty_output = {
                     "execute.return_value": empty_output_str,
                     "expect.return_value": empty_output_str,
                 }
-                arguments = {}
-                if os.path.exists(f"{folder_root}/{user_test}_arguments.json"):
-                    arguments = read_json_file(
-                        f"{folder_root}/{user_test}_arguments.json")
                 device = Mock(**empty_output)
                 obj = local_class(device=device)
+                if generated:
+                    parameters = inspect.signature(obj.cli).parameters.values()
+                    for parameter in parameters:
+                        if (parameter.default is inspect.Parameter.empty
+                                and parameter.kind in (
+                                    inspect.Parameter.POSITIONAL_OR_KEYWORD,
+                                    inspect.Parameter.KEYWORD_ONLY)):
+                            arguments[parameter.name] = ''
                 spec = getfullargspec(obj.cli)
                 if 'command' in spec.args:
                     arguments['command'] = ''
                 try:
                     obj.parse(**arguments)
+                except SchemaEmptyParserError:
+                    glo_values.parserPassed += 1
+                except Exception:
+                    glo_values.parserErrored += 1
+                    raise
+                else:
                     # if -f flag provided, then add the screen handler back into
                     # the root.handlers to display failed tests. Decorator removes
                     # screen handler from root.handlers after failed tests are displayed
@@ -757,15 +751,6 @@ class ParserTest(aetest.Testcase):
                     glo_values.parserFailed += 1
                     step_within.failed(
                         f"File parsed, when expected not to for {local_class}")
-                except SchemaEmptyParserError:
-                    glo_values.parserPassed += 1
-                    return True
-                except AttributeError:
-                    glo_values.parserPassed += 1
-                    return True
-                except Exception:
-                    glo_values.parserErrored += 1
-                    raise
 
         if unacceptable_filenames:
             for unacc_fil in unacceptable_filenames:

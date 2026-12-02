@@ -18,6 +18,7 @@ expected_output = {
             'port2': 67,
             'swapped': 'Yes',
             'timeout_sec': 60,
+            'timeout_hl': 'SW',
             'tuple_type': 'Full',
             'vrf_vlan': 0,
         },

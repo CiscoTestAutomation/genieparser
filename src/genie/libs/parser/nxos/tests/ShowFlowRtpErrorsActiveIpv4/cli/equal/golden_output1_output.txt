@@ -1,0 +1,5 @@
+RTP Flow timeout is 1 minutes
+IPV4 Entries
+SIP             DIP             BD ID   S-Port  D-Port  Intf/Vlan Name      Vrf     Packet Count     BitsPerSec   FlowStart                 Packet Loss Loss Start                Loss End
+46.1.0.200      239.1.2.3       4104    18004   18016   Ethernet1/5         default 12               3200         06:48:24 UTC Aug 19 2025  720885      06:48:25 UTC Aug 19 2025  N/A
+46.2.0.200      239.2.4.9       4105    18004   18016   Ethernet1/6         vrf_test 11               3200         06:48:25 UTC Aug 19 2025  655350      06:48:25 UTC Aug 19 2025  N/A

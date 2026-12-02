@@ -1,0 +1,7 @@
+Pool information:
+Pool-Name                Num-Entries  Entry-Limit  Size(bytes)  Num-Additions
+-----------------------------------------------------------------------------
+FTP pool                 640          0            41376        0
+SCCP pool                160          0            8096         0
+Table information:
+Ha hash table: Num-Entries: 10000, Size(bytes): 40000

@@ -1,0 +1,170 @@
+9500x-svl-dut1#show environment all
+
+Number of Critical alarms:  0
+Number of Major alarms:     0
+Number of Minor alarms:     0
+
+
+Sensor List:  Environmental Monitoring 
+ Sensor           Location      State     Reading        Threshold(Minor,Major,Critical,Shutdown)
+ --------------   ----------    ------    ------------   ---------------------------------------
+ Temp: CPU board  Switch1-R0    Normal    42    Celsius 	( 80, 86, 92, 98)(Celsius)
+ Temp: GB_local   Switch1-R0    Normal    44    Celsius 	( 80, 90,100,110)(Celsius)
+ Temp: CPUcore:0  Switch1-R0    Normal    49    Celsius 	( 86, 92, 98,104)(Celsius)
+ Temp: CPUcore:1  Switch1-R0    Normal    49    Celsius 	( 86, 92, 98,104)(Celsius)
+ Temp: CPUcore:2  Switch1-R0    Normal    49    Celsius 	( 86, 92, 98,104)(Celsius)
+ Temp: CPUcore:3  Switch1-R0    Normal    49    Celsius 	( 86, 92, 98,104)(Celsius)
+ Temp: CPUcore:4  Switch1-R0    Normal    50    Celsius 	( 86, 92, 98,104)(Celsius)
+ Temp: CPUcore:5  Switch1-R0    Normal    49    Celsius 	( 86, 92, 98,104)(Celsius)
+ Temp: CPUcore:6  Switch1-R0    Normal    49    Celsius 	( 86, 92, 98,104)(Celsius)
+ Temp: CPUcore:7  Switch1-R0    Normal    49    Celsius 	( 86, 92, 98,104)(Celsius)
+ PVCCKRHV         Switch1-R0    Normal    1304  mV      	na
+ P3V3_PCH         Switch1-R0    Normal    3301  mV      	na
+ P3_3V            Switch1-R0    Normal    3297  mV      	na
+ P2V5_VPP         Switch1-R0    Normal    2503  mV      	na
+ PVCCFUSESUS      Switch1-R0    Normal    1703  mV      	na
+ P3_3V_STBY       Switch1-R0    Normal    3307  mV      	na
+ A2_5V            Switch1-R0    Normal    2502  mV      	na
+ A1_2V            Switch1-R0    Normal    1200  mV      	na
+ P12V             Switch1-R0    Normal    12070 mV      	na
+ P1V5_PCH         Switch1-R0    Normal    1506  mV      	na
+ P0V6_VTT         Switch1-R0    Normal    596   mV      	na
+ P5V              Switch1-R0    Normal    4992  mV      	na
+ IO_SENSE_5V      Switch1-R0    Normal    4988  mV      	na
+ FRUSATA_SENSE_3  Switch1-R0    Normal    5     mV      	na
+ IO_SENSE_A3V3    Switch1-R0    Normal    3284  mV      	na
+ PVCCIN           Switch1-R0    Normal    1790  mV      	na
+ P1V05_VCCSUS     Switch1-R0    Normal    1050  mV      	na
+ P1V2_VDDQ        Switch1-R0    Normal    1200  mV      	na
+ P1V05_COMBINED   Switch1-R0    Normal    1050  mV      	na
+ P0_8VA           Switch1-R0    Normal    799   mV      	na
+ P0_8VB           Switch1-R0    Normal    799   mV      	na
+ P1_2VA           Switch1-R0    Normal    1205  mV      	na
+ P1_2VB           Switch1-R0    Normal    1206  mV      	na
+ P1_2VF           Switch1-R0    Normal    1197  mV      	na
+ P1_8V            Switch1-R0    Normal    1793  mV      	na
+ VDD_0P75V        Switch1-R0    Normal    752   mV      	na
+ AVDD_1P8V        Switch1-R0    Normal    1800  mV      	na
+ VDDCK_1P15V      Switch1-R0    Normal    1151  mV      	na
+ HBM_VPP_2P5V     Switch1-R0    Normal    2493  mV      	na
+ VDDC_P0P76V      Switch1-R0    Normal    825   mV      	na
+ P0V94_VDDA       Switch1-R0    Normal    958   mV      	na
+ P1V2_HBM         Switch1-R0    Normal    1197  mV      	na
+ P1V8_PLL         Switch1-R0    Normal    1803  mV      	na
+ P1VF             Switch1-R0    Normal    995   mV      	na
+ P3_3V-BB         Switch1-R0    Normal    3302  mV      	na
+ P3V3B_QSFP       Switch1-R0    Normal    3310  mV      	na
+ P5V-BB           Switch1-R0    Normal    4995  mV      	na
+ P7V-BB           Switch1-R0    Normal    6970  mV      	na
+ A3P3V            Switch1-R0    Normal    3267  mV      	na
+ P12V-BB          Switch1-R0    Normal    12098 mV      	na
+ Temp: S1_I_00    Switch1-R0    Normal    45    Celsius 	( 95,105,115,125)(Celsius)
+ Temp: S1_I_01    Switch1-R0    Normal    45    Celsius 	( 95,105,115,125)(Celsius)
+ Temp: S1_I_02    Switch1-R0    Normal    48    Celsius 	( 95,105,115,125)(Celsius)
+ Temp: S1_I_03    Switch1-R0    Normal    44    Celsius 	( 95,105,115,125)(Celsius)
+ Temp: S1_I_04    Switch1-R0    Normal    47    Celsius 	( 95,105,115,125)(Celsius)
+ Temp: S1_I_05    Switch1-R0    Normal    46    Celsius 	( 95,105,115,125)(Celsius)
+ Temp: S1_I_06    Switch1-R0    Normal    41    Celsius 	( 95,105,115,125)(Celsius)
+ Temp: S1_I_07    Switch1-R0    Normal    39    Celsius 	( 95,105,115,125)(Celsius)
+ Temp: S1_I_08    Switch1-R0    Normal    41    Celsius 	( 95,105,115,125)(Celsius)
+ Temp: S1_I_09    Switch1-R0    Normal    42    Celsius 	( 95,105,115,125)(Celsius)
+ Temp: S1_H_10    Switch1-R0    Normal    42    Celsius 	( 90, 95,100,105)(Celsius)
+ Temp: S1_H_11    Switch1-R0    Normal    43    Celsius 	( 90, 95,100,105)(Celsius)
+ Temp: CPU board  Switch2-R0    Normal    38    Celsius 	( 80, 86, 92, 98)(Celsius)
+ Temp: GB_local   Switch2-R0    Normal    41    Celsius 	( 80, 90,100,110)(Celsius)
+ Temp: CPUcore:0  Switch2-R0    Normal    44    Celsius 	( 86, 92, 98,104)(Celsius)
+ Temp: CPUcore:1  Switch2-R0    Normal    43    Celsius 	( 86, 92, 98,104)(Celsius)
+ Temp: CPUcore:2  Switch2-R0    Normal    43    Celsius 	( 86, 92, 98,104)(Celsius)
+ Temp: CPUcore:3  Switch2-R0    Normal    44    Celsius 	( 86, 92, 98,104)(Celsius)
+ Temp: CPUcore:4  Switch2-R0    Normal    44    Celsius 	( 86, 92, 98,104)(Celsius)
+ Temp: CPUcore:5  Switch2-R0    Normal    44    Celsius 	( 86, 92, 98,104)(Celsius)
+ Temp: CPUcore:6  Switch2-R0    Normal    44    Celsius 	( 86, 92, 98,104)(Celsius)
+ Temp: CPUcore:7  Switch2-R0    Normal    44    Celsius 	( 86, 92, 98,104)(Celsius)
+ PVCCKRHV         Switch2-R0    Normal    1306  mV      	na
+ P3V3_PCH         Switch2-R0    Normal    3312  mV      	na
+ P3_3V            Switch2-R0    Normal    3306  mV      	na
+ P2V5_VPP         Switch2-R0    Normal    2507  mV      	na
+ PVCCFUSESUS      Switch2-R0    Normal    1705  mV      	na
+ P3_3V_STBY       Switch2-R0    Normal    3322  mV      	na
+ A2_5V            Switch2-R0    Normal    2505  mV      	na
+ A1_2V            Switch2-R0    Normal    1202  mV      	na
+ P12V             Switch2-R0    Normal    12082 mV      	na
+ P1V5_PCH         Switch2-R0    Normal    1505  mV      	na
+ P0V6_VTT         Switch2-R0    Normal    596   mV      	na
+ P5V              Switch2-R0    Normal    5003  mV      	na
+ IO_SENSE_5V      Switch2-R0    Normal    5004  mV      	na
+ FRUSATA_SENSE_3  Switch2-R0    Normal    6     mV      	na
+ IO_SENSE_A3V3    Switch2-R0    Normal    3297  mV      	na
+ PVCCIN           Switch2-R0    Normal    1780  mV      	na
+ P1V05_VCCSUS     Switch2-R0    Normal    1050  mV      	na
+ P1V2_VDDQ        Switch2-R0    Normal    1200  mV      	na
+ P1V05_COMBINED   Switch2-R0    Normal    1050  mV      	na
+ P0_8VA           Switch2-R0    Normal    802   mV      	na
+ P0_8VB           Switch2-R0    Normal    801   mV      	na
+ P1_2VA           Switch2-R0    Normal    1205  mV      	na
+ P1_2VB           Switch2-R0    Normal    1203  mV      	na
+ P1_2VF           Switch2-R0    Normal    1203  mV      	na
+ P1_8V            Switch2-R0    Normal    1793  mV      	na
+ VDD_0P75V        Switch2-R0    Normal    754   mV      	na
+ AVDD_1P8V        Switch2-R0    Normal    1796  mV      	na
+ VDDCK_1P15V      Switch2-R0    Normal    1150  mV      	na
+ HBM_VPP_2P5V     Switch2-R0    Normal    2504  mV      	na
+ VDDC_P0P76V      Switch2-R0    Normal    825   mV      	na
+ P0V94_VDDA       Switch2-R0    Normal    961   mV      	na
+ P1V2_HBM         Switch2-R0    Normal    1197  mV      	na
+ P1V8_PLL         Switch2-R0    Normal    1802  mV      	na
+ P1VF             Switch2-R0    Normal    1000  mV      	na
+ P3_3V-BB         Switch2-R0    Normal    3297  mV      	na
+ P3V3B_QSFP       Switch2-R0    Normal    3303  mV      	na
+ P5V-BB           Switch2-R0    Normal    4998  mV      	na
+ P7V-BB           Switch2-R0    Normal    6983  mV      	na
+ A3P3V            Switch2-R0    Normal    3299  mV      	na
+ P12V-BB          Switch2-R0    Normal    12093 mV      	na
+ Temp: S1_I_00    Switch2-R0    Normal    40    Celsius 	( 95,105,115,125)(Celsius)
+ Temp: S1_I_01    Switch2-R0    Normal    41    Celsius 	( 95,105,115,125)(Celsius)
+ Temp: S1_I_02    Switch2-R0    Normal    45    Celsius 	( 95,105,115,125)(Celsius)
+ Temp: S1_I_03    Switch2-R0    Normal    42    Celsius 	( 95,105,115,125)(Celsius)
+ Temp: S1_I_04    Switch2-R0    Normal    38    Celsius 	( 95,105,115,125)(Celsius)
+ Temp: S1_I_05    Switch2-R0    Normal    42    Celsius 	( 95,105,115,125)(Celsius)
+ Temp: S1_I_06    Switch2-R0    Normal    36    Celsius 	( 95,105,115,125)(Celsius)
+ Temp: S1_I_07    Switch2-R0    Normal    36    Celsius 	( 95,105,115,125)(Celsius)
+ Temp: S1_I_08    Switch2-R0    Normal    34    Celsius 	( 95,105,115,125)(Celsius)
+ Temp: S1_I_09    Switch2-R0    Normal    36    Celsius 	( 95,105,115,125)(Celsius)
+ Temp: S1_H_10    Switch2-R0    Normal    36    Celsius 	( 90, 95,100,105)(Celsius)
+ Temp: S1_H_11    Switch2-R0    Normal    37    Celsius 	( 90, 95,100,105)(Celsius)
+
+Switch:1
+
+Power                                                    Fan States
+Supply  Model No              Type  Capacity  Status     1     2
+------  --------------------  ----  --------  ---------  -----------
+PS1     C9K-PWR-1500WAC-R     ac    n.a.      bad-input  n.a.  n.a. 
+PS2     C9K-PWR-1500WAC       ac    1500 W    active     good  n.a. 
+
+Fan                 Fan States
+Tray    Status       1     2     
+------  ----------  ------------
+FT1     active       good  good 
+FT2     active       good  good 
+FT3     active       good  good 
+FT4     active       good  good 
+FT5     active       good  good 
+FT6     active       good  good 
+
+Switch:2
+
+Power                                                    Fan States
+Supply  Model No              Type  Capacity  Status     1     2
+------  --------------------  ----  --------  ---------  -----------
+PS1     C9K-PWR-1500WAC-R     ac    1500 W    active     good  n.a. 
+PS2     C9K-PWR-1500WAC       ac    n.a.      bad-input  n.a.  n.a. 
+
+Fan                 Fan States
+Tray    Status       1     2     
+------  ----------  ------------
+FT1     active       good  good 
+FT2     active       good  good 
+FT3     active       good  good 
+FT4     active       good  good 
+FT5     active       good  good 
+FT6     active       good  good 

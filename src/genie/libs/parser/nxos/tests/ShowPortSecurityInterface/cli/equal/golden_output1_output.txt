@@ -1,0 +1,13 @@
+node01-l2(config)# show port-security interface ethernet 1/5
+Configured Port Security   : Enabled
+Opertional Port Security   : Enabled
+Port Status                : Secure UP
+Violation Mode             : Shutdown
+Aging Time                 : 0 mins
+Aging Type                 : Absolute
+Maximum MAC Addresses      : 1025
+Total MAC Addresses        : 11
+Configured MAC Addresses   : 1
+Sticky MAC Addresses       : 0
+Security violation count   : 0
+node01-l2(config)#

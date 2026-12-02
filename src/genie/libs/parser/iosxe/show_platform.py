@@ -27,6 +27,7 @@ IOSXE parsers for the following show commands:
     * 'show file systems'
     * 'show redundancy config-sync failures mcl'
     * 'show platform authentication sbinfo interface {interface}'
+    * 'show platform oir states'
     * 'show platform usb status'
     * 'show xfsu status'
     * 'show graceful-reload'
@@ -385,6 +386,9 @@ class ShowVersion(ShowVersionSchema):
                 out = self.device.execute(self.cli_command)
         else:
             out = output
+
+        if not out.strip():
+            return {}
 
         version_dict = {}
         active_dict = {}
@@ -8792,6 +8796,85 @@ class ShowSwitchStackRingSpeed(ShowSwitchStackRingSpeedSchema):
 
         return ret_dict
 
+class ShowPlatformOirStatesSchema(MetaParser):
+    """Schema for show platform oir states."""
+
+    schema = {
+        'card': {
+            int: {
+                'type': int,
+                'provisioned': bool,
+                'state': str,
+                Optional('fru'): {
+                    'type': int,
+                    'ports': int,
+                    'state': str,
+                },
+            },
+        },
+        Optional('configuration_register'): str,
+    }
+
+
+class ShowPlatformOirStates(ShowPlatformOirStatesSchema):
+    """Parser for show platform oir states, including the optional FRU table."""
+
+    cli_command = 'show platform oir states'
+
+    def cli(self, output=None):
+        if output is None:
+            output = self.device.execute(self.cli_command)
+
+        # Card #  Type  Provisioned  State
+        # 1       149   Yes          ADDED
+        # 3       0     No           UNPROVISIONED
+        card_row = re.compile(
+            r'^(?P<card>\d+)\s+(?P<type>\d+)\s+'
+            r'(?P<provisioned>Yes|No)\s+(?P<state>\S+)$')
+
+        # Optional FRU table: Card #  FRU type  FRU ports  State
+        # 5                           4         8          ADDED
+        fru_row = re.compile(
+            r'^(?P<card>\d+)\s+(?P<type>\d+)\s+'
+            r'(?P<ports>\d+)\s+(?P<state>\S+)$')
+
+        # Configuration register is 0x102
+        register_line = re.compile(
+            r'^Configuration register is (?P<configuration_register>0x[\da-fA-F]+)$')
+
+        parsed = {}
+        for line in output.splitlines():
+            line = line.strip()
+
+            match = card_row.match(line)
+            if match:
+                fields = match.groupdict()
+                card = parsed.setdefault('card', {}).setdefault(int(fields['card']), {})
+                card.update({
+                    'type': int(fields['type']),
+                    'provisioned': fields['provisioned'] == 'Yes',
+                    'state': fields['state'],
+                })
+                continue
+
+            match = fru_row.match(line)
+            if match:
+                fields = match.groupdict()
+                card = parsed.setdefault('card', {}).setdefault(int(fields['card']), {})
+                card['fru'] = {
+                    'type': int(fields['type']),
+                    'ports': int(fields['ports']),
+                    'state': fields['state'],
+                }
+                continue
+
+            match = register_line.match(line)
+            if match:
+                parsed['configuration_register'] = match.group('configuration_register')
+
+        return parsed
+
+
 class ShowPlatformUsbStatusSchema(MetaParser):
     '''Schema for show platform usb status'''
     schema = {
@@ -11858,6 +11941,9 @@ class ShowPlatformHardwareIomdEthernetControllersPhyHistogram(
             cmd = self.cli_command.format(iomd=iomd, phy=phy)
             output = self.device.execute(cmd)
 
+        if not output.strip():
+            return {}
+
         ret_dict = {'entries': []}
 
         # Header line: ****** Port = 32, Phy_port = 1, Ctrl = 0 *******
@@ -13739,6 +13825,13 @@ class ShowPlatformConditionsSchema(MetaParser):
     schema = {
         "platform_conditions": {
             Optional("system_status"): str,
+            Optional("conditional_debug_state"): str,
+            Optional("debug_conditions"): ListOf({
+                "feature": str,
+                "type": str,
+                "submode": str,
+                "level": str,
+            }),
             Optional("conditions"): {
                 Any(): {
                     "state": str,
@@ -13766,11 +13859,50 @@ class ShowPlatformConditions(ShowPlatformConditionsSchema):
 
         # System Status : HEALTHY
         p2 = re.compile(r'^\s*System\s+Status\s*:\s*(?P<system_status>\S+)\s*$')
+        p3 = re.compile(
+            r'^Conditional Debug Global State:\s*(?P<state>\S+)\s*$'
+        )
+        p4 = re.compile(
+            r'^(?P<feature>.+?)\s{2,}(?P<type>\S+)\s{2,}'
+            r'(?P<submode>.+?)\s{2,}(?P<level>\S+)\s*$'
+        )
+        in_debug_conditions = False
 
         for line in out.splitlines():
             line = line.strip()
             if not line:
                 continue
+
+            m = p3.match(line)
+            if m:
+                platform_dict = ret_dict.setdefault("platform_conditions", {})
+                platform_dict["conditional_debug_state"] = m.group("state")
+                continue
+
+            if (
+                "Feature" in line
+                and "Type" in line
+                and "Submode" in line
+                and "Level" in line
+            ):
+                in_debug_conditions = True
+                continue
+
+            if in_debug_conditions:
+                if "|" in line or set(line) <= {"-", " "}:
+                    continue
+                m = p4.match(line)
+                if m:
+                    platform_dict = ret_dict.setdefault("platform_conditions", {})
+                    platform_dict.setdefault("debug_conditions", []).append(
+                        {
+                            "feature": m.group("feature").strip(),
+                            "type": m.group("type"),
+                            "submode": m.group("submode").strip(),
+                            "level": m.group("level"),
+                        }
+                    )
+                    continue
 
             # CPU Utilization High               FALSE        Normal
             m = p1.match(line)

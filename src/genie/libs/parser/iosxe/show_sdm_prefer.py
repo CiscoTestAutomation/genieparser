@@ -53,6 +53,10 @@ class ShowSdmPreferSchema(MetaParser):
             Optional('l2_muticast_entries'): int,
             'l3_muticast_entries': int, 
             Optional('overflow_l3_muticast_entries'): int, 
+            Optional('l3_multicast_entries_stats'): {
+                'disabled': int,
+                'enabled': int,
+            },
             Optional('ipv4_v6_shared_unicast_routes'): int, 
             Optional('overflow_shared_unicast_routes'): int, 
             Optional('policy_based_routing_aces/nat_aces'): int, 
@@ -169,8 +173,12 @@ class ShowSdmPrefer(ShowSdmPreferSchema):
 
         # L3 Multicast entries*:                               16384
         # L3 Multicast entries                                8192 (**)
-        # L3 Multicast entries (Stats)                         32768 (32768)
-        p18 = re.compile(r'^L3 Multicast entries(?:\s+\(Stats\))?\*?\:?\s+(?P<l3_muticast_entries>\d+)(?:\s+\(\d+\))?[\s\(\*\)]*$')
+        # L3 Multicast entries (Stats)                         32768 (16384)
+        p18 = re.compile(
+            r'^L3 Multicast entries(?P<stats>\s+\(Stats\))?\*?\:?\s+'
+            r'(?P<l3_muticast_entries>\d+)'
+            r'(?:\s+\((?P<stats_enabled>\d+)\))?[\s\(\*\)]*$'
+        )
 
         # Overflow L3 Multicast entries*:                      768
         p19 = re.compile(r'^Overflow L3 Multicast entries\*?\:+\s+(?P<overflow_l3_muticast_entries>[\d]+)$')
@@ -432,6 +440,13 @@ class ShowSdmPrefer(ShowSdmPreferSchema):
             if m:
                 groups = m.groupdict()
                 re_dict.update({"l3_muticast_entries":int(groups['l3_muticast_entries'])})
+                if groups['stats'] and groups['stats_enabled']:
+                    re_dict.update({
+                        'l3_multicast_entries_stats': {
+                            'disabled': int(groups['l3_muticast_entries']),
+                            'enabled': int(groups['stats_enabled']),
+                        }
+                    })
                 continue
 
             # Overflow L3 Multicast entries*:                      768

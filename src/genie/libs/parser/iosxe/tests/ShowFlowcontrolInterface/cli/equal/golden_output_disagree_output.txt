@@ -1,0 +1,4 @@
+Port          Send FlowControl  Receive FlowControl  RxPause TxPause
+              admin    oper     admin    oper
+------------  -------- -------- -------- --------    ------- -------
+Twe3/0/1      Unsupp.  Unsupp.  on       disagree    2395193 0

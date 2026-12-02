@@ -1001,3 +1001,79 @@ class ShowSystemRoutingMode(ShowSystemRoutingModeSchema):
                 continue
 
         return ret_dict
+
+
+# Python
+import re
+
+# Metaparser
+from genie.metaparser import MetaParser
+from genie.metaparser.util.schemaengine import Any
+
+
+# ========================================================
+# Schema for 'show system internal dme candidate-list'
+# ========================================================
+class ShowSystemInternalDmeCandidateListSchema(MetaParser):
+    """Schema for show system internal dme candidate-list"""
+
+    schema = {
+        'candidate_dbs': {
+            Any(): {
+                'db_id': int,
+                'pid_holding_lock': int,
+                'db_flag': str,
+            },
+        },
+    }
+
+
+# ========================================================
+# Parser for 'show system internal dme candidate-list'
+# ========================================================
+class ShowSystemInternalDmeCandidateList(
+        ShowSystemInternalDmeCandidateListSchema):
+    """Parser for show system internal dme candidate-list"""
+
+    cli_command = 'show system internal dme candidate-list'
+
+    def cli(self, command, output=None, **kwargs):
+        if output is None:
+            output = self.device.execute(command)
+
+        ret_dict = {}
+
+        # Candidate DB Name DB ID PID Holding Lock DB Flag
+        p1 = re.compile(
+            r'^Candidate +DB +Name +DB +ID +PID +Holding +Lock +DB +Flag$')
+
+        # session-3 8 11369 CANDIDATE_SESSION
+        p2 = re.compile(
+            r'^(?P<candidate_db_name>\S+) +(?P<db_id>\d+) +'
+            r'(?P<pid_holding_lock>\d+) +(?P<db_flag>\S+)$')
+
+        for line in output.splitlines():
+            line = line.strip()
+            if not line:
+                continue
+
+            # Candidate DB Name DB ID PID Holding Lock DB Flag
+            m = p1.match(line)
+            if m:
+                continue
+
+            # session-3 8 11369 CANDIDATE_SESSION
+            m = p2.match(line)
+            if m:
+                groups = m.groupdict()
+                candidate_db_dict = ret_dict.setdefault(
+                    'candidate_dbs', {}).setdefault(
+                        groups['candidate_db_name'], {})
+                candidate_db_dict.update({
+                    'db_id': int(groups['db_id']),
+                    'pid_holding_lock': int(groups['pid_holding_lock']),
+                    'db_flag': groups['db_flag'],
+                })
+                continue
+
+        return ret_dict

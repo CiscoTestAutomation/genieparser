@@ -1,0 +1,8 @@
+Forwarding Manager uRPF IPv6 Configuration on Interface
+
+Interface                 Index        FLAGS
+-------------------------------------------------------------------------------
+TenGigabitEthernet0/0/0.  44           via-rx
+
+ACL: v6acl
+ACL Binding AOM id: 3028

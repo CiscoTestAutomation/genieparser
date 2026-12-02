@@ -1,0 +1,18 @@
+Syslog logging: enabled (11 messages dropped, 1 messages rate-limited,
+                0 flushes, 0 overruns, xml disabled, filtering disabled)
+
+No Active Message Discriminator.
+
+    Console logging: disabled
+    Monitor logging: level debugging, 0 messages logged, xml disabled,
+                     filtering disabled
+    Buffer logging:  level debugging, 1518 messages logged, xml disabled,
+                     filtering disabled
+    Logging Exception size (8192 bytes)
+    Count and timestamp logging messages: disabled
+
+Persistent logging: disabled
+
+    Trap logging: level informational, 1522 message lines logged
+
+Log Buffer (8192 bytes):

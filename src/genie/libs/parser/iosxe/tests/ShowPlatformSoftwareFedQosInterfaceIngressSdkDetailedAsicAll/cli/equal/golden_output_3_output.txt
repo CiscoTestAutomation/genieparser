@@ -1,0 +1,74 @@
+   IPV6 ACL (OID(L3/L2): 0xB27/0x0, No of ACEs: 3)
+
+  IPV6 ACE Key/Mask
+    Class id: 0x0
+    IPv6 Src/Mask: ::/::
+    IPv6 Dst/Mask: ::/::
+    Protocol/Mask: 0x0/0x0
+    DSCP/Mask: 0x8/0x3f
+    TTL Start/End: 0x0/0x0
+    TCP Flags/Mask: 0x0/0x0
+    IP Flags/Mask: 0x0/0x0
+    Src Port Start/End: 0x10/0x20
+    Dst Port Start/End: 0x30/0x40
+    Result Action
+    ...............
+    Remark value: 0
+    Encap value: 0
+    QOS Group: 0
+    Traffic Class: 0
+    Drop Precedence: G
+    Overwrite PHB: N
+    Overwrite QOS Group: N
+    Overwrite Encap: N
+    Overwrite Fwd Tag: N
+    Meter Enabled: Y
+    Meter or Counter offset: 0
+
+  IPV6 ACE Key/Mask
+    Class id: 0x0
+    IPv6 Src/Mask: ::/::
+    IPv6 Dst/Mask: ::/::
+    Protocol/Mask: 0x0/0x0
+    DSCP/Mask: 0x28/0x3f
+    TTL Start/End: 0x0/0x0
+    TCP Flags/Mask: 0x0/0x0
+    IP Flags/Mask: 0x0/0x0
+    Result Action
+    ...............
+    Remark value: 0
+    Encap value: 0
+    QOS Group: 0
+    Traffic Class: 0
+    Drop Precedence: G
+    Overwrite PHB: N
+    Overwrite QOS Group: N
+    Overwrite Encap: N
+    Overwrite Fwd Tag: N
+    Meter Enabled: Y
+    Meter or Counter offset: 1
+
+  IPV6 ACE Key/Mask
+    Class id: 0x0
+    IPv6 Src/Mask: ::/::
+    IPv6 Dst/Mask: ::/::
+    Protocol/Mask: 0x0/0x0
+    DSCP/Mask: 0x8/0x3f
+    TTL Start/End: 0x0/0x0
+    TCP Flags/Mask: 0x0/0x0
+    IP Flags/Mask: 0x0/0x0
+    Src Port Start/End: 0x0/0x0
+    Dst Port Start/End: 0x0/0x0
+    Result Action
+    ...............
+    Remark value: 0
+    Encap value: 0
+    QOS Group: 0
+    Traffic Class: 0
+    Drop Precedence: G
+    Overwrite PHB: N
+    Overwrite QOS Group: N
+    Overwrite Encap: N
+    Overwrite Fwd Tag: N
+    Meter Enabled: Y
+    Meter or Counter offset: 0

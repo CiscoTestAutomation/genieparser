@@ -3018,6 +3018,7 @@ class ShowDeviceTrackingAnchorsSchema(MetaParser):
     schema = {
         'vlan': {
             Any(): {
+                Optional('status'): str,
                 'l3vni': int,
                 'rmac': str,
                 'tunnel_src': str,
@@ -3083,6 +3084,9 @@ class ShowDeviceTrackingAnchors(ShowDeviceTrackingAnchorsSchema):
         # VLAN 2020
         p_vlan = re.compile(r'^VLAN\s+(?P<vlan_id>\d+)$')
 
+        # Status      : READY
+        p_status = re.compile(r'^Status\s*:\s*(?P<status>\S+)$')
+
         # L3VNI       : 33001
         p_l3vni = re.compile(r'^\s*L3VNI\s*:\s*(?P<l3vni>\d+)$')
 
@@ -3115,6 +3119,12 @@ class ShowDeviceTrackingAnchors(ShowDeviceTrackingAnchorsSchema):
                 continue
 
             if current_vlan is None:
+                continue
+
+            # Status      : READY
+            m = p_status.match(line)
+            if m:
+                vlan_dict['status'] = m.group('status')
                 continue
 
             # L3VNI       : 33001

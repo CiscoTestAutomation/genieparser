@@ -30,6 +30,7 @@
     * 'show platform software object-manager switch {switch} F0 object {object}'
     * 'show platform software memory database fed {switch} {switch_var} callsite'
     * 'show platform software memory database fed {switch_var} callsite'
+    * 'show platform software memory database fed switch {member}'
     * 'show platform software memory {process} {hw} active {slot}
        alloc callsite brief'
     * 'show platform software memory {process} {hw} active alloc callsite brief'
@@ -45,6 +46,7 @@
     * 'show platform software process list fp active'
     * 'show platform software process list F0 name {process}'
     * 'show platform software process list FP active name {process} '
+    * 'show platform software process list RP active name {process}'
     * 'show platform software l2vpn fp active atom'
     * 'show platform software adjacency RP active'
     * 'show platform software nat fp active qfp-stats'
@@ -67,11 +69,14 @@
     * 'show platform software nat fp active mapping static'
     * 'show platform software firewall RP active parameter-maps'
     * 'show platform software subslot {subslot} module firmware'
+    * 'show platform software urpf FP active configuration {address_family} interface {interface}'
     * 'show platform software bp crimson content oper'
     * 'show platform software audit monitor status'
     * 'show platform software audit ruleset'
     * show platform software firewall qfp active runtime
     * show platform software ip FP active cef summary
+    * 'show platform software ip {slot} active cef summary'
+    * 'show platform software ipv6 {slot} active cef summary'
     * 'show platform software cpu alloc'
     * show platform software adjacency nexthop-ipfrr
     * show platform software adj fp active
@@ -177,6 +182,113 @@ class ShowPlatformSoftwareCpuAlloc(ShowPlatformSoftwareCpuAllocSchema):
                 ret_dict['template_used'] = match.group('template').strip()
 
         return ret_dict
+
+
+class ShowPlatformSoftwareUrpfConfigurationSchema(MetaParser):
+    """Schema for
+    'show platform software urpf FP active configuration {address_family} interface {interface}'.
+    """
+
+    schema = {
+        'interface': {
+            Any(): {
+                'index': int,
+                'flags': str,
+                Optional('acl'): str,
+                Optional('acl_binding_aom_id'): int,
+            }
+        }
+    }
+
+
+class ShowPlatformSoftwareUrpfConfiguration(
+        ShowPlatformSoftwareUrpfConfigurationSchema):
+    """Parser for
+    'show platform software urpf FP active configuration {address_family} interface {interface}'.
+    """
+
+    cli_command = (
+        'show platform software urpf FP active configuration '
+        '{address_family} interface {interface}')
+
+    def cli(self, address_family='ipv4', interface='', output=None):
+        if output is None:
+            output = self.device.execute(self.cli_command.format(
+                address_family=address_family, interface=interface))
+
+        result = {}
+        active_interface = None
+        # TenGigabitEthernet0/0/0.  44           allow-self-ping, via-any
+        interface_pattern = re.compile(
+            r'^(?P<interface>\S+)\s+(?P<index>\d+)\s+(?P<flags>.+)$')
+        # ACL: 20
+        acl_pattern = re.compile(r'^ACL:\s*(?P<acl>\S+)$')
+        # ACL Binding AOM id: 3026
+        acl_binding_pattern = re.compile(
+            r'^ACL Binding AOM id:\s*(?P<id>\d+)$')
+
+        for line in output.splitlines():
+            line = line.strip()
+            match = interface_pattern.match(line)
+            if match:
+                active_interface = interface or match.group('interface').rstrip('.')
+                result.setdefault('interface', {})[active_interface] = {
+                    'index': int(match.group('index')),
+                    'flags': match.group('flags').strip(),
+                }
+                continue
+
+            match = acl_pattern.match(line)
+            if match and active_interface:
+                result['interface'][active_interface]['acl'] = match.group('acl')
+                continue
+
+            match = acl_binding_pattern.match(line)
+            if match and active_interface:
+                result['interface'][active_interface][
+                    'acl_binding_aom_id'] = int(match.group('id'))
+
+        return result
+
+
+class ShowPlatformSoftwareIpsecFpActiveInventorySchema(MetaParser):
+    """Schema for show platform software ipsec fp active inventory."""
+
+    schema = {
+        'ipsec_inventory': {
+            'flow_count': int,
+            Optional('object_counts'): {Any(): int},
+        }
+    }
+
+
+class ShowPlatformSoftwareIpsecFpActiveInventory(
+    ShowPlatformSoftwareIpsecFpActiveInventorySchema
+):
+    """Parse IOS-XE forwarding-processor IPsec inventory object counts."""
+
+    cli_command = 'show platform software ipsec fp active inventory'
+
+    def cli(self, output=None):
+        if output is None:
+            output = self.device.execute(self.cli_command)
+
+        parsed = {'ipsec_inventory': {'object_counts': {}}}
+        count_line = re.compile(
+            r'^\s*(?P<name>[\w ]+?)\s+count:\s*(?P<count>\d+)\s*$'
+        )
+        for line in output.splitlines():
+            match = count_line.match(line)
+            if not match:
+                continue
+            name = '_'.join(match.group('name').lower().split())
+            count = int(match.group('count'))
+            parsed['ipsec_inventory']['object_counts'][name] = count
+            if name == 'flow':
+                parsed['ipsec_inventory']['flow_count'] = count
+        if not parsed['ipsec_inventory']['object_counts']:
+            return {}
+        return parsed
 
 
 class ShowPlatformSoftwareSlotActiveMonitorMemSchema(MetaParser):
@@ -3480,6 +3592,9 @@ class ShowPlatformSoftwareSteeringPolicyPermissions(
             else:
                 cmd = self.cli_command[0].format(sgt=sgt, dgt=dgt, switch=switch)
             output = self.device.execute(cmd)
+
+        if not output.strip():
+            return {}
         parsed_dict = {}
 
         sgt_dict = parsed_dict.setdefault("policy_permissions", {})
@@ -3538,6 +3653,9 @@ class ShowPlatformSoftwareSteeringPolicyService(
                 cmd = self.cli_command[0].format(switch=switch, service_id=service_id)
             output = self.device.execute(cmd)
 
+        if not output.strip():
+            return {}
+
         parsed_dict = {}
         vnid_dict = parsed_dict.setdefault("policy_service", {})
         policy_service_dict = oper_fill_tabular(
@@ -3595,6 +3713,9 @@ class ShowPlatformSoftwareSteeringPolicyServiceAll(
             else:
                 cmd = self.cli_command[0].format(switch=switch)
             output = self.device.execute(cmd)
+
+        if not output.strip():
+            return {}
 
         parsed_dict = {}
         services_dict = oper_fill_tabular(
@@ -3664,6 +3785,9 @@ class ShowPlatformSoftwareSteeringPolicySummary(
             else:
                 cmd = self.cli_command[0].format(switch=switch)
             output = self.device.execute(cmd)
+
+        if not output.strip():
+            return {}
 
         parsed_dict = {}
         policy_index_dict = oper_fill_tabular(
@@ -7935,7 +8059,53 @@ class ShowPlatformSoftwareIomdMacsecInterfacePortDetail(
 
 
 # ======================================================
-# Parser for 'show platform software memory database fed switch active callsite'
+# Parser for 'show platform software memory database fed switch {member}'
+# ======================================================
+class ShowPlatformSoftwareMemoryDatabaseFedObjectsSchema(MetaParser):
+    """Schema for show platform software memory database fed switch {member}."""
+
+    schema = {
+        'objects': {
+            Any(): {
+                'created': int,
+                'destroyed': int,
+                'diff': int,
+            },
+        },
+    }
+
+
+class ShowPlatformSoftwareMemoryDatabaseFedObjects(
+        ShowPlatformSoftwareMemoryDatabaseFedObjectsSchema):
+    """Parser for show platform software memory database fed switch {member}."""
+
+    cli_command = 'show platform software memory database fed switch {member}'
+
+    def cli(self, member, output=None):
+        if output is None:
+            output = self.device.execute(self.cli_command.format(member=member))
+        result = {}
+        # [npi_fnf] type npi_fnf_exp_list_node/0f4cbbfe375b73f495e9671471a50454/0 created:65 destroyed:0 diff:65
+        pattern = re.compile(
+            r'^\[\S+\]\s+type\s+(?P<name>[^/\s]+)/\S+\s+'
+            r'created:\s*(?P<created>\d+)\s+destroyed:\s*'
+            r'(?P<destroyed>\d+)\s+diff:\s*(?P<diff>-?\d+)\s*$')
+        for line in output.splitlines():
+            # [npi_fnf] type npi_fnf_exp_list_node/0f4cbbfe375b73f495e9671471a50454/0 created:70 destroyed:5 diff:65
+            match = pattern.match(line.strip())
+            if match:
+                fields = match.groupdict()
+                name = fields.pop('name')
+                counts = {key: int(value) for key, value in fields.items()}
+                row = result.setdefault('objects', {}).setdefault(
+                    name, dict.fromkeys(counts, 0))
+                for key, value in counts.items():
+                    row[key] += value
+        return result
+
+
+# ======================================================
+# Parser for memory database FED callsite commands
 # ======================================================
 class ShowPlatformSoftwareMemoryDatabaseFedSwitchActiveCallsiteSchema(MetaParser):
     """Schema for show platform software memory database fed switch active callsite"""
@@ -10839,6 +11009,18 @@ class ShowPlatformSoftwareProcessListFPActiveName(ShowPlatformSoftwareProcessLis
             show_output = output
         return super().cli(process=process, output = show_output)
 
+
+class ShowPlatformSoftwareProcessListRPActiveName(ShowPlatformSoftwareProcessListF0Name):
+    """Parser for show platform software process list RP active name {process}."""
+
+    cli_command = 'show platform software process list RP active name {process}'
+
+    def cli(self, process, output=None):
+        if output is None:
+            output = self.device.execute(
+                self.cli_command.format(process=process))
+        return super().cli(process=process, output=output)
+
 class ShowPlatformSoftwareL2vpnFpActiveAtomSchema(MetaParser):
     """Schema for show platform software l2vpn fp active atom"""
     schema = {
@@ -12962,11 +13144,11 @@ class ShowPlatformSoftwareTraceLevelIosRpActiveInPki(ShowPlatformSoftwareTraceLe
 class ShowPlatformSoftwareFirewallRPActiveZonesSchema(MetaParser):
     '''Schema for show platform software firewall RP active zones
 	          show platform software firewall FP active zones'''
-schema = {
+    schema = {
         'zones': {
             Any(): {
                 'zone_name': str,
-                'parameter_map': str,
+                Optional('parameter_map'): str,
                 Optional('obj_id'): int,
             }
         }
@@ -12985,6 +13167,9 @@ class ShowPlatformSoftwareFirewallRPActiveZones(ShowPlatformSoftwareFirewallRPAc
                 output = self.device.execute(cmd)
             else:
                 out = output
+
+        if not output.strip():
+            return {}
 
         # Init return dictionary
         parsed = {}
@@ -17116,6 +17301,34 @@ class ShowPlatformSoftwareIpFpActiveCefSummary(ShowPlatformSoftwareIpFpActiveCef
             ret_dict.setdefault("forwarding_table_summary", {})["entries"] = entries
 
         return ret_dict
+
+
+class ShowPlatformSoftwareIpActiveCefSummary(
+    ShowPlatformSoftwareIpFpActiveCefSummary
+):
+    """Parser for show platform software ip {slot} active cef summary."""
+
+    cli_command = 'show platform software ip {slot} active cef summary'
+
+    def cli(self, slot, output=None):
+        if output is None:
+            output = self.device.execute(
+                self.cli_command.format(slot=slot))
+        return super().cli(output=output)
+
+
+class ShowPlatformSoftwareIpv6ActiveCefSummary(
+    ShowPlatformSoftwareIpFpActiveCefSummary
+):
+    """Parser for show platform software ipv6 {slot} active cef summary."""
+
+    cli_command = 'show platform software ipv6 {slot} active cef summary'
+
+    def cli(self, slot, output=None):
+        if output is None:
+            output = self.device.execute(
+                self.cli_command.format(slot=slot))
+        return super().cli(output=output)
 
 
 class ShowPlatformSoftwareAdjacencyNexthopIpfrrSchema(MetaParser):

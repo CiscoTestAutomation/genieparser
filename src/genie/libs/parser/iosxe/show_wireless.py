@@ -44,7 +44,7 @@ class ShowWirelessInterfaceSummarySchema(MetaParser):
                 "vlan_id": int,
                 "ip_address": str,
                 "ip_netmask": str,
-                "nat_ip_address": str,
+                Optional("nat_ip_address"): str,
                 "mac_address": str,
                 Optional("ipv6_addresses"): ListOf(str),
             }
@@ -68,13 +68,14 @@ class ShowWirelessInterfaceSummary(ShowWirelessInterfaceSummarySchema):
         ret_dict = {}
 
         # Vlan121  Management  121  192.0.2.10  255.255.255.0  0.0.0.0  001e.496d.ccff
+        # Vlan147  Management  147  192.0.2.147  255.255.255.0  0200.0000.0147
         p_interface = re.compile(
             r"^(?P<interface_name>\S+)\s+"
             r"(?P<interface_type>\S+)\s+"
             r"(?P<vlan_id>\d+)\s+"
             r"(?P<ip_address>\S+)\s+"
             r"(?P<ip_netmask>\S+)\s+"
-            r"(?P<nat_ip_address>\S+)\s+"
+            r"(?:(?P<nat_ip_address>\S+)\s+)?"
             r"(?P<mac_address>[0-9a-fA-F.:-]+)$"
         )
 
@@ -88,9 +89,12 @@ class ShowWirelessInterfaceSummary(ShowWirelessInterfaceSummarySchema):
             line = line.strip()
 
             # Vlan121  Management  121  192.0.2.10  255.255.255.0  0.0.0.0  001e.496d.ccff
+            # Vlan147  Management  147  192.0.2.147  255.255.255.0  0200.0000.0147
             match = p_interface.match(line)
             if match:
                 interface_data = match.groupdict()
+                if interface_data["nat_ip_address"] is None:
+                    interface_data.pop("nat_ip_address")
                 current_interface = Common.convert_intf_name(
                     interface_data.pop("interface_name")
                 )

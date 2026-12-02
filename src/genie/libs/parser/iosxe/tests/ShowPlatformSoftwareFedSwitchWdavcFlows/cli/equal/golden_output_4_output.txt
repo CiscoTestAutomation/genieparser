@@ -1,0 +1,22 @@
+show platform software fed switch 2 wdavc flows
+CurrFlows=8, Watermark=8
+
+IX  |IP1                                     |IP2                                     |PORT1|PORT2|L3   |L4   |VRF |TIMEOUT|APP                             |TUPLE   |FLOW     |IS FIF  |CLIENTS|BYPASS|FINAL |#PKTS |BYPASS|
+    |                                        |                                        |     |     |PROTO|PROTO|VLAN|SEC  HL|NAME                            |TYPE    |TYPE     |SWAPPED |ALLW BP|      |      |      |PKT   |
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+1   |31.4.0.103                              |203.0.113.2                             |41002|53   |1    |17   |0   |7    FL|unknown                         |Full    |Real Flow|Yes     |0x00   |False |False |4     |0     |
+magic 0x1c1c1c1c ft inst 0x758c5c030d20 timer 0x758c5c494c00 msg ref_cnt 0 flags 0x80114 vis appid 1 sgt1 0 sgt2 0
+2   |31.4.0.105                              |203.0.113.2                             |41004|53   |1    |17   |0   |7    FL|unknown                         |Full    |Real Flow|Yes     |0x00   |False |False |4     |0     |
+magic 0x1c1c1c1c ft inst 0x758c5c030d20 timer 0x758c5f6de4d0 msg ref_cnt 0 flags 0x80114 vis appid 1 sgt1 0 sgt2 0
+3   |31.4.0.106                              |203.0.113.2                             |41005|53   |1    |17   |0   |7    FL|unknown                         |Full    |Real Flow|Yes     |0x00   |False |False |4     |0     |
+magic 0x1c1c1c1c ft inst 0x758c5c030d20 timer 0x758c5c0bc7e0 msg ref_cnt 0 flags 0x80114 vis appid 1 sgt1 0 sgt2 0
+4   |31.4.0.101                              |203.0.113.2                             |41000|53   |1    |17   |0   |7    FL|unknown                         |Full    |Real Flow|Yes     |0x00   |False |False |4     |0     |
+magic 0x1c1c1c1c ft inst 0x758c5c030d20 timer 0x758c5f6de5a0 msg ref_cnt 0 flags 0x80114 vis appid 1 sgt1 0 sgt2 0
+5   |31.4.0.102                              |203.0.113.2                             |41001|53   |1    |17   |0   |7    FL|unknown                         |Full    |Real Flow|Yes     |0x00   |False |False |4     |0     |
+magic 0x1c1c1c1c ft inst 0x758c5c030d20 timer 0x758c5f6f5970 msg ref_cnt 0 flags 0x80114 vis appid 1 sgt1 0 sgt2 0
+6   |31.4.0.107                              |203.0.113.2                             |41006|53   |1    |17   |0   |7    FL|unknown                         |Full    |Real Flow|Yes     |0x00   |False |False |4     |0     |
+magic 0x1c1c1c1c ft inst 0x758c5c030d20 timer 0x758c5c507180 msg ref_cnt 0 flags 0x80114 vis appid 1 sgt1 0 sgt2 0
+7   |31.4.0.109                              |203.0.113.2                             |41008|53   |1    |17   |0   |7    FL|unknown                         |Full    |Real Flow|Yes     |0x00   |False |False |4     |0     |
+magic 0x1c1c1c1c ft inst 0x758c5c030d20 timer 0x758c5c0bbb10 msg ref_cnt 0 flags 0x80114 vis appid 1 sgt1 0 sgt2 0
+8   |31.4.0.110                              |203.0.113.2                             |41009|53   |1    |17   |0   |7    FL|unknown                         |Full    |Real Flow|Yes     |0x00   |False |False |4     |0     |
+magic 0x1c1c1c1c ft inst 0x758c5c030d20 timer 0x758c5f6fe930 msg ref_cnt 0 flags 0x80114 vis appid 1 sgt1 0 sgt2 0

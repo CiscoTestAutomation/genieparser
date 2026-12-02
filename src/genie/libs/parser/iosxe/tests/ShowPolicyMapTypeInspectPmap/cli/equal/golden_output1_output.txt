@@ -1,0 +1,4 @@
+Policy Map type inspect generic-policy
+  Class class-with-action
+    Inspect
+  Class class-without-action

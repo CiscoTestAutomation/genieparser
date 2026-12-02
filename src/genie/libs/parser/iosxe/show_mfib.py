@@ -6,6 +6,7 @@
         *  show ip mfib summary
         *  show ipv6 mfib interface 
         *  show ipv6 mfib active
+        *  show ip mfib count
     * show ip mrib route summary
 """
 # Python
@@ -374,6 +375,103 @@ class ShowIpMfibCount(ShowIpMfibCountSchema):
                 continue
 
         return ret_dict
+
+# ======================================================
+# Parser for 'show ip mfib count'
+# ======================================================
+
+class ShowIpMfibRouteCountSchema(MetaParser):
+    """Schema for per-group totals from show ip mfib count."""
+
+    schema = {
+        'group': {
+            Any(): {
+                'source': {
+                    Any(): {
+                        'sw_forwarding': str,
+                        'hw_forwarding': str,
+                    },
+                },
+                'total': {
+                    'source_count': int,
+                    'packet_count': int,
+                },
+            },
+        },
+    }
+
+
+class ShowIpMfibRouteCount(ShowIpMfibRouteCountSchema):
+    """Parse per-group source and packet totals from show ip mfib count."""
+
+    cli_command = 'show ip mfib count'
+
+    def cli(self, output=None):
+        if output is None:
+            output = self.device.execute(self.cli_command)
+
+        group_pattern = re.compile(r'^Group:\s*(?P<group>\S+)\s*$')
+        totals_pattern = re.compile(
+            r'^Totals\s*-\s*Source count:\s*(?P<source_count>[\d,]+),\s*'
+            r'Packet count:\s*(?P<packet_count>[\d,]+)\s*$'
+        )
+        source_pattern = re.compile(r'^Source:\s*(?P<source>[^,\s]+),?\s*$')
+        forwarding_pattern = re.compile(
+            r'^(?P<kind>SW|HW) Forwarding:\s*(?P<forwarding>[^,]+),\s*Other:'
+        )
+
+        groups = {}
+        current_group = None
+        current_source = None
+
+        for line in output.splitlines():
+            line = line.strip()
+            if not line:
+                continue
+
+            group_match = group_pattern.match(line)
+            if group_match:
+                current_group = group_match.group('group')
+                current_source = None
+                groups[current_group] = {'source': {}}
+                continue
+
+            source_match = source_pattern.match(line)
+            if source_match and current_group:
+                current_source = source_match.group('source')
+                groups[current_group]['source'][current_source] = {}
+                continue
+
+            forwarding_match = forwarding_pattern.match(line)
+            if forwarding_match and current_group and current_source:
+                key = (
+                    'sw_forwarding'
+                    if forwarding_match.group('kind') == 'SW'
+                    else 'hw_forwarding'
+                )
+                groups[current_group]['source'][current_source][key] = (
+                    forwarding_match.group('forwarding').strip()
+                )
+                continue
+
+            totals_match = totals_pattern.match(line)
+            if totals_match and current_group:
+                total = {
+                    'source_count': int(totals_match.group('source_count').replace(',', '')),
+                    'packet_count': int(totals_match.group('packet_count').replace(',', '')),
+                }
+                groups[current_group]['total'] = total
+                current_source = None
+
+        groups_with_totals = {
+            group: values
+            for group, values in groups.items()
+            if 'total' in values
+        }
+        result = {}
+        if groups_with_totals:
+            result['group'] = groups_with_totals
+        return result
 
 # ======================================================
 # Parser for 'show ip mfib active'

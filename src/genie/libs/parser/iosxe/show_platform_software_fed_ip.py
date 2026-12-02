@@ -3946,6 +3946,9 @@ class ShowPlatformSoftwareFedIpIgmpSnoopingGroup(ShowPlatformSoftwareFedIpIgmpSn
             cmd = self.cli_command.format(switch=switch, module=module)
             output = self.device.execute(cmd)
 
+        if not output.strip():
+            return {}
+
         ret_dict = {}
         groups = []
 

@@ -1,0 +1,48 @@
+service system hypershield connect session ./agwctl policies show
+
+Client got: ok
+Data: 
+
+╔═══════════════════════════════════════════════════════════════╗
+║  Total Policies: 89                                           ║
+╚═══════════════════════════════════════════════════════════════╝
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Policy: SmartSwitchNetworkPolicy/default/vxlan-np-allow-vrf-vxlan-9007
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Total Rules:    2
+
+  ┌─ Rule 1 ─────────────────────────────────────────────────────
+  │ Action:      Allow
+  │ Rule Name:   6a4e725bc9fb21eecae1ae165eecf9559c752cb31609e312008d041baccecca9
+  │
+  │ Source:
+  │   • CIDR: 0.0.0.0/0
+  │   • VRF: vxlan-9007
+  │
+  │ Destination:
+  │   • CIDR: 0.0.0.0/0
+  │   • VRF: vxlan-9007
+  │   • Protocol: POLICY_PROTOCOL_TCP
+  │   • Port: 0-65535
+  │   • Protocol: POLICY_PROTOCOL_UDP
+  │   • Port: 0-65535
+  │
+  └───────────────────────────────────────────────────────────────
+  │
+  ┌─ Rule 2 ─────────────────────────────────────────────────────
+  │ Action:      Allow
+  │ Rule Name:   f20575c6d8728e0c69940b0a5e04b96140385eed0cc139b9dc39b6560104f760
+  │
+  │ Source:
+  │   • CIDR: ::/0
+  │   • VRF: vxlan-9007
+  │
+  │ Destination:
+  │   • CIDR: ::/0
+  │   • VRF: vxlan-9007
+  │   • Protocol: POLICY_PROTOCOL_TCP
+  │   • Port: 0-65535
+  │   • Protocol: POLICY_PROTOCOL_UDP
+  │   • Port: 0-65535
+  │

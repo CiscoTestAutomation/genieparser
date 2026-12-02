@@ -1,0 +1,86 @@
+iolxtr11#show lisp multihoming site-id 600 instance-id *
+LISP L2 Multihoming Information for LISP top ID 0
+
+Multihoming Site ID: 600
+
+  Instance-ID:         1101
+    VLAN:              101
+    MST Instance:      -
+    Mode:              Single-Active
+    Peer Sync:         Enabled
+    DF Status:         Standby
+    STP Tracking:      Enabled
+    Root ID:           32869.AABB.CC00.6F00
+    Root Port Site:    None
+    Root Path Cost:    0
+    Interface(s):      Et0/3
+    Interface Status:  Up
+    L2 Host Count:     0
+    Multihoming Peers:
+      Locator           Pri/Wgt      Reachability        Root-ID               Root-Site   Root-Cost
+      100.11.11.11       10 / 50     site-self           32869.AABB.CC00.6F00  none        0
+      100.22.22.22       10 / 50     reachable           32869.AABB.CC00.6F00  600         200
+LISP L2 Multihoming Information for LISP top ID 0
+
+Multihoming Site ID: 600
+
+  Instance-ID:         1102
+    VLAN:              102
+    MST Instance:      -
+    Mode:              Single-Active
+    Peer Sync:         Enabled
+    DF Status:         Active
+    STP Tracking:      Enabled
+    Root ID:           32870.AABB.CC00.6F00
+    Root Port Site:    None
+    Root Path Cost:    0
+    Interface(s):      Et0/3
+    Interface Status:  Up
+    L2 Host Count:     0
+    Multihoming Peers:
+      Locator           Pri/Wgt      Reachability        Root-ID               Root-Site   Root-Cost
+      100.11.11.11       10 / 50     site-self           32870.AABB.CC00.6F00  none        0
+      100.22.22.22       10 / 50     reachable           32870.AABB.CC00.6F00  600         200
+LISP L2 Multihoming Information for LISP top ID 0
+
+Multihoming Site ID: 600
+
+  Instance-ID:         1103
+    VLAN:              103
+    MST Instance:      -
+    Mode:              Single-Active
+    Peer Sync:         Enabled
+    DF Status:         Standby
+    STP Tracking:      Enabled
+    Root ID:           32871.AABB.CC00.6F00
+    Root Port Site:    None
+    Root Path Cost:    0
+    Interface(s):      Et0/3
+    Interface Status:  Up
+    L2 Host Count:     0
+    Multihoming Peers:
+      Locator           Pri/Wgt      Reachability        Root-ID               Root-Site   Root-Cost
+      100.11.11.11       10 / 50     site-self           32871.AABB.CC00.6F00  none        0
+      100.22.22.22       10 / 50     reachable           32871.AABB.CC00.6F00  600         200
+LISP L2 Multihoming Information for LISP top ID 0
+
+Multihoming Site ID: 600
+
+  Instance-ID:         1104
+    VLAN:              104
+    MST Instance:      -
+    Mode:              Single-Active
+    Peer Sync:         Enabled
+    DF Status:         Active
+    STP Tracking:      Enabled
+    Root ID:           32872.AABB.CC00.6F00
+    Root Port Site:    None
+    Root Path Cost:    0
+    Interface(s):      Et0/3
+    Interface Status:  Up
+    L2 Host Count:     0
+    Multihoming Peers:
+      Locator           Pri/Wgt      Reachability        Root-ID               Root-Site   Root-Cost
+      100.11.11.11       10 / 50     site-self           32872.AABB.CC00.6F00  none        0
+      100.22.22.22       10 / 50     reachable           32872.AABB.CC00.6F00  600         200
+iolxtr11#

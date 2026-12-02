@@ -1,0 +1,4 @@
+Router#show ip access-lists acl1
+Role-based IP access list acl1
+    10 permit icmp (5 matches)
+    20 deny udp

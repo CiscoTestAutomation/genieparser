@@ -1,0 +1,24 @@
+Config Updater
+------------------------------------
+  Current state:                Executing Get
+  Pending local changes:        No
+  Local config change count:    0
+  Last local config change(UTC): N/A
+  Next config save is scheduled.
+  Next config save time(UTC): 2026-11-10 21:33:12
+
+Latest operation
+------------------------------------
+  Cloud config ready
+
+  Download running config: Pass
+    start time(UTC): 2026-11-10 21:02:55
+    result time(UTC): 2026-11-10 21:03:11
+    Downloaded config location: /flash/meraki/config_updater/monitor/dwnld_running.config
+  Apply running config: Pass
+    start time(UTC): 2026-11-10 21:03:11
+    result time(UTC): 2026-11-10 21:03:12
+  Get running config: In progress
+    start time(UTC): 2026-11-10 21:03:12
+  Get presigned url: Not started
+  Upload config: Not started

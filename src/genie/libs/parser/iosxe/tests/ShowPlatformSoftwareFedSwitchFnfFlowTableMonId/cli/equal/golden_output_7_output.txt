@@ -1,0 +1,20 @@
+show platform software fed switch 2 fnf flow-table mon-id 5764607523034234882 asic 0 start-index 0 num-flows 100 
+Internal Flow Monitors for AVC - Monitor ID: 5764607523034234882, ASIC: 0       
+Range: 0 to 100 (start_index: 0, num_flows: 100)                                
+==================================================                              
+Internal Flow Monitors from FED Cache for AVC:                                  
+Monitor ID: 5764607523034234882, ASIC: 0, Range: 0 to 100                       
+==================================================                              
+
+Flow Table for ASIC 0 - Direct from FED Cache:                                  
+===================================================================================================================================================================================================     
+FlowID   Source IP                               Dest IP                                 Proto  SrcPort DstPort PktCnt       ByteCnt      CreateTime   LastHit      Dir WDAVC_Del  WDAVC_Aware HW_AppID 
+===================================================================================================================================================================================================     
+3        2001:db8:1811:22::80                    2001:db8:1811:22::10                    TCP    666     1058    1242         93564        07:42:17     07:42:37     IN  NO         YES        0         
+2        2001:db8:1811:22::10                    2001:db8:1811:22::80                    TCP    1058    666     1659         236616       07:42:17     07:42:37     IN  NO         YES        0         
+===================================================================================================================================================================================================     
+Summary: Total flows in cache: 2 | Displayed: 2 | Stale flows: 0                
+
+Internal AVC flow monitor data successfully retrieved from FED cache            
+
+C9250L#

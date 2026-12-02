@@ -432,6 +432,9 @@ class ShowPlatformSoftwareFedPuntEntries(ShowPlatformSoftwareFedPuntEntriesSchem
                 cmd = self.cli_command[1]
             output = self.device.execute(cmd)
 
+        if not output.strip():
+            return {}
+
         ret_dict = {}
 
         punt_dict = oper_fill_tabular(

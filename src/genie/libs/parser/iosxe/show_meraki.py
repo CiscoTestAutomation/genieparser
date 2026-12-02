@@ -458,6 +458,8 @@ class ShowMerakiConfigUpdaterSchema(MetaParser):
             'current_state': str,
             Optional('pending_local_changes'): bool,
             Optional('pending_local_changes_reason'): str,
+            Optional('local_config_change_count'): int,
+            Optional('last_local_config_change'): str,
             Optional('last_save_time'): str,
             Optional('next_save_scheduled'): bool,
             Optional('next_save_time'): str
@@ -552,6 +554,13 @@ class ShowMerakiConfigUpdater(ShowMerakiConfigUpdaterSchema):
         p2a = re.compile(
             r"^(?:\*\*)?Pending local changes:\s+(Yes|No)(?:\s+\((.*)\))?(?:\*\*)?$"
         )
+
+        # Local config change count:    0
+        p2b = re.compile(r"^Local config change count:\s+(?P<local_config_change_count>\d+)$")
+
+        # Last local config change(UTC): N/A
+        # Last local config change(UTC): 2026-11-10 18:47:27
+        p2c = re.compile(r"^Last local config change\(UTC\):\s+(?P<last_local_config_change>N/A|\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})$")
 
         # Last config save time(UTC): 2025-03-18 22:19:16
         p3 = re.compile(r"^Last config save time\(UTC\):\s+(.*)$")
@@ -659,6 +668,21 @@ class ShowMerakiConfigUpdater(ShowMerakiConfigUpdaterSchema):
                 config_updater_dict['pending_local_changes'] = m.group(1) == 'Yes'
                 if m.group(2):
                     config_updater_dict['pending_local_changes_reason'] = m.group(2)
+                continue
+
+            # Local config change count:    0
+            m = p2b.match(line)
+            if m:
+                groups = m.groupdict()
+                config_updater_dict['local_config_change_count'] = int(
+                    groups['local_config_change_count'])
+                continue
+
+            # Last local config change(UTC): N/A
+            # Last local config change(UTC): 2026-11-10 18:47:27
+            m = p2c.match(line)
+            if m:
+                config_updater_dict.update(m.groupdict())
                 continue
 
             # Last config save time(UTC): 2025-03-18 22:19:16

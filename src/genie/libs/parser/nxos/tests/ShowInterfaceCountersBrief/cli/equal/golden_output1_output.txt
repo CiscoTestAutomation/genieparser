@@ -1,0 +1,11 @@
+show interface spo512 counters brief
+
+
+-------------------------------------------------------------------------------
+Interface         Input Rate (avg)    Output Rate (avg)   
+                  ------------------  ------------------  
+                  Rate     Total      Rate     Total        Rate averaging
+                  MB/s     Frames     MB/s     Frames       interval (seconds)
+-------------------------------------------------------------------------------
+SPo512            0        3586       0        3586         30      
+                  0        3080       0        3080         300

@@ -15,6 +15,7 @@ expected_output = {
         "protected": False,
         "negotiation_of_trunk": True,
         "capture_vlans": "all",
+        "voice_vlan": "none",
         "encapsulation": {
             "operational_encapsulation": "dot1q",
             "native_vlan": "1",
@@ -53,6 +54,7 @@ expected_output = {
         "negotiation_of_trunk": True,
         "capture_vlans": "all",
         "switchport_mode": "trunk",
+        "voice_vlan": "none",
     },
     "GigabitEthernet1/0/5": {
         "switchport_mode": "static access",
@@ -69,6 +71,7 @@ expected_output = {
         "unknown_multicast_blocked": False,
         "protected": False,
         "negotiation_of_trunk": False,
+        "voice_vlan": "none",
         "capture_vlans": "all",
         "encapsulation": {
             "native_vlan": "1",

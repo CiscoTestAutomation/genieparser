@@ -1,0 +1,9 @@
+AIC imap policy summary
+Number of downloaded policies: 1
+Number of active policies: 1
+Number of dirty policies: 0
+
+Policy list
+Cg_id         Label         Dirty flag
+----------------------------------------
+4237968       23            false

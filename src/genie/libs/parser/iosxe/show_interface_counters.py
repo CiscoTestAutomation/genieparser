@@ -92,8 +92,12 @@ class ShowInterfaceCounters(ShowInterfaceCountersSchema):
                 else:
                     key.append(line) ###Port       OutOctets   OutUcastPkts   OutMcastPkts   OutBcastPkts
         
-        ##Gets the port from key, Eg;{port:{}}
-        main_key=key[0].split()[0].lower()
+        if not key or not value:
+            return {}
+
+        # The schema requires "port" as the top-level key, regardless of
+        # the interface name or the label used by the device output.
+        main_key = "port"
         ##Gets the portname for port  Eg;{port:{po60:{}}} 
         port=value[0].split()[0].lower()
         

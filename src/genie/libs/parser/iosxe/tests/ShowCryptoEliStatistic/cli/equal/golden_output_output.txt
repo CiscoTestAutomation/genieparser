@@ -1,0 +1,10 @@
+show crypto eli statistic
+Software Crypto Engine              Count       msec
+Create DH phase 1                       4        6.5
+Create DH shared secret                50        1.8
+Delete DH phase 1                       2        0.0
+Total flow Id space: 1000, free: 1000, allocation failed: 0
+
+IOSXE-ESP(14)                       Count       msec
+Create IPSec SA (by keys)             100        0.4
+Delete IPSec SA                        80        0.0

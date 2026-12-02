@@ -41,6 +41,7 @@ class ShowRouteMapAllSchema(MetaParser):
                         Optional('match_as_path_list'): str,
                         Optional('match_interface'): str,
                         Optional('match_prefix_list'): str,
+                        Optional('match_track'): int,
                         Optional('match_access_list'): str,
                         Optional('match_as_number_list'): str,
                         Optional('match_prefix_list_v6'): str,
@@ -146,6 +147,10 @@ class ShowRouteMapAll(ShowRouteMapAllSchema):
         # ip address prefix-lists: test-test
         p3 = re.compile(r'^\s*ip *address *prefix-lists:'
                         r' *(?P<match_prefix_list>.+)$')
+
+        # track-object 1
+        p_match_track = re.compile(
+            r'^\s*track-object +(?P<match_track>\d+)$')
 
         #ip address (access-lists): pbr-acl
         p3_1 = re.compile(r'^\s*ip\saddress\s\(access\-lists\)\:\s(?P<match_access_list>.+)')
@@ -345,6 +350,13 @@ class ShowRouteMapAll(ShowRouteMapAllSchema):
             if m:
                 route_map_dict[name]['statements'][statements]['conditions']\
                 ['match_prefix_list'] = str(m.groupdict()['match_prefix_list'])
+                continue
+
+            # track-object 1
+            m = p_match_track.match(line)
+            if m and clause_type == 'Match':
+                route_map_dict[name]['statements'][statements]['conditions']\
+                ['match_track'] = int(m.group('match_track'))
                 continue
 
             # ip address (access-lists): pbr-acl

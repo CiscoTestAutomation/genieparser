@@ -1,0 +1,23 @@
+slot 1 dpu 1 quoted "dpctl show pipeline statistics datapath-assist"
+
+Total packets received           : 123663
+Total packets sent               : 10711
+Total packets dropped            : 112125
+Total packets dropped by policy  : 111436
+Current Sessions on worker      1: 6
+Current Sessions on worker      2: 6
+Current Sessions on worker      3: 5
+Current Sessions on worker      4: 8
+Current Sessions on worker      5: 6
+Current Sessions on worker      6: 10
+Current Sessions on worker      7: 7
+Current Sessions on worker      8: 6
+Current Sessions on worker      9: 4
+Current Sessions on worker     10: 9
+Current Sessions on worker     11: 6
+Current Sessions on worker     12: 5
+Unsupported ICMP Code                              : 16
+Iflow exist                                        : 3264
+Session idle aged                                  : 157
+Session deleted                                    : 157
+ARM header missing                                 : 97

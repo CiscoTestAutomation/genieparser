@@ -19,6 +19,7 @@ expected_output = {
       },
       "switchport_enable":True,
       "switchport_mode":"trunk",
-      "trunk_vlans":"all"
+      "trunk_vlans":"all",
+      "voice_vlan": "none",
    }
 } 

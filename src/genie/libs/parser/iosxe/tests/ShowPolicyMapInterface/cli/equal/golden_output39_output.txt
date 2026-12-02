@@ -1,0 +1,13 @@
+GigabitEthernet3/0/0
+  Service-policy output: grandparent
+    Class-map: class-default (match-any)
+      0 packets, 0 bytes
+      Match: any
+      Service-policy : parent
+        Class-map: parent-class (match-all)
+          0 packets, 0 bytes
+          Service-policy : child
+            Class-map: child-class (match-all)
+              0 packets, 0 bytes
+              police:
+                  rate 1000000000 bps, burst 31250000 bytes

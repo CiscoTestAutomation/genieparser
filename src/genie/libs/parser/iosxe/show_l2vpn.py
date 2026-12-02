@@ -19,6 +19,7 @@ IOSXE parsers for the following show commands:
     * show ethernet service instance
     * show ethernet service instance id {service_instance_id} interface {interface} detail
     * show ethernet service instance id {service_instance_id} interface {interface} stats
+    * show ethernet service instance id {service_instance_id} interface {interface} mac dynamic statistics
     * show l2vpn atom preferred-path
     * show l2vpn evpn ethernet-segment detail
     * show l2vpn evpn ethernet-segment interface {interface} detail
@@ -196,6 +197,7 @@ import re
 
 # Metaparser
 from genie.metaparser import MetaParser
+from genie.metaparser.util.exceptions import SchemaEmptyParserError
 from genie.metaparser.util.schemaengine import Schema, \
                                          Any, \
                                          Optional, \
@@ -871,6 +873,48 @@ class ShowEthernetServiceInstanceStats(ShowEthernetServiceInstanceStatsSchema):
                 unknown_unicast = final_dict.setdefault('storm_control_discard_pkts', {}).\
                     setdefault('unknown_unicast', {})
                 unknown_unicast.update({group['unknown_unicast_key']: int(group['unknown_unicast_value'])})
+
+        return ret_dict
+
+
+# ============================================================
+# Parser for 'show ethernet service instance ... mac dynamic statistics'
+# ============================================================
+class ShowEthernetServiceInstanceMacDynamicStatisticsSchema(MetaParser):
+    """Schema for show ethernet service instance mac dynamic statistics."""
+
+    schema = {
+        'bridge_domain': int,
+    }
+
+
+class ShowEthernetServiceInstanceMacDynamicStatistics(
+    ShowEthernetServiceInstanceMacDynamicStatisticsSchema
+):
+    """Parser for show ethernet service instance mac dynamic statistics."""
+
+    cli_command = (
+        'show ethernet service instance id {service_instance_id} '
+        'interface {interface} mac dynamic statistics'
+    )
+
+    def cli(self, service_instance_id, interface, output=None):
+        if output is None:
+            cmd = self.cli_command.format(
+                service_instance_id=service_instance_id,
+                interface=interface,
+            )
+            output = self.device.execute(cmd)
+
+        ret_dict = {}
+        p1 = re.compile(r'^Bridge-domain\s+(?P<bridge_domain>\d+)$', re.I)
+        for line in output.splitlines():
+            match = p1.match(line.strip())
+            if match:
+                ret_dict['bridge_domain'] = int(match.group('bridge_domain'))
+
+        if not ret_dict:
+            raise SchemaEmptyParserError("Parser Output is empty")
 
         return ret_dict
 

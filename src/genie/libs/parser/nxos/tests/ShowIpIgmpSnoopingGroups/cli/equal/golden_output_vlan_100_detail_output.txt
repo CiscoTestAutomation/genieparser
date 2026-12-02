@@ -1,0 +1,42 @@
+IGMP Snooping group membership for vlan 100
+
+Group addr: 239.1.0.1
+    Group ver: v2 [old-host-timer: not running]
+    Last reporter: 100.0.0.103
+    Group Report Timer: 0.000000
+    IGMPv2 member ports:
+    IGMPv1/v2 memb ports:
+      Eth1/31 [1 GQ missed], cfs:false, native:true esi-mh:false
+        reset count due to cfs: 0
+    vPC grp peer-link flag: include
+    M2RIB vPC grp peer-link flag: include
+    OIF:Valid M2RIB-OIF:Valid
+    EVPN-state: n/a
+
+
+Group addr: 239.1.0.2
+    Group ver: v2 [old-host-timer: not running]
+    Last reporter: 100.0.0.103
+    Group Report Timer: 0.000000
+    IGMPv2 member ports:
+    IGMPv1/v2 memb ports:
+      Eth1/31 [1 GQ missed], cfs:false, native:true esi-mh:false
+        reset count due to cfs: 0
+    vPC grp peer-link flag: include
+    M2RIB vPC grp peer-link flag: include
+    OIF:Valid M2RIB-OIF:Valid
+    EVPN-state: n/a
+
+
+Group addr: 239.1.0.3
+    Group ver: v2 [old-host-timer: not running]
+    Last reporter: 100.0.0.103
+    Group Report Timer: 0.000000
+    IGMPv2 member ports:
+    IGMPv1/v2 memb ports:
+      Eth1/31 [1 GQ missed], cfs:false, native:true esi-mh:false
+        reset count due to cfs: 0
+    vPC grp peer-link flag: include
+    M2RIB vPC grp peer-link flag: include
+    OIF:Valid M2RIB-OIF:Valid
+    EVPN-state: n/a

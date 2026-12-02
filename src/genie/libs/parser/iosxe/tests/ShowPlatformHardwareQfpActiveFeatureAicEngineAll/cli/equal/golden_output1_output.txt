@@ -1,0 +1,3 @@
+AIC imap sig table summary
+Number of regex tables downloaded: 6
+Total size of engine regex tables : 140448

@@ -1,0 +1,5 @@
+Port-channel1       InOctets    InUcastPkts    InMcastPkts    InBcastPkts
+Po1                 1066             12              14              0
+
+Port-channel1      OutOctets   OutUcastPkts   OutMcastPkts   OutBcastPkts
+Po1                 39019226         539205              0              0

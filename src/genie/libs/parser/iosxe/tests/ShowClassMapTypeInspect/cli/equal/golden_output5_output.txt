@@ -1,0 +1,2 @@
+Class Map type inspect smtp match-any smtp_l7_class (id 2)
+  Match protocol smtp

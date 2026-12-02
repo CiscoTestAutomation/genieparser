@@ -9,6 +9,7 @@ import math
 import logging
 import warnings
 import importlib
+import regex
 from packaging import version
 from inspect import getfullargspec
 from json.decoder import JSONDecodeError
@@ -28,6 +29,17 @@ ENTRY_POINT_NAME = PARSER_MODULE_NAME
 PYATS_EXT_PARSER = 'pyats.libs.external.parser'
 
 log = logging.getLogger(__name__)
+
+# Bound constraint matching so a catalog pattern cannot block parser discovery.
+_ARGUMENT_REGEX_TIMEOUT = 0.05
+
+# Keep escaped characters, character classes and brace groups (for example,
+# regex quantifiers) together when finding the end of an argument specification.
+_ARGUMENT_PATTERN = re.compile(
+    r'{(?P<name>[^:{}\s]+)'
+    r'(?::(?P<regex>(?:\\.|\[(?:\^?\])?(?:\\.|[^\]\\])*\]|'
+    r'\{[^{}]*\}|[^}])*))?}'
+)
 
 try:
     from genie.libs.cisco.telemetry import add_parser_usage_data
@@ -373,6 +385,8 @@ def get_parser(command, device, fuzzy=False, revision=None, abstract=None, **kwa
         spec = getfullargspec(parser_class.cli)
         if 'command' in spec.args:
             cmd = valid_results[0][0]
+            cmd = _ARGUMENT_PATTERN.sub(
+                lambda match: '{' + match.group('name') + '}', cmd)
             parser_kwargs['command'] = cmd.format(**parser_kwargs)
         log.debug(f'Parser class: {parser_class} arguments: {parser_kwargs}')
         return parser_class, parser_kwargs
@@ -474,12 +488,12 @@ def _fuzzy_search_command(search,
 
         # Check if the result regex match the search
         for instance in result:
-            s = re.sub('{.*?}', '(.*)', instance[0])
+            s = _ARGUMENT_PATTERN.sub('(.*)', instance[0])
             p = re.compile(s)
             if p.match(search):
                 return [instance]
 
-        if (len({re.sub('{.*?}', '---', instance[0])
+        if (len({_ARGUMENT_PATTERN.sub('---', instance[0])
                  for instance in result}) == 1):
             return [result[0]]
         else:
@@ -566,6 +580,34 @@ def _is_regular_token(token):
     return token_is_regular
 
 
+def _validate_argument_value(value, regex_pattern):
+    """Validate with a timeout, retaining fallback only for malformed syntax."""
+    if regex_pattern is None:
+        return True
+
+    # Preserve Python re syntax and its malformed-pattern fallback even though
+    # the timeout-capable engine supports additional pattern syntax.
+    try:
+        re.compile(regex_pattern)
+    except re.error as exc:
+        log.warning("Invalid regex pattern %r in argument specification: %s",
+                    regex_pattern, exc)
+        return True
+
+    try:
+        return regex.fullmatch(
+            regex_pattern, value, flags=regex.VERSION0,
+            timeout=_ARGUMENT_REGEX_TIMEOUT) is not None
+    except TimeoutError:
+        log.warning("Regex constraint %r timed out; rejecting argument value",
+                    regex_pattern)
+        return False
+    except regex.error as exc:
+        log.warning("Unable to evaluate regex constraint %r: %s; "
+                    "rejecting argument value", regex_pattern, exc)
+        return False
+
+
 def _matches_fuzzy(i,
                    j,
                    tokens,
@@ -594,7 +636,7 @@ def _matches_fuzzy(i,
 
     # Initialize by counting how many arguments this command needs
     if required_arguments is None:
-        required_arguments = len(re.findall(r'{.*?}', command))
+        required_arguments = sum(1 for _ in _ARGUMENT_PATTERN.finditer(command))
 
     while i < len(tokens):
         # If command token index is greater than its length, stop
@@ -617,39 +659,30 @@ def _matches_fuzzy(i,
 
         if token_is_regular:
             # Current token might be command or argument
-            if '{' in command_token:
-                # Handle the edge case of argument not being a token
-                # When this is implemented there is only one case:
-                # /dna/intent/api/v1/interface/{interface}
-                if not command_token.startswith('{'):
-                    # Find before and after string
-                    groups = re.match(r'(.*){.*?}(.*)', command_token).groups()
-                    is_found = False
+            argument = (_ARGUMENT_PATTERN.search(command_token)
+                        if '{' in command_token else None)
+            if argument:
+                argument_key = argument.group('name')
+                argument_regex = argument.group('regex')
+                start = command_token[:argument.start()]
+                end = command_token[argument.end():]
 
-                    if len(groups) == 2:
-                        start, end = groups
-
-                        # Need to have perfect match with token
-                        if token.startswith(start) and token.endswith(end):
-                            # Escape regex
-                            start = re.escape(start)
-                            end = re.escape(end)
-
-                            # Find the argument using the escaped start and end
-                            kwargs[re.search(
-                                r'{(.*)}',
-                                command_token).groups()[0]] = re.match(
-                                    r'{}(.*){}'.format(start, end),
-                                    token).groups()[0]
-
-                            is_found = True
-                            score += 103
-
-                    if not is_found:
+                # Embedded arguments require the literal prefix and suffix.
+                if start:
+                    if (not token.startswith(start) or not token.endswith(end)
+                            or len(token) < len(start) + len(end)):
                         return None
+
+                    value_end = len(token) - len(end)
+                    argument_value = token[len(start):value_end]
+                    if not _validate_argument_value(argument_value,
+                                                    argument_regex):
+                        return None
+
+                    kwargs[argument_key] = argument_value
+                    tokens[i] = command_token
+                    score += 103
                 else:
-                    argument_key = re.search(r'{(.*)}',
-                                             command_token).groups()[0]
                     i += 1
                     j += 1
 
@@ -687,7 +720,16 @@ def _matches_fuzzy(i,
                                 tokens[i - 1:index]).rstrip('"').replace(
                                     '\\', '')
 
-                        # argument_value = ' '.join(tokens[i - 1:index]).replace('\\', '')
+                        # A trailing quote retains the existing optional quote
+                        # handling and two-token argument spanning behavior.
+                        if end and end != '"':
+                            if not argument_value.endswith(end):
+                                continue
+                            argument_value = argument_value[:-len(end)]
+
+                        if not _validate_argument_value(argument_value,
+                                                        argument_regex):
+                            continue
 
                         # Delete the extra tokens if spanning more than one
                         tokens_copy = tokens[:i] + tokens[index:]
@@ -733,7 +775,13 @@ def _matches_fuzzy(i,
                 skipped += 1
 
             # Match current span with command
-            test = re.match(' '.join(tokens[:i + 1]), command)
+            # Captured argument specifications are literal template text here;
+            # their constraints must not become part of the search expression.
+            expression = ' '.join(
+                re.escape(part)
+                if part in command_tokens and '{' in part else part
+                for part in tokens[:i + 1])
+            test = re.match(expression, command)
 
             if not test:
                 # Failed to match fuzzy

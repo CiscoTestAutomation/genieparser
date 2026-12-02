@@ -95,6 +95,9 @@ class ShowEnvironment(ShowEnvironmentSchema):
             out = self.device.execute(cmd)
         else:
             out = output
+
+        if not out.strip():
+            return {}
         
         #Match fan details
         #Fan1(sys_fan1)  N9K-C9508-FAN        0.6020 front-to-back   Ok

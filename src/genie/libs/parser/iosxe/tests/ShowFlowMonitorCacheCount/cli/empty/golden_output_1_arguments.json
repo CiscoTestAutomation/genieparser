@@ -1,0 +1,4 @@
+{
+    "name": "MONITOR_CLEAR_IN",
+    "match": "^IPV4 SOURCE ADDRESS:"
+}

@@ -1,0 +1,95 @@
+C9500X-60L4D#show environment all 
+
+Number of Critical alarms:  0
+Number of Major alarms:     0
+Number of Minor alarms:     0
+
+
+Sensor List:  Environmental Monitoring 
+ Sensor           Location      State     Reading        Threshold(Minor,Major,Critical,Shutdown)
+ --------------   ----------    ------    ------------   ---------------------------------------
+ Temp: CPU board  R0            Normal    35    Celsius         ( 80, 86, 92, 98)(Celsius)
+ Temp: GB_local   R0            Normal    42    Celsius         ( 80, 90,100,110)(Celsius)
+ Temp: CPUcore:0  R0            Normal    46    Celsius         ( 86, 92, 98,104)(Celsius)
+ Temp: CPUcore:1  R0            Normal    45    Celsius         ( 86, 92, 98,104)(Celsius)
+ Temp: CPUcore:2  R0            Normal    45    Celsius         ( 86, 92, 98,104)(Celsius)
+ Temp: CPUcore:3  R0            Normal    45    Celsius         ( 86, 92, 98,104)(Celsius)
+ Temp: CPUcore:4  R0            Normal    45    Celsius         ( 86, 92, 98,104)(Celsius)
+ Temp: CPUcore:5  R0            Normal    45    Celsius         ( 86, 92, 98,104)(Celsius)
+ Temp: CPUcore:6  R0            Normal    45    Celsius         ( 86, 92, 98,104)(Celsius)
+ Temp: CPUcore:7  R0            Normal    46    Celsius         ( 86, 92, 98,104)(Celsius)
+ PVCCKRHV         R0            Normal    1308  mV              na
+ P3V3_PCH         R0            Normal    3317  mV              na
+ P3_3V            R0            Normal    3309  mV              na
+ P2V5_VPP         R0            Normal    2508  mV              na
+ PVCCFUSESUS      R0            Normal    1707  mV              na
+ P3_3V_STBY       R0            Normal    3319  mV              na
+ A2_5V            R0            Normal    2498  mV              na
+ A1_2V            R0            Normal    1201  mV              na
+ P12V             R0            Normal    12102 mV              na
+ P1V5_PCH         R0            Normal    1507  mV              na
+ P0V6_VTT         R0            Normal    594   mV              na
+ P5V              R0            Normal    5003  mV              na
+ IO_SENSE_5V      R0            Normal    5005  mV              na
+ FRUSATA_SENSE_3  R0            Normal    3279  mV              na
+ IO_SENSE_A3V3    R0            Normal    3284  mV              na
+ PVCCIN           R0            Normal    1790  mV              na
+ P1V05_VCCSUS     R0            Normal    1050  mV              na
+ P1V2_VDDQ        R0            Normal    1200  mV              na
+ P1V05_COMBINED   R0            Normal    1050  mV              na
+ P0_8VA           R0            Normal    802   mV              na
+ P0_8VB           R0            Normal    801   mV              na
+ P1_2VA           R0            Normal    1153  mV              na
+ P1_2VB           R0            Normal    1148  mV              na
+ P0_8VA_PHY01     R0            Normal    848   mV              na
+ P0_8VA_PHY02     R0            Normal    846   mV              na
+ P0_8VA_PHY04     R0            Normal    851   mV              na
+ P0_8VA_PHY06     R0            Normal    851   mV              na
+ P0_8VA_PHY07     R0            Normal    848   mV              na
+ P0_8VA_PHY09     R0            Normal    848   mV              na
+ P3_3V_XINDI_R    R0            Normal    3292  mV              na
+ P1_2VF           R0            Normal    1202  mV              na
+ P1_8V            R0            Normal    1798  mV              na
+ VDD_0P75V        R0            Normal    750   mV              na
+ AVDD_1P8V        R0            Normal    1797  mV              na
+ VDDCK_1P15V      R0            Normal    1150  mV              na
+ HBM_VPP_2P5V     R0            Normal    2501  mV              na
+ VDDC_P0P76V      R0            Normal    823   mV              na
+ P0V94_VDDA       R0            Normal    960   mV              na
+ P1V2_HBM         R0            Normal    1197  mV              na
+ P1V8_PLL         R0            Normal    1801  mV              na
+ P1VF             R0            Normal    1000  mV              na
+ P3_3V-BB         R0            Normal    3284  mV              na
+ P3_3V_XINDI_L    R0            Normal    3294  mV              na
+ P5V-BB           R0            Normal    4999  mV              na
+ P7V-BB           R0            Normal    7001  mV              na
+ A3P3V            R0            Normal    3295  mV              na
+ P12V-BB          R0            Normal    12113 mV              na
+ Temp: S1_I_00    R0            Normal    41    Celsius         ( 95,105,115,125)(Celsius)
+ Temp: S1_I_01    R0            Normal    42    Celsius         ( 95,105,115,125)(Celsius)
+ Temp: S1_I_02    R0            Normal    42    Celsius         ( 95,105,115,125)(Celsius)
+ Temp: S1_I_03    R0            Normal    42    Celsius         ( 95,105,115,125)(Celsius)
+ Temp: S1_I_04    R0            Normal    40    Celsius         ( 95,105,115,125)(Celsius)
+ Temp: S1_I_05    R0            Normal    38    Celsius         ( 95,105,115,125)(Celsius)
+ Temp: S1_I_06    R0            Normal    30    Celsius         ( 95,105,115,125)(Celsius)
+ Temp: S1_I_07    R0            Normal    36    Celsius         ( 95,105,115,125)(Celsius)
+ Temp: S1_I_08    R0            Normal    39    Celsius         ( 95,105,115,125)(Celsius)
+ Temp: S1_I_09    R0            Normal    33    Celsius         ( 95,105,115,125)(Celsius)
+ Temp: S1_H_10    R0            Normal    38    Celsius         ( 90, 95,100,105)(Celsius)
+ Temp: S1_H_11    R0            Normal    39    Celsius         ( 90, 95,100,105)(Celsius)
+
+Power                                                    Fan States
+Supply  Model No              Type  Capacity  Status     1     2
+------  --------------------  ----  --------  ---------  -----------
+PS1     C9K-PWR-1500WAC       ac    1500 W    active     good  n.a. 
+PS2     C9K-PWR-1500WAC       ac    n.a.      bad-input  n.a.  n.a. 
+
+Fan                 Fan States
+Tray    Status       1     2     
+------  ----------  ------------
+FT1     active       good  good 
+FT2     active       good  good 
+FT3     active       good  good 
+FT4     active       good  good 
+FT5     active       good  good 
+FT6     active       good  good 

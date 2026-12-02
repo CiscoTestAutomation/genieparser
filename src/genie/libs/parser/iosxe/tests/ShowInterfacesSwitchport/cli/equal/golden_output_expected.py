@@ -21,6 +21,7 @@ expected_output = {
             "native_vlan_name": "default",
             "administrative_encapsulation": "dot1q",
         },
+        "voice_vlan": "none",
     },
     "GigabitEthernet1/0/2": {
         "pruning_vlans": "2-1001",
@@ -53,6 +54,7 @@ expected_output = {
         "negotiation_of_trunk": True,
         "capture_vlans": "all",
         "switchport_mode": "trunk",
+        "voice_vlan": "none",
     },
     "GigabitEthernet1/0/5": {
         "switchport_mode": "static access",
@@ -75,6 +77,7 @@ expected_output = {
             "native_vlan_name": "default",
             "administrative_encapsulation": "dot1q",
         },
+        "voice_vlan": "none",
     },
     "Port-channel12": {
         "access_vlan": "100",

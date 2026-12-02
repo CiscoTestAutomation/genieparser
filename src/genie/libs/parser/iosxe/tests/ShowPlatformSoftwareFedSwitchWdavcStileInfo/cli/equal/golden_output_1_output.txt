@@ -1,0 +1,32 @@
+
+show platform software fed switch 1 wdavc function wdavc_stile_cp_show_info_ui               
+Is DP activated         : TRUE          
+MSG ID                  : 3             
+Maximum number of flows: 65536          
+Current number of graphs: 1             
+Requests queue state                 : WDAVC_STILE_REQ_QUEUE_STATE_UP           
+Number of requests in queue          : 0                                        
+Max number of requests in queue (TBD): 1                                        
+Counters:           
+activate_msgs_rcvd                      : 2                                     
+graph_download_begin_msgs_rcvd          : 3                                     
+stile_config_msgs_rcvd                  : 1647                                  
+graph_download_end_msgs_rcvd            : 3                                     
+deactivate_msgs_rcvd                    : 1                                     
+intf_proto_disc_msgs_rcvd               : 0                                     
+intf_attach_msgs_rcvd                   : 6                                     
+cfg_response_msgs_sent                  : 1662                                  
+num_of_handle_msg_from_fmanfp_events    : 1662                                  
+num_of_handle_request_from_queue        : 1662                                  
+num_of_handle_process_requests_events   : 1662                                  
+num_of_request_finalized_events         : 1662                                  
+num_of_finalize_request                 : 1662                                  
+cpr_graph_is_ready                      : 3                                     
+cpr_graph_removed                       : 2                                     
+cpr_ager_timer_start                    : 2                                     
+cpr_ager_timer_cb                       : 20                                    
+cpr_ager_timer_stop                     : 1                                     
+null_msg_to_resp_error                  : 0                                     
+
+
+C9250L#

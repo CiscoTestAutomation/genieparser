@@ -917,6 +917,9 @@ class ShowLslibCacheOspfLinksAttributes(ShowLslibCacheOspfLinksAttributesSchema)
         else:
             out = output
 
+        if not out.strip():
+            return {}
+
         ret_dict = {}
 
         # [E][O][I0x0][N[c65535.65535][b255.255.255.255][a0.0.0.0][r1.1.1.1]][R[c65535.65535][b255.255.255.255][a0.0.0.0][r1.1.1.2]][L[i99.1.2.1][n99.1.2.2]]

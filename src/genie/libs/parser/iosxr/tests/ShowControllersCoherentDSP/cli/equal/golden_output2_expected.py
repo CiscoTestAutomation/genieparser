@@ -1,0 +1,47 @@
+
+expected_output = {
+    "0/0/0/0": {
+        "port": "CoherentDSP 0/0/0/0",
+        "controller_state": "Down",
+        "inherited_secondary_state": "Normal",
+        "configured_secondary_state": "Normal",
+        "derived_state": "In Service",
+        "loopback_mode": "None",
+        "ber_thresholds_sf": "1.0E-5",
+        "ber_thresholds_sd": "1.0E-7",
+        "performance_monitoring": "Enable",
+        "bandwidth": "400.0Gb/s",
+        "alarm_info": {
+            "los": 0,
+            "los_p": 0,
+            "lof": 0,
+            "lom": 0,
+            "oof": 0,
+            "oom": 0,
+            "ais": 0,
+            "iae": 0,
+            "biae": 0,
+            "sf_ber": 0,
+            "sd_ber": 0,
+            "bdi": 0,
+            "tim": 0,
+            "fecmis_match": 0,
+            "fec_unc": 0,
+            "flexo_gidm": 0,
+            "flexo_mm": 0,
+            "flexo_lom": 0,
+            "flexo_rdi": 0,
+            "flexo_lof": 0,
+            "flexo_lol": 0
+        },
+        "detected_alarms": "None",
+        "bit_error_rate_info": {
+            "prefec_ber": "0.00E+00",
+            "postfec_ber": "0.00E+00",
+            "q_factor": "0.00 dB",
+            "q_margin": "0.00 dB",
+        },
+        "otu_tti": "Received",
+        "fec_mode": "C_FEC"
+    },
+}

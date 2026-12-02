@@ -1,0 +1,9 @@
+=== uRPF Information ===
+  uRPF mode: Strict
+  allow_default_route: FALSE
+  allow_self_ping: FALSE
+
+  ACL ID: 2
+  BIND TGT: urpf-class: 40.2
+  Lookup Info W0: 0x10003
+  Lookup Info W1: 0x84c41

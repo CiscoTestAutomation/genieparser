@@ -1,0 +1,10 @@
+
+!Command: show running-config aaa
+!Running configuration last done at: Mon Sep 21 05:47:07 2026
+!Time: Mon Sep 21 06:43:27 2026
+
+version 10.7(1) Bios:version 05.54
+aaa authentication login default group ise_rad_v4
+aaa authentication login console local
+aaa accounting default group ise_rad_v4
+aaa authentication rejected 1 in 10 ban 10

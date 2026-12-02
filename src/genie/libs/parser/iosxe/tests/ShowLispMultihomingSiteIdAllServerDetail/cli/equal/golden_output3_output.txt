@@ -1,0 +1,36 @@
+LISP Site Registration Information
+
+Site name: site1
+Allowed configured locators: any
+Allowed EID-prefixes:
+
+  EID-prefix: L2-ROOT-00100-001023 instance-id 16777214
+    First registered:     00:01:12
+    Last registered:      00:00:11
+    Routing table tag:    0
+    Origin:               Dynamic, more specific of all-named-services
+    Merge active:         Yes
+    Proxy reply:          Yes
+    Skip Publication:     No
+    Force Withdraw:       No
+    TTL:                  1d00h
+    State:                complete
+    Extranet IID:         Unspecified
+    Registration errors:
+      Authentication failures:   0
+      Allowed locators mismatch: 0
+    ETR 192.0.2.11:59774
+      last registered 00:00:11, proxy-reply, map-notify
+      TTL 1d00h, merge, hash-function sha1
+      state complete, no security-capability
+      nonce 0x9673513E-0x6C32188A
+      xTR-ID 0x0B710A2D-0x6F7944C9-0x2885994D-0x1976D1A2
+      site-ID unspecified
+      Domain-ID 1
+      Multihoming-ID unspecified
+      sourced by reliable transport
+      Locator       Local  State      Pri/Wgt  Scope       RDP
+      192.0.2.11    yes    up          10/50   IPv4 none   [-]
+    Merged locators
+      Locator       Local  State      Pri/Wgt  Scope        Registering ETR     RDP
+      192.0.2.11    yes    up          10/50   IPv4 none    192.0.2.11:59774    [-]

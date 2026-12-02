@@ -1,0 +1,4 @@
+{
+    "address_family": "ipv6",
+    "interface": "TenGigabitEthernet0/0/0.10"
+}

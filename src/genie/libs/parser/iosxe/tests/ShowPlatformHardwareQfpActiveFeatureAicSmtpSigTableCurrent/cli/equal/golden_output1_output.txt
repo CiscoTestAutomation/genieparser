@@ -1,0 +1,11 @@
+AIC smtp current sig table
+
+Sig id: 1
+Sig pattern: AUTH
+
+Sig id: 2
+Sig pattern: DATA
+
+Sig id: 3
+Sig pattern: EHLO[
+]

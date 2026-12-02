@@ -1,0 +1,8 @@
+Type: S - Static, D - Dynamic, R - Router port, F - Fabricpath core port
+
+Vlan  Group Address      Ver  Type  Port list
+1     */*                -    R     Eth1/30 Eth1/33 Eth1/34
+                              R     Eth1/41
+461   */*                -    R     Po40 Vlan461
+461   ff1e::1:1:22       v1   D     Eth1/5/2
+461   ff1e::1:1:23       v1   D     Eth1/5/2

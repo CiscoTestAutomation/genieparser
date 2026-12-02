@@ -1,0 +1,8 @@
+Track 1
+  IP route 192.168.1.0 255.255.255.0 reachability
+  Reachability is Up (connected)
+    4 changes, last change 2d01h
+  VPN Routing/Forwarding table "LAN-VRF4"
+  First-hop interface is Loopback20
+  Tracked by:
+    Route Map VPN-LEAK4

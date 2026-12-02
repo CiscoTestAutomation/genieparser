@@ -283,6 +283,7 @@ class ShowClassMapTypeInspectSchema(MetaParser):
             "name": str,
             "match_criteria": str,
             "id": int,
+            Optional("protocol"): str,
             Optional("matches"): {
                 Any(): {
                     "match_type": str,
@@ -309,8 +310,15 @@ class ShowClassMapTypeInspect(ShowClassMapTypeInspectSchema):
         else:
             out = output
 
-        # Class Map type inspect match-all parent (id 1)
-        p1 = re.compile(r'^\s*Class\s+Map\s+type\s+inspect\s+(?P<match_criteria>match-\w+)\s+(?P<name>\S+)\s+\(id\s+(?P<id>\d+)\)$')
+        # Examples:
+        #   Class Map type inspect match-all parent (id 1)
+        #   Class Map type inspect smtp match-any smtp_class (id 2)
+        p1 = re.compile(
+            r'^\s*Class\s+Map\s+type\s+inspect\s+'
+            r'(?:(?P<protocol>\S+)\s+)?'
+            r'(?P<match_criteria>match-\w+)\s+'
+            r'(?P<name>\S+)\s+\(id\s+(?P<id>\d+)\)$'
+        )
         
         #   Match protocol udp
         p2 = re.compile(r'^\s+Match\s+protocol\s+(?P<protocol>\S+)$')
@@ -336,6 +344,8 @@ class ShowClassMapTypeInspect(ShowClassMapTypeInspectSchema):
                 class_map_dict['name'] = group['name']
                 class_map_dict['match_criteria'] = group['match_criteria']
                 class_map_dict['id'] = int(group['id'])
+                if group['protocol']:
+                    class_map_dict['protocol'] = group['protocol']
                 continue
                 
             #   Match protocol udp

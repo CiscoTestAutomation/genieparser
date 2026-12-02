@@ -19,8 +19,8 @@ expected_output = {
                         }
                     },
                     'df_status': {
-                        'active': 4100,
-                        'standby': 4101,
+                        'active': '4100',
+                        'standby': '4101',
                     },
                 }
             }

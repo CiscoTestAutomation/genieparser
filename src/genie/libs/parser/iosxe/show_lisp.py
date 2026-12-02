@@ -2016,7 +2016,7 @@ class ShowLispEthernetMapCachePrefixSchema(MetaParser):
       * show lisp locator-table {locator_table} ethernet map-cache {eid_prefix}
     '''
 
-    Schema = {
+    schema = {
         "lisp_id": {
             int: {
                 "instance_id": {
@@ -2024,7 +2024,7 @@ class ShowLispEthernetMapCachePrefixSchema(MetaParser):
                         "eid_table": str,
                         "entries": int,
                         "eid_prefix": {
-                            "str": {
+                            str: {
                                 "uptime": str,
                                 "expiry_time": str,
                                 "via": str,
@@ -2036,7 +2036,7 @@ class ShowLispEthernetMapCachePrefixSchema(MetaParser):
                                 "prefix_state": str,
                                 "encap": str,
                                 "rloc_set": {
-                                    "str": {
+                                    str: {
                                         "uptime": str,
                                         "rloc_state": str,
                                         "priority": int,
@@ -2100,6 +2100,9 @@ class ShowLispEthernetMapCachePrefix(ShowLispEthernetMapCachePrefixSchema):
                 cmd = self.cli_command[3].format(locator_table=locator_table, eid_prefix=eid_prefix)
 
             output = self.device.execute(cmd)
+
+        if not output.strip():
+            return {}
 
 
         # Initialize dictionary

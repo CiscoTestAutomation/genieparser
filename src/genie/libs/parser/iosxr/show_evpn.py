@@ -1,7 +1,34 @@
-""" show_evpn.py
+"""show_evpn.py
 
 show evpn parser class
 
+IOSXR parsers for the following show commands:
+    * 'show evpn evi'
+    * 'show evpn evi detail'
+    * 'show evpn internal-label detail'
+    * 'show evpn internal-label detail location {location}'
+    * 'show evpn evi mac'
+    * 'show evpn evi vpn-id {vpn_id} mac'
+    * 'show evpn evi mac private'
+    * 'show evpn evi vpn-id {vpn_id} mac private'
+    * 'show evpn evi mac detail'
+    * 'show evpn evi vpn-id {vpn_id} mac detail'
+    * 'show evpn ethernet-segment'
+    * 'show evpn ethernet-segment detail'
+    * 'show evpn ethernet-segment carving detail'
+    * 'show evpn ethernet-segment private'
+    * 'show evpn ethernet-segment esi {esi} detail'
+    * 'show evpn internal-label'
+    * 'show evpn evi inclusive-multicast'
+    * 'show evpn evi vpn-id {vpn_id} inclusive-multicast'
+    * 'show evpn evi inclusive-multicast detail'
+    * 'show evpn evi vpn-id {vpn_id} inclusive-multicast detail'
+    * 'show evpn internal-id'
+    * 'show evpn internal-id vpn-id {vpn_id}'
+    * 'show evpn internal-id detail'
+    * 'show evpn internal-id vpn-id {vpn_id} detail'
+    * 'show evpn group'
+    * 'show evpn group {group_id}'
 """
 
 import re
@@ -1081,6 +1108,14 @@ class ShowEvpnEviMacDetail(ShowEvpnEviMac):
 
 
 class ShowEvpnEthernetSegmentSchema(MetaParser):
+    """Schema for:
+        * 'show evpn ethernet-segment'
+        * 'show evpn ethernet-segment detail'
+        * 'show evpn ethernet-segment carving detail'
+        * 'show evpn ethernet-segment private'
+        * 'show evpn ethernet-segment esi {esi} detail'
+    """
+
     schema = {
         'segment_id': {
             Any(): {
@@ -1094,7 +1129,7 @@ class ShowEvpnEthernetSegmentSchema(MetaParser):
                             Optional('interface_mac'): str,
                             'if_handle': str,
                             'state': str,
-                            'redundancy': str,
+                            Optional('redundancy'): str,
                         },
                         Optional('esi'): {
                             'type': str,
@@ -1122,10 +1157,12 @@ class ShowEvpnEthernetSegmentSchema(MetaParser):
                             'elected': {
                                 'num_of_total': int,
                                 Optional('i_sid_e'): list,
+                                Optional('evi_e'): list,
                             },
                             'not_elected': {
                                 'num_of_total': int,
                                 Optional('i_sid_ne'): list,
+                                Optional('evi_ne'): list,
                             },
                         },
                         Optional('mac_flushing_mode'): str,
@@ -1277,6 +1314,12 @@ class ShowEvpnEthernetSegment(ShowEvpnEthernetSegmentSchema):
 
         # I-Sid NE  :  1450101, 1650205, 1850309
         p16_1 = re.compile(r'^I-Sid +NE +: +(?P<i_sid_ne>[\S ]+)$')
+
+        # EVI E   :       10
+        p16_2 = re.compile(r'^EVI +E +: +(?P<evi_e>[\S ]+)$')
+
+        # EVI NE  :       10
+        p16_3 = re.compile(r'^EVI +NE +: +(?P<evi_ne>[\S ]+)$')
 
         # MAC Flushing mode : STP-TCN
         p17 = re.compile(r'^MAC +Flushing +mode +: +(?P<mac_flushing_mode>\S+)$')
@@ -1540,6 +1583,20 @@ class ShowEvpnEthernetSegment(ShowEvpnEthernetSegmentSchema):
                 group = m.groupdict()
                 i_sid_ne = group['i_sid_ne']
                 not_elected_dict.update({'i_sid_ne': i_sid_ne.replace(' ', '').split(',')})
+                continue
+
+            # EVI E   :       10
+            m = p16_2.match(line)
+            if m:
+                evi_e = m.group('evi_e')
+                elected_dict.update({'evi_e': evi_e.replace(' ', '').split(',')})
+                continue
+
+            # EVI NE  :       10
+            m = p16_3.match(line)
+            if m:
+                evi_ne = m.group('evi_ne')
+                not_elected_dict.update({'evi_ne': evi_ne.replace(' ', '').split(',')})
                 continue
 
             # MAC Flushing mode : STP-TCN
@@ -1928,6 +1985,22 @@ class ShowEvpnEthernetSegmentDetail(ShowEvpnEthernetSegment):
     """Parser class for 'show evpn ethernet-segment detail' CLI."""
 
     cli_command = 'show evpn ethernet-segment detail'
+
+    def cli(self, output=None):
+        """parsing mechanism: cli
+        """
+
+        if output is None:
+            out = self.device.execute(self.cli_command)
+        else:
+            out = output
+        return super().cli(output=out)
+
+
+class ShowEvpnEthernetSegmentCarvingDetail(ShowEvpnEthernetSegment):
+    """Parser class for 'show evpn ethernet-segment carving detail' CLI."""
+
+    cli_command = 'show evpn ethernet-segment carving detail'
 
     def cli(self, output=None):
         """parsing mechanism: cli

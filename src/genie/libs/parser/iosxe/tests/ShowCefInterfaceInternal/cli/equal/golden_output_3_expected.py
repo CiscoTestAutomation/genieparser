@@ -15,6 +15,21 @@ expected_output = {
             'interface_type': 146,
             'internet_address': '50.0.0.2/24',
             'ip_unicast_rpf_check': True,
+            'unicast_rpf': {
+                'ipv4': {
+                    'via': 'any',
+                    'acl': '0',
+                    'drop': 5084,
+                    'sdrop': 0,
+                    'table': 'IPv4:Default',
+                },
+                'ipv6': {
+                    'via': 'any',
+                    'acl': 'None',
+                    'drop': 5084,
+                    'sdrop': 0,
+                },
+            },
             'mtu': 1500,
             'output_fast_flags': '0x0',
             'slot': 1,

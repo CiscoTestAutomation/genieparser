@@ -59,6 +59,8 @@
     * 'show platform hardware qfp active feature nat data stats'
     * 'show platform hardware qfp active feature alg statistics pop3'
     * 'show platform hardware qfp active feature alg statistics pop3 {clear}'
+    * 'show platform hardware qfp active feature cef-mpls urpf {interface} {address_family}'
+    * 'show platform hardware qfp active feature acl tree'
     * 'show platform hardware qfp active feature alg statistics msrpc'
     * 'show platform hardware qfp active feature alg statistics msrpc {clear}'
     * 'show platform hardware qa active fe alg sta sip clear'
@@ -110,6 +112,7 @@ from xml.dom import minidom
 # Metaparser
 from genie.metaparser import MetaParser
 from genie.metaparser.util.schemaengine import Schema, Any, Or, Optional,ListOf, Use, And
+from genie.metaparser.util.exceptions import SchemaEmptyParserError
 from genie.libs.parser.utils.common import Common
 from genie.parsergen import oper_fill_tabular
 
@@ -4345,6 +4348,9 @@ class ShowPlatformHardwareQfpActiveInfrastructureBqsStatus(
         if output is None:
             output = self.device.execute(self.cli_command[0])
 
+        if not output.strip():
+            return {}
+
         # Initializes the Python dictionary variable
         parsed_dict = {}
 
@@ -6663,6 +6669,9 @@ class ShowPlatformHardwareQfpActiveClassificationFeatureTcamUsage(
             out = self.device.execute(self.cli_command)
         else:
             out = output
+
+        if not out.strip():
+            return {}
 
         # initial variables
         ret_dict = {}
@@ -9754,6 +9763,7 @@ class ShowPlatformHardwareQfpActiveFeatureAlgStatisticsSipL7dataSchema(MetaParse
     '''Schema for show platform hardware qfp active feature alg statistics sip l7data'''
     schema = {
         'sip_info_pool_used_chunk_entries_number': int,
+        Optional('call_ids'): ListOf(str),
     }
 
 class ShowPlatformHardwareQfpActiveFeatureAlgStatisticsSipL7data(ShowPlatformHardwareQfpActiveFeatureAlgStatisticsSipL7dataSchema):
@@ -9769,6 +9779,10 @@ class ShowPlatformHardwareQfpActiveFeatureAlgStatisticsSipL7data(ShowPlatformHar
 
         # SIP info pool used chunk entries number: 0
         p1 = re.compile(r'^SIP info pool used chunk entries number:\s+(?P<value>\d+)$')
+        p2 = re.compile(
+            r'^Hashindex:\s+\d+\s+l7_data:\s+\S+\s+callid:\s+(?P<callid>\S+)',
+            re.I,
+        )
 
         # Parse each line
         for line in output.splitlines():
@@ -9781,8 +9795,41 @@ class ShowPlatformHardwareQfpActiveFeatureAlgStatisticsSipL7data(ShowPlatformHar
             if m:
                 parsed['sip_info_pool_used_chunk_entries_number'] = int(m.group('value'))
                 continue
+            m = p2.match(line)
+            if m:
+                parsed.setdefault('call_ids', []).append(m.group('callid'))
 
         return parsed
+
+
+class ShowPlatformHardwareQfpActiveFeatureAlgStatisticsSipL7dataCallidSchema(MetaParser):
+    '''Schema for per-call SIP ALG l7data lookup.'''
+    schema = {
+        'callid': str,
+        'callid_found': bool,
+    }
+
+
+class ShowPlatformHardwareQfpActiveFeatureAlgStatisticsSipL7dataCallid(
+    ShowPlatformHardwareQfpActiveFeatureAlgStatisticsSipL7dataCallidSchema
+):
+    '''Parser for show platform hardware qfp active feature alg statistics sip l7data callid.'''
+    cli_command = (
+        'show platform hardware qfp active feature alg statistics sip '
+        'l7data callid {callid}'
+    )
+
+    def cli(self, callid, output=None):
+        if output is None:
+            output = self.device.execute(self.cli_command.format(callid=callid))
+        if not output.strip():
+            raise SchemaEmptyParserError("Parser output is empty")
+        not_found = re.search(
+            r'Cannot find any l7data match this callid', output, re.I)
+        return {
+            'callid': callid,
+            'callid_found': not_found is None,
+        }
 
 
 class ShowPlatformHardwareQfpActiveFeatureFirewallMemorySchema(MetaParser):
@@ -10936,7 +10983,7 @@ class ShowPlatformHardwareQfpActiveFeatureAlgStatisticsPop3(ShowPlatformHardware
         p13 = re.compile(r'^.*no regex table: +(?P<no_regex_table>\d+)$')
 
         # fragmented packet: 0
-        p14 = re.compile(r'^.*fragmented packet: +(?P<fragmented_packet>\d+)$')
+        p14 = re.compile(r'^.*fragm[ae]nted packet: +(?P<fragmented_packet>\d+)$')
 
         # command pending: 0
         p15 = re.compile(r'^.*command pending: +(?P<command_pending>\d+)$')
@@ -11021,6 +11068,8 @@ class ShowPlatformHardwareQfpActiveFeatureAlgStatisticsPop3(ShowPlatformHardware
                 parsed_dict['reset_session']['dirty_bit']['new_session'] = int(match.group('new_session'))
                 parsed_dict['reset_session']['dirty_bit']['exist_session'] = int(match.group('exist_session'))
                 parsed_dict['reset_session']['dirty_bit']['after_parse'] = int(match.group('after_parse'))
+                parsed_dict['reset_session']['dirty_bit']['after_match'] = int(
+                    match.group('after_match'))
                 continue
 
             # Drop packets info:
@@ -20405,7 +20454,7 @@ class ShowPlatformHardwareQfpActiveInfrastructureBqsScheduleOutputDefaultInterfa
     schema = {
         "interface": {
             Any(): {
-                "egress_scheduler": {
+                Optional("egress_scheduler"): {
                     "name": str,
                     "scheduler_id": str,
                     "scheduler_type": str,
@@ -20415,14 +20464,14 @@ class ShowPlatformHardwareQfpActiveInfrastructureBqsScheduleOutputDefaultInterfa
                     "shaper_rate": Or(str, None),
                     "priority": Or(str, None),
                 },
-                "queue_statistics": {
+                Optional("queue_statistics"): {
                     "total_packets_enqueued": int,
                     "total_packets_dequeued": int,
                     "total_packets_dropped": int,
                     "total_bytes_enqueued": int,
                     "total_bytes_dequeued": int,
                 },
-                "per_flow_class_queues": {
+                Optional("per_flow_class_queues"): {
                     Any(): {
                         "weight": int,
                         "packets": int,
@@ -20430,13 +20479,17 @@ class ShowPlatformHardwareQfpActiveInfrastructureBqsScheduleOutputDefaultInterfa
                         "drops": int,
                     }
                 },
-                "child_queue_details": {
+                Optional("child_queue_details"): {
                     Any(): {
                         "weight": int,
                         "credits": int,
                         "drops": int,
                         "state": str,
                     }
+                },
+                Optional("rem_schedule_info"): {
+                    "fc": int,
+                    Optional("sfc"): int,
                 },
             }
         }
@@ -20458,7 +20511,10 @@ class ShowPlatformHardwareQfpActiveInfrastructureBqsScheduleOutputDefaultInterfa
             return ret_dict
 
         # Interface: GigabitEthernet0/0/0
-        p1 = re.compile(r"^\s*Interface\s*:\s*(?P<intf>[\w\/\.\-]+)\s*$")
+        # Interface: GigabitEthernet3/0/4 QFP: 0.0 if_h: 40 Num Queues/Schedules: 1
+        p1 = re.compile(
+            r"^\s*Interface\s*:\s*(?P<intf>[\w\/\.\-]+)(?:\s+.*)?$"
+        )
 
         # Egress Scheduler: Default
         p2 = re.compile(r"^\s*Egress\s+Scheduler\s*:\s*(?P<name>\S+)\s*$")
@@ -20518,6 +20574,11 @@ class ShowPlatformHardwareQfpActiveInfrastructureBqsScheduleOutputDefaultInterfa
             r"^\s*(?P<qid>\d+)\s+(?P<weight>\d+)\s+(?P<credits>\d+)\s+(?P<drops>\d+)\s+(?P<state>\S+)\s*$"
         )
 
+        # REM Schedule Info: fc: 1, sfc: 0
+        p20 = re.compile(
+            r"^\s*fc\s*:\s*(?P<fc>\d+)\s*,\s*sfc\s*:\s*(?P<sfc>\d+)\s*$"
+        )
+
         interface_name = None
         in_queue_stats = False
         in_fc_section = False
@@ -20536,6 +20597,15 @@ class ShowPlatformHardwareQfpActiveInfrastructureBqsScheduleOutputDefaultInterfa
                 in_queue_stats = False
                 in_fc_section = False
                 in_child_queue_section = False
+                continue
+
+            m = p20.match(line)
+            if m and interface_name:
+                rem_dict = ret_dict["interface"][interface_name].setdefault(
+                    "rem_schedule_info", {}
+                )
+                rem_dict["fc"] = int(m.group("fc"))
+                rem_dict["sfc"] = int(m.group("sfc"))
                 continue
 
             # Egress Scheduler: Default
@@ -21345,3 +21415,301 @@ class ShowPlatformHardwareQfpActiveClassificationClassGroupAll(ShowPlatformHardw
                 index += 1
 
         return parsed_dict
+
+class ShowPlatformHardwareQfpActiveFeatureAlgStatisticsImapSchema(
+        ShowPlatformHardwareQfpActiveFeatureAlgStatisticsPop3Schema):
+    """Schema for show platform hardware QFP ALG IMAP statistics."""
+
+    schema = dict(
+        ShowPlatformHardwareQfpActiveFeatureAlgStatisticsPop3Schema.schema)
+    schema['reset_session'] = dict(
+        ShowPlatformHardwareQfpActiveFeatureAlgStatisticsPop3Schema.schema[
+            'reset_session'])
+    schema['reset_session'].pop('no_pop3_engine', None)
+    schema['reset_session']['no_imap_engine'] = int
+
+
+class ShowPlatformHardwareQfpActiveFeatureAlgStatisticsImap(
+        ShowPlatformHardwareQfpActiveFeatureAlgStatisticsImapSchema):
+    """Parser for show platform hardware QFP ALG IMAP statistics."""
+
+    cli_command = (
+        'show platform hardware qfp active feature alg statistics imap')
+
+    def cli(self, output=None):
+        if output is None:
+            output = self.device.execute(self.cli_command)
+        # POP3 and IMAP statistics have the same structure; normalize the
+        # protocol-specific counter for the shared parser implementation.
+        normalized = re.sub(r'(?m)^\s*no imap engine:',
+                            '   no pop3 engine:', output)
+        parsed = ShowPlatformHardwareQfpActiveFeatureAlgStatisticsPop3.cli(
+            self, output=normalized)
+        reset_session = parsed.get('reset_session', {})
+        if 'no_pop3_engine' in reset_session:
+            reset_session['no_imap_engine'] = reset_session.pop(
+                'no_pop3_engine')
+        return parsed
+
+
+class ShowPlatformHardwareQfpActiveFeatureIpsecSpdAllSchema(MetaParser):
+    """Schema for show platform hardware qfp active feature ipsec spd all."""
+
+    schema = {
+        'ipsec_spd': {
+            Optional('contexts'): int,
+            Optional('spds'): int,
+            Optional('sps'): int,
+            Optional('sas'): int,
+            Optional('active_in_sas'): {'count': int, 'pending': int},
+            Optional('active_out_sas'): {'count': int, 'pending': int},
+        }
+    }
+
+
+class ShowPlatformHardwareQfpActiveFeatureIpsecSpdAll(
+    ShowPlatformHardwareQfpActiveFeatureIpsecSpdAllSchema
+):
+    """Parse active QFP IPsec SPD and SA totals."""
+
+    cli_command = 'show platform hardware qfp active feature ipsec spd all'
+
+    def cli(self, output=None):
+        if output is None:
+            output = self.device.execute(self.cli_command)
+
+        parsed = {'ipsec_spd': {}}
+        total = re.compile(
+            r'^Current number (?P<name>CONTEXTs|SPDs|SPs|SAs):\s*(?P<count>\d+)$'
+        )
+        active = re.compile(
+            r'^Active (?P<direction>IN|OUT)\s+SAs:\s*(?P<count>\d+)\s*'
+            r'\(pending:\s*(?P<pending>\d+)\)$'
+        )
+        names = {'CONTEXTs': 'contexts', 'SPDs': 'spds', 'SPs': 'sps', 'SAs': 'sas'}
+        for raw_line in output.splitlines():
+            line = raw_line.strip()
+            match = total.match(line)
+            if match:
+                parsed['ipsec_spd'][names[match.group('name')]] = int(
+                    match.group('count'))
+                continue
+            match = active.match(line)
+            if match:
+                direction = match.group('direction').lower()
+                parsed['ipsec_spd']['active_{}_sas'.format(direction)] = {
+                    'count': int(match.group('count')),
+                    'pending': int(match.group('pending')),
+                }
+        if not parsed['ipsec_spd']:
+            return {}
+        return parsed
+
+
+class ShowPlatformHardwareQfpActiveFeatureCefMplsUrpfSchema(MetaParser):
+    """Schema for
+    'show platform hardware qfp active feature cef-mpls urpf {interface} {address_family}'.
+    """
+
+    schema = {
+        'urpf': {
+            'mode': str,
+            'allow_default_route': bool,
+            'allow_self_ping': bool,
+            Optional('acl_id'): int,
+            Optional('bind_target'): str,
+            Optional('lookup_info'): {
+                Optional('w0'): str,
+                Optional('w1'): str,
+            },
+        }
+    }
+
+
+class ShowPlatformHardwareQfpActiveFeatureCefMplsUrpf(
+        ShowPlatformHardwareQfpActiveFeatureCefMplsUrpfSchema):
+    """Parser for
+    'show platform hardware qfp active feature cef-mpls urpf {interface} {address_family}'.
+    """
+
+    cli_command = (
+        'show platform hardware qfp active feature cef-mpls urpf '
+        '{interface} {address_family}')
+
+    def cli(self, interface='', address_family='ipv4', output=None):
+        if output is None:
+            output = self.device.execute(self.cli_command.format(
+                interface=interface, address_family=address_family))
+
+        urpf = {}
+        for line in output.splitlines():
+            line = line.strip()
+            match = re.match(r'^uRPF mode:\s*(?P<mode>\S+)$', line,
+                             re.IGNORECASE)
+            if match:
+                urpf['mode'] = match.group('mode')
+                continue
+
+            match = re.match(
+                r'^(?P<key>allow_default_route|allow_self_ping):\s*'
+                r'(?P<value>TRUE|FALSE)$', line, re.IGNORECASE)
+            if match:
+                urpf[match.group('key').lower()] = (
+                    match.group('value').upper() == 'TRUE')
+                continue
+
+            match = re.match(r'^ACL ID:\s*(?P<id>\d+)$', line)
+            if match:
+                urpf['acl_id'] = int(match.group('id'))
+                continue
+
+            match = re.match(r'^BIND TGT:\s*(?P<target>.+)$', line)
+            if match:
+                urpf['bind_target'] = match.group('target')
+                continue
+
+            match = re.match(r'^Lookup Info W(?P<word>[01]):\s*(?P<value>\S+)$',
+                             line)
+            if match:
+                urpf.setdefault('lookup_info', {})[
+                    f"w{match.group('word')}"] = match.group('value')
+
+        return {'urpf': urpf} if urpf else {}
+
+
+class ShowPlatformHardwareQfpActiveFeatureAclTreeSchema(MetaParser):
+    """Schema for 'show platform hardware qfp active feature acl tree'."""
+
+    schema = {
+        'acl_tree_root': str,
+        'acls': ListOf({
+            'protocol': str,
+            'acl_id': int,
+            Optional('cgid'): str,
+            Optional('number_of_aces'): int,
+            Optional('number_of_hardware_instances'): int,
+            Optional('shared'): {
+                Optional('qfp_number'): int,
+                Optional('reference_count'): int,
+                Optional('sbs_handle'): str,
+                Optional('fm_handle'): int,
+            },
+            Optional('lookup_info'): {
+                Optional('w0'): str,
+                Optional('w1'): str,
+                Optional('w1_decimal'): int,
+            },
+            Optional('aces'): ListOf({
+                Optional('class_id'): int,
+                Optional('action'): int,
+                Optional('action_log'): int,
+                Optional('action_dynamic'): int,
+                Optional('action_idle_timeout'): int,
+            }),
+        }),
+    }
+
+
+class ShowPlatformHardwareQfpActiveFeatureAclTree(
+        ShowPlatformHardwareQfpActiveFeatureAclTreeSchema):
+    """Parser for 'show platform hardware qfp active feature acl tree'."""
+
+    cli_command = 'show platform hardware qfp active feature acl tree'
+
+    def cli(self, output=None):
+        if output is None:
+            output = self.device.execute(self.cli_command)
+
+        result = {'acls': []}
+        current_acl = None
+        current_ace = None
+        for line in output.splitlines():
+            line = line.strip()
+            match = re.match(r'^ACL Tree Root\s+(?P<root>\S+)$', line)
+            if match:
+                result['acl_tree_root'] = match.group('root')
+                continue
+
+            match = re.match(r'^ACL Proto:\s*(?P<proto>\S+)$', line)
+            if match:
+                current_acl = {'protocol': match.group('proto').lower()}
+                result['acls'].append(current_acl)
+                continue
+
+            if current_acl is None:
+                continue
+
+            match = re.match(r'^ACL ID:\s*(?P<id>\d+)$', line)
+            if match:
+                current_acl['acl_id'] = int(match.group('id'))
+                continue
+
+            match = re.match(r'^CGID:\s*(?P<cgid>.+)$', line)
+            if match:
+                current_acl['cgid'] = match.group('cgid')
+                continue
+
+            match = re.match(r'^Number of Aces:\s*(?P<count>\d+)$', line)
+            if match:
+                current_acl['number_of_aces'] = int(match.group('count'))
+                continue
+
+            match = re.match(
+                r'^Number of\s+Hardware Instances:\s*(?P<count>\d+)$', line)
+            if match:
+                current_acl['number_of_hardware_instances'] = int(
+                    match.group('count'))
+                continue
+
+            match = re.match(r'^(?P<key>QFP Number|Reference Count) Shared:\s*'
+                             r'(?P<value>\d+)$', line)
+            if match:
+                key = 'qfp_number' if match.group('key').startswith('QFP') \
+                    else 'reference_count'
+                current_acl.setdefault('shared', {})[key] = int(
+                    match.group('value'))
+                continue
+
+            match = re.match(r'^(?P<key>SBS Handle|FM Handle) Shared:?\s*'
+                             r'(?P<value>\S+)$', line)
+            if match:
+                key = 'sbs_handle' if match.group('key').startswith('SBS') \
+                    else 'fm_handle'
+                value = match.group('value')
+                current_acl.setdefault('shared', {})[key] = (
+                    int(value) if key == 'fm_handle' else value)
+                continue
+
+            match = re.match(
+                r'^Lookup Info W(?P<word>0|1)\s+(?P<value>\S+)$', line)
+            if match:
+                current_acl.setdefault('lookup_info', {})[
+                    f"w{match.group('word')}"] = match.group('value')
+                continue
+
+            match = re.match(
+                r'^Lookup Information W1:\s*(?P<value>\d+)$', line)
+            if match:
+                current_acl.setdefault('lookup_info', {})[
+                    'w1_decimal'] = int(match.group('value'))
+                continue
+
+            match = re.match(r'^ACE Class ID:\s*(?P<value>\d+)$', line)
+            if match:
+                current_ace = {'class_id': int(match.group('value'))}
+                current_acl.setdefault('aces', []).append(current_ace)
+                continue
+
+            match = re.match(
+                r'^ACE Action(?P<suffix> Log| Dynamic| Idle Timeout)?:\s*'
+                r'(?P<value>\d+)$', line)
+            if match and current_ace is not None:
+                key = {
+                    None: 'action',
+                    ' Log': 'action_log',
+                    ' Dynamic': 'action_dynamic',
+                    ' Idle Timeout': 'action_idle_timeout',
+                }[match.group('suffix')]
+                current_ace[key] = int(match.group('value'))
+
+        return result if result.get('acl_tree_root') and result['acls'] else {}

@@ -41,6 +41,9 @@ class ShowFacilityAlarmStatus(ShowFacilityAlarmStatusSchema):
         else:
             out = output
 
+        if not out.strip():
+            return {}
+
         ret_dict = {}
         alarms = ret_dict.setdefault('alarms', {})
 

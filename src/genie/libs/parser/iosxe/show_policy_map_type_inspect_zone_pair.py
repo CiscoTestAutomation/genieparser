@@ -20,7 +20,9 @@ class ShowPolicyMapTypeInspectZonePairSchema(MetaParser):
                             Any():{
                                 "class_map_type": str,
                                 "class_map_match": list,
-                                "class_map_action":{
+                                Optional("total_packets"): int,
+                                Optional("total_bytes"): int,
+                                Optional("class_map_action"):{
                                     Any():{
                                         Optional("packet_type"):{
                                             Any():{
@@ -126,6 +128,7 @@ class ShowPolicyMapTypeInspectZonePair(ShowPolicyMapTypeInspectZonePairSchema):
 
         pending_packets_bytes = None
         class_map_action_dict = None
+        class_map_dict = None
         for line in out.splitlines():
 
             #Zone-pair: GREEN->DEFAULT
@@ -152,6 +155,13 @@ class ShowPolicyMapTypeInspectZonePair(ShowPolicyMapTypeInspectZonePairSchema):
                 #{'class_map_name':'TEST','class_map_type':'match-any'}
                 groups=m3.groupdict()
 
+                # If the previous class-map had counters but no action, keep
+                # them on that class-map before moving to the next one.
+                if (pending_packets_bytes is not None
+                        and class_map_dict is not None):
+                    class_map_dict.update(pending_packets_bytes)
+                    pending_packets_bytes = None
+
                 class_map_dict = service_policy_dict.\
                     setdefault('class_map', {}).\
                     setdefault(groups['class_map_name'], {})
@@ -175,7 +185,9 @@ class ShowPolicyMapTypeInspectZonePair(ShowPolicyMapTypeInspectZonePairSchema):
                     'total_packets': int(groups['packets_total']),
                     'total_bytes': int(groups['bytes_total'])
                 }
-                # If we already have an action context, apply it immediately
+                # The counters can precede the action line. Hold them until
+                # the action is known, or the next class-map confirms there is
+                # no action for this class.
                 if class_map_action_dict is not None:
                     class_map_action_dict.update(pending_packets_bytes)
                     pending_packets_bytes = None
@@ -198,64 +210,80 @@ class ShowPolicyMapTypeInspectZonePair(ShowPolicyMapTypeInspectZonePairSchema):
             if m6:
                 #{'session_since_reset_or_startup':500445}
                 groups=m6.groupdict()
-                class_map_action_dict.update({
-                    'sessions_since_startup_or_reset': int(groups['session_since_reset_or_startup'])
-                })
+                if class_map_action_dict is not None:
+                    class_map_action_dict.update({
+                        'sessions_since_startup_or_reset': int(
+                            groups['session_since_reset_or_startup'])
+                    })
 
             # Current session counts (estab/half-open/terminating) [0:0:0]
             m7= p7.match(line)
             if m7:
                 #{'session_estab':500445,'session_half_open':0,'session_terminating':0}
                 groups=m7.groupdict()
-                class_map_action_dict.update({
-                    'current_session_counts_estab': int(groups['session_estab']),
-                    'current_session_counts_half_open': int(groups['session_half_open']),
-                    'current_session_counts_terminating': int(groups['session_terminating'])
-                })
+                if class_map_action_dict is not None:
+                    class_map_action_dict.update({
+                        'current_session_counts_estab': int(
+                            groups['session_estab']),
+                        'current_session_counts_half_open': int(
+                            groups['session_half_open']),
+                        'current_session_counts_terminating': int(
+                            groups['session_terminating'])
+                    })
             # Maxever session counts (estab/half-open/terminating) [500445:428088:0]
             m8= p8.match(line)
             if m8:
                 #{'max_session_estab':500445,'max_session_half_open':428088,'max_session_terminating':0}
                 groups=m8.groupdict()
-                class_map_action_dict.update({
-                    'maxever_session_counts_estab': int(groups['max_session_estab']),
-                    'maxever_session_counts_half_open': int(groups['max_session_half_open']),
-                    'maxever_session_counts_terminating': int(groups['max_session_terminating'])
-                })
+                if class_map_action_dict is not None:
+                    class_map_action_dict.update({
+                        'maxever_session_counts_estab': int(
+                            groups['max_session_estab']),
+                        'maxever_session_counts_half_open': int(
+                            groups['max_session_half_open']),
+                        'maxever_session_counts_terminating': int(
+                            groups['max_session_terminating'])
+                    })
             #Last session created 00:16:40
             m9= p9.match(line)
             if m9:
                 #{'last_sess_created':'00:16:40'}
                 groups=m9.groupdict()
-                class_map_action_dict.update({
-                    'last_session_created': groups['last_sess_created']
-                })
+                if class_map_action_dict is not None:
+                    class_map_action_dict.update({
+                        'last_session_created': groups['last_sess_created']
+                    })
             
             #Last statistic reset never
             m10= p10.match(line)
             if m10:
                 #{'last_statistic_reset': 'never'}
                 groups=m10.groupdict()
-                class_map_action_dict.update({
-                    'last_statistic_reset': groups['last_statistic_reset']
-                })
+                if class_map_action_dict is not None:
+                    class_map_action_dict.update({
+                        'last_statistic_reset': groups['last_statistic_reset']
+                    })
 
             #Last session creation rate 0
             m11= p11.match(line)
             if m11:
                 #{'last_session_creation_rate':0}
                 groups=m11.groupdict()
-                class_map_action_dict.update({
-                    'last_session_creation_rate': int(groups['last_session_creation_rate'])
-                })
+                if class_map_action_dict is not None:
+                    class_map_action_dict.update({
+                        'last_session_creation_rate': int(
+                            groups['last_session_creation_rate'])
+                    })
             #Last half-open session total 0
             m12= p12.match(line)
             if m12:
                 #{'last_half_open_session_total':0}
                 groups=m12.groupdict()
-                class_map_action_dict.update({
-                    'last_half_open_session_total': int(groups['last_half_open_session_total'])
-                })
+                if class_map_action_dict is not None:
+                    class_map_action_dict.update({
+                        'last_half_open_session_total': int(
+                            groups['last_half_open_session_total'])
+                    })
 
             #Packet inspection statistics [process switch:fast switch]
             m14= p14.match(line)
@@ -273,13 +301,22 @@ class ShowPolicyMapTypeInspectZonePair(ShowPolicyMapTypeInspectZonePairSchema):
                 #{'packet_type':'udp','packets_switch1':0,'packets_switch2':84014582}
                 groups=m15.groupdict()
                 
-                class_map_action_dict.setdefault('packet_type',{}).setdefault(groups['packet_type'],{}).update({
-                    'switch1_type': switch1_type,
-                    'switch2_type': switch2_type,
-                    'packets_in_switch1': int(groups['packets_switch1']),
-                    'packets_in_switch2': int(groups['packets_switch2'])
-                })
-                
+                if class_map_action_dict is not None:
+                    class_map_action_dict.setdefault(
+                        'packet_type', {}).setdefault(
+                            groups['packet_type'], {}).update({
+                                'switch1_type': switch1_type,
+                                'switch2_type': switch2_type,
+                                'packets_in_switch1': int(
+                                    groups['packets_switch1']),
+                                'packets_in_switch2': int(
+                                    groups['packets_switch2'])
+                            })
+
+        # Preserve counters from a final class-map that has no action line.
+        if pending_packets_bytes is not None and class_map_dict is not None:
+            class_map_dict.update(pending_packets_bytes)
+
         return parsed_dict
 
 class ShowPolicyMapTypeInspectZonePairSessionsSchema(MetaParser):
@@ -294,7 +331,7 @@ class ShowPolicyMapTypeInspectZonePairSessionsSchema(MetaParser):
                             Any():{
                                 "class_map_type": str,
                                 "class_map_match": ListOf(str),
-                                "class_map_action": str,
+                                Optional("class_map_action"): str,
                                 Optional("established_sessions"): {
                                     Any():{
                                         "initiator_ip": str,

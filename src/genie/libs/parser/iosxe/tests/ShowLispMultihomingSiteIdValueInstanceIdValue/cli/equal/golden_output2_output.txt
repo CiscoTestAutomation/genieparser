@@ -1,0 +1,21 @@
+iolxtr11#show lisp multihoming site-id 100 instance-id 1023
+LISP L2 Multihoming Information for LISP top ID 0
+
+Multihoming Site ID: 100
+
+  Instance-ID:         1023
+    VLAN:              101
+    MST Instance:      -
+    Mode:              Single-Active
+    Peer Sync:         Enabled
+    DF Status:         Off
+    STP Tracking:      Enabled
+    Root ID:           unset
+    Root Port Site:    Unknown
+    Root Path Cost:    -
+    Interface(s):      Et0/3
+    Interface Status:  Up
+    L2 Host Count:     0
+    Multihoming Peers:
+      Locator           Pri/Wgt      Reachability        Root-ID               Root-Site   Root-Cost
+      100.22.22.22       10 / 50     site-self           unset                 unknown     -

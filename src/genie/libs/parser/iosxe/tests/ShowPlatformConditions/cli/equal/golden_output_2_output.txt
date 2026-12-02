@@ -1,0 +1,12 @@
+RM5# show platform conditions
+
+Conditional Debug Global State: Start
+
+
+
+
+Feature      Type           Submode                                                                                       Level
+------------|-------------|----------------------------------------------------------------------------------------------|----------
+NOT REGISTER  dataplane     NOT REGISTERED                                                                                 verbose
+
+RM5#

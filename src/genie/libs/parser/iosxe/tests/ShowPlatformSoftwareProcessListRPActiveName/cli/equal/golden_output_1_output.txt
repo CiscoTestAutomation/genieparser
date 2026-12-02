@@ -1,0 +1,30 @@
+show platform software process list RP active name fman
+Name: fman_rp
+  Process id       : 5935
+  Parent process id: 5928
+  Group id         : 5935
+  Status           : S
+  Session id       : 3215
+  User time        : 7351
+  Kernel time      : 2834
+  Priority         : 20
+  Virtual bytes    : 301080576
+  Resident pages   : 34309
+  Resident limit   : 18446744073709551615
+  Minor page faults: 7853
+  Major page faults: 61767
+
+Name: fman_fp_image
+  Process id       : 20506
+  Parent process id: 20494
+  Group id         : 20506
+  Status           : S
+  Session id       : 19118
+  User time        : 292566
+  Kernel time      : 220346
+  Priority         : 20
+  Virtual bytes    : 6020030464
+  Resident pages   : 103901
+  Resident limit   : 18446744073709551615
+  Minor page faults: 1143549
+  Major page faults: 367

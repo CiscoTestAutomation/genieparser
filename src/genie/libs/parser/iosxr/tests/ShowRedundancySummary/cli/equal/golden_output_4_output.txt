@@ -1,0 +1,4 @@
+
+Active/Primary   Standby/Backup
+--------------   --------------
+0/RSP0/CPU0(A)           N/A    (Node Not Ready)

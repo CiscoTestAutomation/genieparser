@@ -69,6 +69,9 @@ class ShowVersion(ShowVersionSchema):
         if output is None:
             output = self.device.execute(self.cli_command)
 
+        if not output.strip():
+            return {}
+
         ret_dict = {}
         # Cisco AP Software, (ap3g3), [lnx15:/6885/label/ci_barbados]
         p0 = re.compile(r'Cisco AP Software.*?')

@@ -11,8 +11,11 @@ NXOS parsers for the following show commands:
     * show ip igmp local-groups
     * show ip igmp local-groups vrf all
     * show ip igmp local-groups vrf <WORD>
+    * show ip igmp internal host-proxy sg-cache
     * show ip igmp snooping
     * show ip igmp snooping groups
+    * show ip igmp snooping groups vlan <WORD>
+    * show ip igmp snooping groups vlan <WORD> detail
 
 """
 
@@ -380,6 +383,108 @@ class ShowIpIgmpSnooping(ShowIpIgmpSnoopingSchema):
             continue
 
         return ret_dict
+
+
+# ================================================================
+# Parser for 'show ip igmp internal host-proxy sg-cache'
+# ================================================================
+class ShowIpIgmpInternalHostProxySgCacheSchema(MetaParser):
+    """Schema for:
+        show ip igmp internal host-proxy sg-cache
+    """
+
+    schema = {
+        'total_host_proxy_routes': int,
+        Optional('vrfs'): {
+            Any(): {
+                'host_proxy_routes_count': int,
+                Optional('group'): {
+                    Any(): {
+                        'source': {
+                            Any(): {
+                                'rpf_iif': str,
+                            },
+                        },
+                    },
+                },
+            },
+        },
+    }
+
+
+class ShowIpIgmpInternalHostProxySgCache(
+        ShowIpIgmpInternalHostProxySgCacheSchema):
+    """Parser for:
+        show ip igmp internal host-proxy sg-cache
+    """
+
+    cli_command = 'show ip igmp internal host-proxy sg-cache'
+
+    def cli(self, command, output=None):
+        if output is None:
+            output = self.device.execute(command)
+
+        ret_dict = {}
+        current_vrf = None
+
+        # IGMP Total Host proxy routes: 2
+        p1 = re.compile(r'^IGMP +Total +Host +proxy +routes: +(?P<total_host_proxy_routes>\d+)$')
+
+        # IGMP Host proxy routes for context default count: 2
+        p2 = re.compile(r'^IGMP +Host +proxy +routes +for +context +(?P<vrf>\S+) +count: +(?P<host_proxy_routes_count>\d+)$')
+
+        # Group Address       Source Address       RPF iif
+        p3 = re.compile(r'^Group +Address +Source +Address +RPF +iif$')
+
+        # 231.1.1.1           80.80.80.1           Eth1/17
+        p4 = re.compile(r'^(?P<group>\d{1,3}(?:\.\d{1,3}){3}) +(?P<source>\d{1,3}(?:\.\d{1,3}){3}) +(?P<rpf_iif>\S+)$')
+
+        for line in output.splitlines():
+            line = line.strip()
+            if not line:
+                continue
+
+            # IGMP Total Host proxy routes: 2
+            m = p1.match(line)
+            if m:
+                groups = m.groupdict()
+                ret_dict['total_host_proxy_routes'] = int(
+                    groups['total_host_proxy_routes'])
+                continue
+
+            # IGMP Host proxy routes for context default count: 2
+            m = p2.match(line)
+            if m:
+                groups = m.groupdict()
+                current_vrf = groups['vrf']
+                vrf_dict = ret_dict.setdefault('vrfs', {}) \
+                    .setdefault(current_vrf, {})
+                vrf_dict['host_proxy_routes_count'] = int(
+                    groups['host_proxy_routes_count'])
+                continue
+
+            # Group Address       Source Address       RPF iif
+            m = p3.match(line)
+            if m:
+                continue
+
+            # 231.1.1.1           80.80.80.1           Eth1/17
+            m = p4.match(line)
+            if m and current_vrf is not None:
+                groups = m.groupdict()
+                source_dict = ret_dict.setdefault('vrfs', {}) \
+                    .setdefault(current_vrf, {}) \
+                    .setdefault('group', {}) \
+                    .setdefault(groups['group'], {}) \
+                    .setdefault('source', {}) \
+                    .setdefault(groups['source'], {})
+                source_dict['rpf_iif'] = Common.convert_intf_name(
+                    groups['rpf_iif'])
+                continue
+
+        return ret_dict
+
+
 # ==============================================
 # Parser for 'show ip igmp interface'
 # Parser for 'show ip igmp interface vrf all'
@@ -1143,7 +1248,12 @@ class ShowIpIgmpLocalGroups(ShowIpIgmpLocalGroupsSchema):
         return ret_dict
 
 class ShowIpIgmpSnoopingGroupsSchema(MetaParser):
-    """Schema for show ip igmp snooping groups"""
+    """Schema for:
+
+    * show ip igmp snooping groups
+    * show ip igmp snooping groups vlan {vlan}
+    * show ip igmp snooping groups vlan {vlan} detail
+    """
 
     schema = {
         'vlans': {
@@ -1151,8 +1261,34 @@ class ShowIpIgmpSnoopingGroupsSchema(MetaParser):
                 'groups': {
                     Any(): {
                         'version': str,
-                        'type': str,
-                        'port_list': ListOf(str),
+                        Optional('type'): str,
+                        Optional('port_list'): ListOf(str),
+                        Optional('old_host_timer'): str,
+                        Optional('last_reporter'): str,
+                        Optional('group_report_timer'): float,
+                        Optional('igmpv2_member_ports'): {
+                            Any(): {
+                                'gq_missed': int,
+                                'cfs': str,
+                                'native': str,
+                                'esi_mh': str,
+                                Optional('reset_count_due_to_cfs'): int,
+                            },
+                        },
+                        Optional('igmpv1_v2_member_ports'): {
+                            Any(): {
+                                'gq_missed': int,
+                                'cfs': str,
+                                'native': str,
+                                'esi_mh': str,
+                                Optional('reset_count_due_to_cfs'): int,
+                            },
+                        },
+                        Optional('vpc_group_peer_link_flag'): str,
+                        Optional('m2rib_vpc_group_peer_link_flag'): str,
+                        Optional('oif'): str,
+                        Optional('m2rib_oif'): str,
+                        Optional('evpn_state'): str,
                     },
                 },
             },
@@ -1161,16 +1297,34 @@ class ShowIpIgmpSnoopingGroupsSchema(MetaParser):
 
 
 class ShowIpIgmpSnoopingGroups(ShowIpIgmpSnoopingGroupsSchema):
-    """Parser for show ip igmp snooping groups"""
+    """Parser for:
 
-    cli_command = 'show ip igmp snooping groups'
+    * show ip igmp snooping groups
+    * show ip igmp snooping groups vlan {vlan}
+    * show ip igmp snooping groups vlan {vlan} detail
+    """
 
-    def cli(self, command='', output=None, **kwargs):
+    cli_command = [
+        'show ip igmp snooping groups',
+        'show ip igmp snooping groups vlan {vlan}',
+        'show ip igmp snooping groups vlan {vlan} detail',
+    ]
+
+    def cli(self, command='', vlan='', output=None, **kwargs):
         if output is None:
-            command = command or self.cli_command
-            output = self.device.execute(command)
+            if command:
+                cmd = command
+            elif vlan:
+                cmd = self.cli_command[1].format(vlan=vlan)
+            else:
+                cmd = self.cli_command[0]
+            output = self.device.execute(cmd)
 
         ret_dict = {}
+        current_vlan = None
+        current_group = None
+        current_member_ports_key = None
+        current_member_port = None
 
         # Type: S - Static, D - Dynamic, R - Router port, F - Fabricpath core port
         p1 = re.compile(
@@ -1181,13 +1335,72 @@ class ShowIpIgmpSnoopingGroups(ShowIpIgmpSnoopingGroupsSchema):
         # Vlan  Group Address      Ver  Type  Port list
         p2 = re.compile(r'^Vlan +Group +Address +Ver +Type +Port +list$')
 
-        # 10    */*                -    R     Vlan10
-        # 10    225.1.1.1          v2   D     Eth1/1
+        # 11    */*                -    R     Vlan11
+        # 11    225.1.1.1          v2   D     Eth1/2
         # 13    */*                -    R     Eth1/29 Vlan13
         p3 = re.compile(
             r'^(?P<vlan>\d+) +(?P<group_address>\S+) +(?P<version>\S+) +'
-            r'(?P<type>\S+) +(?P<port_list>[\w\.\/\-\s]+)$'
+            r'(?P<type>\S+) +(?P<port_list>[\w./-]+(?: +[\w./-]+)*)$'
         )
+
+        # IGMP Snooping group membership for vlan 100
+        p4 = re.compile(
+            r'^IGMP +Snooping +group +membership +for +vlan +(?P<vlan>\d+)$'
+        )
+
+        # Group addr: 239.1.0.1
+        p5 = re.compile(r'^Group +addr: +(?P<group_address>\S+)$')
+
+        # Group ver: v2 [old-host-timer: not running]
+        p6 = re.compile(
+            r'^Group +ver: +(?P<version>\S+) +\[old-host-timer: +'
+            r'(?P<old_host_timer>[^\]]+)\]$'
+        )
+
+        # Last reporter: 100.0.0.103
+        p7 = re.compile(r'^Last +reporter: +(?P<last_reporter>\S+)$')
+
+        # Group Report Timer: 0.000000
+        p8 = re.compile(
+            r'^Group +Report +Timer: +(?P<group_report_timer>\d+(?:\.\d+)?)$'
+        )
+
+        # IGMPv2 member ports:
+        p9 = re.compile(r'^IGMPv2 +member +ports:$')
+
+        # IGMPv1/v2 memb ports:
+        p10 = re.compile(r'^IGMPv1/v2 +memb +ports:$')
+
+        # Eth1/31 [1 GQ missed], cfs:false, native:true esi-mh:false
+        p11 = re.compile(
+            r'^(?P<interface>\S+) +\[(?P<gq_missed>\d+) +GQ +missed\], +'
+            r'cfs:(?P<cfs>\S+), +native:(?P<native>\S+) +'
+            r'esi-mh:(?P<esi_mh>\S+)$'
+        )
+
+        # reset count due to cfs: 0
+        p12 = re.compile(
+            r'^reset +count +due +to +cfs: +(?P<reset_count_due_to_cfs>\d+)$'
+        )
+
+        # vPC grp peer-link flag: include
+        p13 = re.compile(
+            r'^vPC +grp +peer-link +flag: +(?P<vpc_group_peer_link_flag>\S+)$'
+        )
+
+        # M2RIB vPC grp peer-link flag: include
+        p14 = re.compile(
+            r'^M2RIB +vPC +grp +peer-link +flag: +'
+            r'(?P<m2rib_vpc_group_peer_link_flag>\S+)$'
+        )
+
+        # OIF:Valid M2RIB-OIF:Valid
+        p15 = re.compile(
+            r'^OIF:(?P<oif>\S+) +M2RIB-OIF:(?P<m2rib_oif>\S+)$'
+        )
+
+        # EVPN-state: n/a
+        p16 = re.compile(r'^EVPN-state: +(?P<evpn_state>\S+)$')
 
         for line in output.splitlines():
             line = line.strip()
@@ -1204,8 +1417,8 @@ class ShowIpIgmpSnoopingGroups(ShowIpIgmpSnoopingGroupsSchema):
             if m:
                 continue
 
-            # 10    */*                -    R     Vlan10
-            # 10    225.1.1.1          v2   D     Eth1/1
+            # 11    */*                -    R     Vlan11
+            # 11    225.1.1.1          v2   D     Eth1/2
             # 13    */*                -    R     Eth1/29 Vlan13
             m = p3.match(line)
             if m:
@@ -1226,6 +1439,123 @@ class ShowIpIgmpSnoopingGroups(ShowIpIgmpSnoopingGroupsSchema):
                     'type': group['type'],
                     'port_list': port_list,
                 })
+                continue
+
+            # IGMP Snooping group membership for vlan 100
+            m = p4.match(line)
+            if m:
+                current_vlan = int(m.groupdict()['vlan'])
+                current_group = None
+                current_member_ports_key = None
+                current_member_port = None
+                continue
+
+            # Group addr: 239.1.0.1
+            m = p5.match(line)
+            if m and current_vlan is not None:
+                group = m.groupdict()
+                current_group = ret_dict.setdefault('vlans', {}) \
+                    .setdefault(current_vlan, {}) \
+                    .setdefault('groups', {}) \
+                    .setdefault(group['group_address'], {})
+                current_member_ports_key = None
+                current_member_port = None
+                continue
+
+            # Group ver: v2 [old-host-timer: not running]
+            m = p6.match(line)
+            if m and current_group is not None:
+                group = m.groupdict()
+                current_group.update({
+                    'version': group['version'],
+                    'old_host_timer': group['old_host_timer'],
+                })
+                continue
+
+            # Last reporter: 100.0.0.103
+            m = p7.match(line)
+            if m and current_group is not None:
+                current_group['last_reporter'] = \
+                    m.groupdict()['last_reporter']
+                continue
+
+            # Group Report Timer: 0.000000
+            m = p8.match(line)
+            if m and current_group is not None:
+                current_group['group_report_timer'] = float(
+                    m.groupdict()['group_report_timer']
+                )
+                continue
+
+            # IGMPv2 member ports:
+            m = p9.match(line)
+            if m:
+                current_member_ports_key = 'igmpv2_member_ports'
+                current_member_port = None
+                continue
+
+            # IGMPv1/v2 memb ports:
+            m = p10.match(line)
+            if m:
+                current_member_ports_key = 'igmpv1_v2_member_ports'
+                current_member_port = None
+                continue
+
+            # Eth1/31 [1 GQ missed], cfs:false, native:true esi-mh:false
+            m = p11.match(line)
+            if (
+                m and current_group is not None
+                and current_member_ports_key is not None
+            ):
+                group = m.groupdict()
+                interface = Common.convert_intf_name(group['interface'])
+                current_member_port = current_group \
+                    .setdefault(current_member_ports_key, {}) \
+                    .setdefault(interface, {})
+                current_member_port.update({
+                    'gq_missed': int(group['gq_missed']),
+                    'cfs': group['cfs'],
+                    'native': group['native'],
+                    'esi_mh': group['esi_mh'],
+                })
+                continue
+
+            # reset count due to cfs: 0
+            m = p12.match(line)
+            if m and current_member_port is not None:
+                current_member_port['reset_count_due_to_cfs'] = int(
+                    m.groupdict()['reset_count_due_to_cfs']
+                )
+                continue
+
+            # vPC grp peer-link flag: include
+            m = p13.match(line)
+            if m and current_group is not None:
+                current_group['vpc_group_peer_link_flag'] = \
+                    m.groupdict()['vpc_group_peer_link_flag']
+                continue
+
+            # M2RIB vPC grp peer-link flag: include
+            m = p14.match(line)
+            if m and current_group is not None:
+                current_group['m2rib_vpc_group_peer_link_flag'] = \
+                    m.groupdict()['m2rib_vpc_group_peer_link_flag']
+                continue
+
+            # OIF:Valid M2RIB-OIF:Valid
+            m = p15.match(line)
+            if m and current_group is not None:
+                group = m.groupdict()
+                current_group.update({
+                    'oif': group['oif'],
+                    'm2rib_oif': group['m2rib_oif'],
+                })
+                continue
+
+            # EVPN-state: n/a
+            m = p16.match(line)
+            if m and current_group is not None:
+                current_group['evpn_state'] = m.groupdict()['evpn_state']
                 continue
 
         return ret_dict

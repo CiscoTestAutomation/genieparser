@@ -1,0 +1,10 @@
+service system hypershield connect session ./agwctl show_dpu
+
+Client got: ok
+Data: 
+
+lastPing   healthy   dpu   uid            hardware   agent                                      datapath   dpuReboot   lastDpuRebootTime      dpCrash   lastDpCrashTime        lastFwaCrashTime       dpuReconnects   policySync
+0s         true      1     198.18.0.234   elba       10.1.0-dev.main.20260820T051113.6221c887   1.165.0    428         2000-01-01T00:00:04Z   0         0001-01-01T00:00:00Z   0001-01-01T00:00:00Z   1               applying (desired=201 installed=201 pending=0)
+0s         true      2     198.18.0.235   elba       10.1.0-dev.main.20260820T051113.6221c887   1.165.0    431         2000-01-01T00:00:04Z   0         0001-01-01T00:00:00Z   0001-01-01T00:00:00Z   1               applying (desired=201 installed=201 pending=0)
+0s         true      3     198.18.0.236   elba       10.1.0-dev.main.20260820T051113.6221c887   1.165.0    428         2000-01-01T00:00:04Z   0         0001-01-01T00:00:00Z   0001-01-01T00:00:00Z   1               applying (desired=201 installed=201 pending=0)
+0s         true      4     198.18.0.237   elba       10.1.0-dev.main.20260820T051113.6221c887   1.165.0    428         2000-01-01T00:00:04Z   0         0001-01-01T00:00:00Z   0001-01-01T00:00:00Z   1               applying (desired=201 installed=201 pending=0)

@@ -1,0 +1,88 @@
+expected_output = {
+    'instance': {
+        'default': {
+            'vrf': {
+                'default': {
+                    'address_family': {
+                        'ipv4 unicast': {
+                            'prefix': {
+                                '99.0.0.0/24': {
+                                    'prefix': '99.0.0.0/24',
+                                    'prefixversion': 4,
+                                    'totalpaths': 2,
+                                    'bestpathnr': 2,
+                                    'flag_code': '0x00001a',
+                                    'flags': 'on xmit-list, is in urib, is best urib route',
+                                    'path': {
+                                        1: {
+                                            'pathnr': 0,
+                                            'pathtype': 'internal',
+                                            'pathvalid': True,
+                                            'pathbest': False,
+                                            'not_best_reason': 'Internal path',
+                                            'backup_path': True,
+                                            'as_path': '200',
+                                            'internal_external': 'external',
+                                            'ipnexthop': '2.2.2.6',
+                                            'nexthopmetric': 0,
+                                            'neighbor': '2.2.2.6',
+                                            'neighborid': '2.2.2.6',
+                                            'origin': 'igp',
+                                            'med': 'not set',
+                                            'localpref': 100,
+                                            'weight': 0,
+                                        },
+                                        2: {
+                                            'pathnr': 1,
+                                            'pathtype': 'external',
+                                            'pathvalid': True,
+                                            'pathbest': True,
+                                            'advertised_path_id': 1,
+                                            'as_path': '200',
+                                            'internal_external': 'external',
+                                            'ipnexthop': '1.1.1.6',
+                                            'nexthopmetric': 0,
+                                            'neighbor': '1.1.1.6',
+                                            'neighborid': '99.0.0.1',
+                                            'origin': 'igp',
+                                            'med': 'not set',
+                                            'localpref': 100,
+                                            'weight': 0,
+                                            'advertisedto': ['2.2.2.6'],
+                                        },
+                                    },
+                                },
+                                '10.0.0.0/24': {
+                                    'prefix': '10.0.0.0/24',
+                                    'prefixversion': 5,
+                                    'totalpaths': 1,
+                                    'bestpathnr': 1,
+                                    'flag_code': '0x000002',
+                                    'flags': 'on xmit-list, is in urib, is best urib route',
+                                    'path': {
+                                        1: {
+                                            'pathnr': 0,
+                                            'pathtype': 'local',
+                                            'pathvalid': True,
+                                            'pathbest': True,
+                                            'as_path': 'none',
+                                            'locally_originated': True,
+                                            'ipnexthop': '0.0.0.0',
+                                            'nexthopmetric': 0,
+                                            'neighbor': '0.0.0.0',
+                                            'neighborid': '1.1.1.1',
+                                            'origin': 'igp',
+                                            'med': 'not set',
+                                            'localpref': 100,
+                                            'weight': 32768,
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                    },
+                },
+            },
+        },
+    },
+}

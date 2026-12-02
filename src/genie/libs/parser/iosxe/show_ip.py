@@ -1156,7 +1156,11 @@ class ShowIpNatStatistics(ShowIpNatStatisticsSchema):
 
         # TenGigabitEthernet1/0/0, TenGigabitEthernet1/1/0, TenGigabitEthernet1/2/0, TenGigabitEthernet1/3/0
         # FastEthernet0/0
-        p3 = re.compile(r'^(?P<direction_interfaces>[\w\d\/\d\/\d\,\s]+)$')
+        # Port-channel10.1
+        p3 = re.compile(
+                r"^(?P<direction_interfaces>"
+                r"[A-Za-z][A-Za-z0-9-]*(?:\d+)(?:[/.]\d+)*"
+                r"(?:,\s*[A-Za-z][A-Za-z0-9-]*\d+(?:[/.]\d+)*)*)$")
 
         # Hits: 59230465  Misses: 3
         # CEF Translated packets: 0, CEF Punted packets: 0
@@ -1279,12 +1283,14 @@ class ShowIpNatStatistics(ShowIpNatStatisticsSchema):
 
             # TenGigabitEthernet1/0/0, TenGigabitEthernet1/1/0, TenGigabitEthernet1/2/0, TenGigabitEthernet1/3/0
             # FastEthernet0/0
+            # Port-channel10.20
             m3 = p3.match(line)
             if m3:
                 group = m3.groupdict()
 
                 if on_the_outside:
-                    outside_list = group['direction_interfaces'].split()
+                    outside_list = [part for part in re.split(r"[,\s]+",
+                            group['direction_interfaces'].strip()) if part]
                     olist = []
                     for item in outside_list:
                         olist.append(item)
@@ -1295,7 +1301,8 @@ class ShowIpNatStatistics(ShowIpNatStatisticsSchema):
                         intf_dict['outside'] = olist
 
                 elif on_the_inside:
-                    inside_list = group['direction_interfaces'].split()
+                    inside_list = [part for part in re.split(r"[,\s]+",
+                            group['direction_interfaces'].strip()) if part]
                     ilist = []
                     for item in inside_list:
                         ilist.append(item)
@@ -6267,6 +6274,9 @@ class ShowIpDhcpBindingActiveCount(ShowIpDhcpBindingActiveCountSchema):
     def cli(self, output=None):
         if output is None:
             output = self.device.execute(self.cli_command)
+
+        if not output.strip():
+            return {}
 
         parsed_dict = {}
         # Number of lines which match regexp = 0

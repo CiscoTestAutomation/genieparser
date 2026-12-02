@@ -1,0 +1,5 @@
+Port               InOctets    InUcastPkts    InMcastPkts    InBcastPkts
+Fo1/0/10            62414200066       41609469              6              4
+
+Port              OutOctets   OutUcastPkts   OutMcastPkts   OutBcastPkts
+Fo1/0/10            62418337246       41618004          46146             39

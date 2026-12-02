@@ -1,0 +1,9 @@
+show platform hardware qfp active feature ipsec spd all
+Load for five secs: 2%/0%; one minute: 0%; five minutes: 0%
+No time source, *08:06:17.411 UTC Wed Nov 11 2026
+Current number CONTEXTs: 60
+Current number SPDs: 10
+Current number SPs: 30
+Current number SAs: 20
+    Active IN  SAs: 10         (pending: 0)
+    Active OUT SAs: 10         (pending: 0)

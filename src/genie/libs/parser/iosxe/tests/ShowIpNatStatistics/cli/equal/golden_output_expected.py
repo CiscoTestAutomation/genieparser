@@ -29,14 +29,14 @@ expected_output = {
     "hits": 59230465,
     "interfaces": {
         "inside": [
-            "TenGigabitEthernet1/0/0,",
-            "TenGigabitEthernet1/1/0,",
+            "TenGigabitEthernet1/0/0",
+            "TenGigabitEthernet1/1/0",
             "TenGigabitEthernet1/2/0",
             "TenGigabitEthernet1/3/0",
         ],
         "outside": [
-            "TenGigabitEthernet2/0/0,",
-            "TenGigabitEthernet2/1/0,",
+            "TenGigabitEthernet2/0/0",
+            "TenGigabitEthernet2/1/0",
             "TenGigabitEthernet2/2/0",
             "TenGigabitEthernet2/3/0",
         ],

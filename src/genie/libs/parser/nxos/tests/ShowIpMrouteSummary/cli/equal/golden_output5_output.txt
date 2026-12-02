@@ -1,0 +1,12 @@
+IP Multicast Routing Table for VRF "default"
+Route Statistics unavailable - only liveness detected
+
+Total number of routes: 701
+Total number of (*,G) routes: 0
+Total number of (S,G) routes: 700
+Total number of (*,G-prefix) routes: 1
+Group count: 700, rough average sources per group: 1.0
+
+Group: 224.1.24.1/32, Source count: 1
+Source          packets      bytes           aps   pps       bit-rate     oifs
+192.205.38.2    3114         158814          51    0         27.200  bps  5

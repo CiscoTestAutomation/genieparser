@@ -1,0 +1,11 @@
+show service-acceleration high-availability status
+
+  Service System: hypershield
+    HA Source Interface: loopback1000 (198.18.0.19)
+    HA Admin State: no-shutdown
+    Agent Status for Service Firewall: not-ready
+    Agent HA Status: unavailable
+    Peers:
+      PeerIP              Peer Service State  HA State with Peer  Reason
+      ------------------- ------------------  ------------------  --------------
+      198.18.0.20       ready               ha-unavailable      local service failure

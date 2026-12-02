@@ -1,0 +1,3 @@
+SIP info pool used chunk entries number: 2
+Hashindex:  12  l7_data: 0x12345678  callid: call-id-1  wlock_cnt:    0
+Hashindex:  13  l7_data: 0x12345679  callid: call-id-2  wlock_cnt:    0

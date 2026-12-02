@@ -1,0 +1,22 @@
+expected_output={
+   "data_plane_statistics":{
+      "group":{
+         "getvpn1":{
+            "pkts_decrypt":0,
+            "pkts_decap_fail_rcv":0,
+            "pkts_encaps_fail_send":0,
+            "pkts_encrypt":21592009,
+            "pkts_internal_err_recv":0,
+            "pkts_internal_err_send":0,
+            "pkts_invalid_sa_rcv":0,
+            "pkts_invalid_prot":0,
+            "pkts_no_sa":0,
+            "pkts_not_tagged":0,
+            "pkts_not_untagged":0,
+            "pkts_tagged":0,
+            "pkts_untagged":0,
+            "pkts_verify_fail":0
+         }
+      }
+   }
+}

@@ -3,4 +3,5 @@
       Inspect
     Class class-default
       Drop log
+    Class class-no-action
 

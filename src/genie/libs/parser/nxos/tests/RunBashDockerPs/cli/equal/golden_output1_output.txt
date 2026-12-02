@@ -1,0 +1,5 @@
+run bash sudo docker ps
+
+CONTAINER ID   IMAGE                  COMMAND                  CREATED         STATUS                                     PORTS     NAMES
+0a5999f18e27   isovalent/agw:10.0.0   "/usr/local/sbin/pre…"   8 seconds ago   Up Less than a second (health: starting)             HypershieldAgent
+0bb8d3b4308a   cisco_sleep:latest     "/sleep.sh"              9 seconds ago   Up Less than a second                                HypershieldAgent_sleep

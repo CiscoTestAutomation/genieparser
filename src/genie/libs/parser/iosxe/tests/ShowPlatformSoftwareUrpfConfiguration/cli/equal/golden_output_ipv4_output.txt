@@ -1,0 +1,8 @@
+Forwarding Manager uRPF IPv4 Configuration on Interface
+
+Interface                 Index        FLAGS
+-------------------------------------------------------------------------------
+TenGigabitEthernet0/0/0.  44           allow-self-ping, via-any
+
+ACL: 20
+ACL Binding AOM id: 3026

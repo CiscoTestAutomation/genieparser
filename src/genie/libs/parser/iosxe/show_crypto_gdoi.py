@@ -4,6 +4,9 @@ IOSXE parsers for the following show commands:
    * show crypto gdoi ipsec sa
    * show crypto gdoi feature and sub commands
    * show crypto gdoi gm
+   * show crypto gdoi gm dataplan counter
+   * show crypto gdoi gm dataplane counters
+   * show crypto gdoi group {group_name}
    * show crypto gdoi ks coop version 
    * show crypto gdoi ks
    * show crypto gdoi rekey sa
@@ -188,6 +191,7 @@ class ShowCryptoGdoiSchema(MetaParser):
                                                     "alg_key_size_bytes":int,
                                                     "sig_key_size_bytes":int,
                                                     Optional("anti_replay_count"):int,
+                                                    Optional("anti_replay_method"):str,
                                                     "encaps":str,
                                                     "sa_remaining_key_lifetime":int,
                                                     "tag_method":str,
@@ -197,6 +201,7 @@ class ShowCryptoGdoiSchema(MetaParser):
                                                     "alg_key_size_bytes":int,
                                                     "sig_key_size_bytes":int,
                                                     Optional("anti_replay_count"):int,
+                                                    Optional("anti_replay_method"):str,
                                                     "encaps":str,
                                                     "sa_remaining_key_lifetime":int,
                                                     "tag_method":str,
@@ -395,8 +400,10 @@ class ShowCryptoGdoi(ShowCryptoGdoiSchema):
         # sa timing:remaining key lifetime (sec): (510)
         p49 = re.compile(r"^sa timing.*\(+(?P<sa_remaining_key_lifetime>\d+)+\)$")
 
-        # Anti-Replay(Counter Based) : 64
-        p50 = re.compile(r"^Anti-Replay.*: +(?P<anti_replay_count>\d+)$")
+        # Anti-Replay(Time Based) : 30 sec interval
+        p50 = re.compile(
+            r"^Anti-Replay\((?P<anti_replay_method>[^)]+)\)\s*:\s*"
+            r"(?P<anti_replay_count>\d+)(?:\s+sec interval)?$")
 
         # tag method : disabled
         p51 = re.compile(r"^tag method.*: +(?P<tag_method>[disabled|enabled]+)$")
@@ -416,8 +423,10 @@ class ShowCryptoGdoi(ShowCryptoGdoiSchema):
         # P2P POLICY:
         p56 = re.compile(r"^P2P POLICY:$")
 
-        # REG_GM: local_addr 3.3.1.1
-        p57 = re.compile(r"^REG_GM.* +(?P<local_addr>[\d\.]+)$")
+        # REG_GM: local_addr 3.3.1.1 (client_reg enabled)
+        p57 = re.compile(
+            r"^REG_GM.* +(?P<local_addr>[\d\.]+)"
+            r"(?:\s+\(client_reg enabled\))?$")
 
         # Unicast rekey received: 25
         p58 = re.compile(r"^Unicast rekey .* +(?P<uncicast_rekey_received>\d+)$")
@@ -781,7 +790,9 @@ class ShowCryptoGdoi(ShowCryptoGdoiSchema):
             m = p50.match(line)
             if m:
                 group = m.groupdict()
-                group = {k: int(v) for k, v in group.items()}
+                group["anti_replay_count"] = int(group["anti_replay_count"])
+                if group["anti_replay_method"] == "Counter Based":
+                    group.pop("anti_replay_method")
                 spi_dict.update(group)
                 continue
             
@@ -852,14 +863,21 @@ class ShowCryptoGdoiDetail(ShowCryptoGdoi):
 #  Parser for 'show crypto gdoi group {group_name}'
 # =================================================
 class ShowCryptoGdoiGroup(ShowCryptoGdoi):
-    '''Parser for:
-        * 'show crypto gdoi group {group_name}'
-    '''
+    """Parser for ``show crypto gdoi group {group_name}``.
+
+    Accepts an optional ``(client_reg enabled)`` suffix on REG_GM lines and
+    both counter-based and time-based anti-replay annotations.
+    """
     cli_command = "show crypto gdoi group {group_name}"
 
     def cli(self, group_name = '', output = None):
         if output is None:
-            output = self.device.execute(self.cli_command)
+            output = self.device.execute(
+                self.cli_command.format(group_name=group_name))
+        output = re.sub(
+            r"(?im)^(\s*REG_GM:\s*local_addr\s+[\d.]+)\s+"
+            r"\(client_reg enabled\)\s*$",
+            r"\1", output)
         return super().cli(output = output)
 
 # =================================================
@@ -1162,13 +1180,18 @@ class ShowCryptoGdoiKsPolicy(ShowCryptoGdoiKsPolicySchema):
 #  Schema for 'show crypto gdoi gm dataplan counter'
 # =================================================
 class ShowCryptoGdoiGmDataplanCounterSchema(MetaParser):
-    """Schema for show crypto gdoi gm dataplan counter"""
+    """Schema for IOS-XE GDOI GM dataplane counter commands."""
     schema =  {
                 "data_plane_statistics":{
                     "group":{
                         Any():{
                             "pkts_decrypt":int,
+                            "pkts_decap_fail_rcv":int,
+                            "pkts_encaps_fail_send":int,
                             "pkts_encrypt":int,
+                            "pkts_internal_err_recv":int,
+                            "pkts_internal_err_send":int,
+                            "pkts_invalid_sa_rcv":int,
                             "pkts_invalid_prot":int,
                             "pkts_no_sa":int,
                             "pkts_not_tagged":int,
@@ -1185,9 +1208,12 @@ class ShowCryptoGdoiGmDataplanCounterSchema(MetaParser):
 #  Parser for 'show crypto gdoi gm dataplan counter'
 # =================================================
 class ShowCryptoGdoiGmDataplanCounter(ShowCryptoGdoiGmDataplanCounterSchema):
-    """Parser for show crypto gdoi gm dataplan counter"""
+    """Parse either supported IOS-XE GDOI GM dataplane counter command."""
 
-    cli_command = ['show crypto gdoi gm dataplan counter']
+    cli_command = [
+        'show crypto gdoi gm dataplan counter',
+        'show crypto gdoi gm dataplane counters',
+    ]
 
     def cli(self, output = None):
         if output is None:
@@ -1203,10 +1229,10 @@ class ShowCryptoGdoiGmDataplanCounter(ShowCryptoGdoiGmDataplanCounterSchema):
         p3 = re.compile(r"^#pkts tagged.*: +(?P<pkts_tagged>\d+) +#pkts untagged.*: +(?P<pkts_untagged>\d+)$")
 
         # #pkts no sa (send)       : 0        #pkts invalid sa (rcv)   : 0
-        p4 = re.compile(r"^#pkts no sa.*: +(?P<pkts_no_sa>\d+) +#pkts invalid sa.*: +(?P<pkts_untagged>\d+)$")
+        p4 = re.compile(r"^#pkts no sa.*: +(?P<pkts_no_sa>\d+) +#pkts invalid sa.*: +(?P<pkts_invalid_sa_rcv>\d+)$")
 
         # #pkts encaps fail (send) : 0        #pkts decap fail (rcv)   : 0
-        p5 = re.compile(r"^#pkts encaps fail.*: +(?P<pkts_tagged>\d+) +#pkts decap fail.*: +(?P<pkts_untagged>\d+)$")
+        p5 = re.compile(r"^#pkts encaps fail.*: +(?P<pkts_encaps_fail_send>\d+) +#pkts decap fail.*: +(?P<pkts_decap_fail_rcv>\d+)$")
 
         # #pkts invalid prot (rcv) : 0        #pkts verify fail (rcv)  : 0
         p6 = re.compile(r"^#pkts invalid prot.*: +(?P<pkts_invalid_prot>\d+) +#pkts verify fail.*: +(?P<pkts_verify_fail>\d+)$")
@@ -1215,7 +1241,7 @@ class ShowCryptoGdoiGmDataplanCounter(ShowCryptoGdoiGmDataplanCounterSchema):
         p7 = re.compile(r"^#pkts not tagged.*: +(?P<pkts_not_tagged>\d+) +#pkts not untagged.*: +(?P<pkts_not_untagged>\d+)$")
 
         # #pkts internal err (send): 0        #pkts internal err (rcv) : 0
-        p8 = re.compile(r"^#pkts internal err.*: +(?P<pkts_encrypt>\d+) +#pkts internal err.*: +(?P<pkts_decrypt>\d+)$")
+        p8 = re.compile(r"^#pkts internal err.*: +(?P<pkts_internal_err_send>\d+) +#pkts internal err.*: +(?P<pkts_internal_err_recv>\d+)$")
 
         master_dict = {}
         for line in output.splitlines():

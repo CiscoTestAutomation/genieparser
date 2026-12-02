@@ -1,0 +1,12 @@
+Card #  Type  Provisioned  State
+=====================================================
+1       149   Yes          ADDED
+2       150   Yes          ADDED
+3       150   Yes          PROVISIONED
+4       0     No           UNPROVISIONED
+5       0     No           UNPROVISIONED
+6       0     No           UNPROVISIONED
+7       0     No           UNPROVISIONED
+8       0     No           UNPROVISIONED
+
+Configuration register is 0x102

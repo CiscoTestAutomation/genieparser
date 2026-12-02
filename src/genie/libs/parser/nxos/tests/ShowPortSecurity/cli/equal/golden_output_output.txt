@@ -1,0 +1,13 @@
+node01-l2(config)# show port-security
+
+Total Secured Mac Addresses in System (excluding one mac per port)     : 30
+Max Addresses limit in System (excluding one mac per port) : 8162
+
+----------------------------------------------------------------------------
+Secure Port    MaxSecureAddr  CurrentAddr  SecurityViolation  Security Action
+                  (Count)       (Count)          (Count)
+----------------------------------------------------------------------------
+port-channel10        1025           21            0              Restrict
+Ethernet1/5           1025           11            0              Shutdown
+Ethernet1/8              1            0            0              Protect
+node01-l2(config)#

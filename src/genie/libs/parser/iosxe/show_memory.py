@@ -9,6 +9,7 @@ from genie.metaparser import MetaParser
 from genie.metaparser.util.schemaengine import Schema, \
                                          Any, \
                                          Optional, \
+                                         ListOf, \
                                          Or, \
                                          And, \
                                          Default, \
@@ -546,6 +547,65 @@ class ShowMemoryPlatformInformation(ShowMemoryPlatformInformationSchema):
                 continue
             
         return parsed_dict
+
+
+class ShowMemoryFragmentSchema(MetaParser):
+    """Schema for show memory fragment."""
+
+    schema = {
+        Optional('tracekey'): str,
+        Optional('free_memory'): int,
+        Optional('free_blocks'): int,
+        Optional('allocators'): ListOf({
+            'bytes': int,
+            'count': int,
+            'name': str,
+            Optional('program_counter'): str,
+        }),
+    }
+
+
+class ShowMemoryFragment(ShowMemoryFragmentSchema):
+    """Parse free-memory and allocator summary from show memory fragment."""
+
+    cli_command = 'show memory fragment'
+
+    def cli(self, output=None):
+        if output is None:
+            output = self.device.execute(self.cli_command)
+
+        parsed = {'allocators': []}
+        tracekey = re.compile(r'^Tracekey\s*:\s*(?P<tracekey>\S+)')
+        free = re.compile(
+            r'^Free memory size\s*:\s*(?P<bytes>\d+)\s+Number of free blocks:\s*'
+            r'(?P<blocks>\d+)'
+        )
+        allocator = re.compile(
+            r'^(?P<bytes>\d+)\s+(?P<count>\d+)\s+(?P<name>.+?)\s*:\s*'
+            r'(?P<pc>\S+)$'
+        )
+        for raw_line in output.splitlines():
+            line = raw_line.strip()
+            match = tracekey.match(line)
+            if match:
+                parsed['tracekey'] = match.group('tracekey')
+                continue
+            match = free.match(line)
+            if match:
+                parsed['free_memory'] = int(match.group('bytes'))
+                parsed['free_blocks'] = int(match.group('blocks'))
+                continue
+            match = allocator.match(line)
+            if match:
+                parsed['allocators'].append({
+                    'bytes': int(match.group('bytes')),
+                    'count': int(match.group('count')),
+                    'name': match.group('name').strip(),
+                    'program_counter': match.group('pc'),
+                })
+        if not parsed['allocators']:
+            parsed.pop('allocators')
+        return parsed
 
 
 class ShowMemoryDebugIncrementalLeaksSchema(MetaParser):

@@ -5,6 +5,7 @@ expected_output = {
                  'class-default': {
                      'action': 'Drop log',
                  },
+                 'class-no-action': {},
                  'cmap': {
                      'action': 'Inspect',
                  },
