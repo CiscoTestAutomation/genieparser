@@ -1,0 +1,28 @@
+NXOS IMAGE
+------------------------
+Image type                    : Development
+    Signer Information
+        Common Name           : CiscoSystems
+        Organization Unit     : Nexus9k
+        Organization Name     : CiscoSystems
+    Certificate Serial Number : 6A577E48
+    Hash Algorithm            : SHA512
+    Signature Algorithm       : 2048-bit RSA
+    Key Version               : A
+
+    Verifier Information
+        Verifier Name         : BIOS
+        Verifier Version      : 01.10
+
+MICROLOADER IMAGE
+------------------------
+Image type                    : Release
+    Signer Information
+        Common Name           : CiscoSystems
+        Organization Unit     : Nexus9k
+        Organization Name     : CiscoSystems
+    Certificate Serial Number : 8aac8a93296c9910d4a4474853d66cb1
+    Hash Algorithm            : HMAC-SHA256
+    Verifier Information
+        Verifier Name         : Hardware Anchor
+        Verifier Version      : F01286R21.05a95e01a2024-10-16

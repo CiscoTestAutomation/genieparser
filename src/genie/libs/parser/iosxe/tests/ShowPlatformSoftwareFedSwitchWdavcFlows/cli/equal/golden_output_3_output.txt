@@ -1,0 +1,11 @@
+show platform software fed switch 2 wdavc flows                          
+CurrFlows=1, Watermark=1                
+
+IX  |IP1                                     |IP2                                     |PORT1|PORT2|L3   |L4   |VRF |TIMEOUT|APP                             |TUPLE   |FLOW     |IS FIF  |CLIENTS|BYPASS|FINAL |#PKTS |BYPASS|                   
+    |                                        |                                        |     |     |PROTO|PROTO|VLAN|SEC  HL|NAME                            |TYPE    |TYPE     |SWAPPED |ALLW BP|      |      |      |PKT   |                   
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------                           
+1   |2001:db8:1811:22::10                    |2001:db8:1811:22::80                    |1058 |666  |2    |6    |0   |360  HW|http                            |Full    |Real Flow|Yes     |0x00   |False |False |40    |0     |                   
+magic 0x1c1c1c1c ft inst 0xffff5c02f2c0 timer 0xffff5c3044c0 msg ref_cnt 0 flags 0x80274 vis appid 3 sgt1 0 sgt2 0      
+
+
+C9250L#

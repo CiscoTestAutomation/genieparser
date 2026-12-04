@@ -1,0 +1,23 @@
+Zone-pair: private-public-zp
+Service-policy inspect : smtp_policy
+
+    Class-map: smtp_policy_smtp (match-any)
+      Match: protocol smtp
+      Inspect
+
+      Service-policy inspect smtp : smtp_policy_smtp
+
+        Class-map: smtp_policy_smtp_l7 (match-any)
+          22 packets, 1000 bytes
+          30 second offered rate 0000 bps, drop rate 0000 bps
+          Match:  recipient invalid count gt 1
+
+        Class-map: class-default (match-any)
+          28 packets, 970 bytes
+          30 second offered rate 0000 bps, drop rate 0000 bps
+          Match: any
+
+    Class-map: class-default (match-any)
+      Match: any
+      Pass
+        0 packets, 0 bytes

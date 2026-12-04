@@ -1,0 +1,31 @@
+Redundancy information for node 0/RP0/CPU0:
+==========================================
+Node 0/RP0/CPU0 is in ACTIVE role
+Partner node (0/RP1/CPU0) is in STANDBY role
+Standby node in 0/RP1/CPU0 is ready
+Standby node in 0/RP1/CPU0 is not NSR-ready
+
+Details
+--------
+Current active rmf state: 4 (I_READY)
+All standby not-ready bits clear - standby should be ready
+
+Current active rmf state for NSR: Not ready
+  <jid>       <node>       <name> Reason for standby not NSR-ready
+   1148   0/RP0/CPU0          pim Standby partner proc not connected to Active
+        Not ready set Wed Jul 10 11:04:15 2019: 2 minutes ago
+   1149   0/RP0/CPU0         pim6 Standby partner proc not connected to Active
+        Not ready set Wed Jul 10 11:04:15 2019: 2 minutes ago
+
+Reload and boot info
+----------------------
+RP reloaded Wed Jul 10 11:02:53 2019: 3 minutes ago
+Active node booted Wed Jul 10 11:02:53 2019: 3 minutes ago
+Standby node boot Wed Jul 10 11:02:57 2019: 3 minutes ago
+Standby node last went not ready Wed Jul 10 11:04:40 2019: 1 minute ago
+Standby node last went ready Wed Jul 10 11:06:28 2019:  2 seconds ago
+Standby node last went not NSR-ready Wed Jul 10 11:04:13 2019: 2 minutes ago
+There have been 0 switch-overs since reload
+
+Active node reload
+Standby node reload " "

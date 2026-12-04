@@ -202,8 +202,8 @@ class ShowEnvironmentAll(ShowEnvironmentAllSchema):
         
         # Switch     FAN     Speed     State     Airflow direction
         # ---------------------------------------------------
-        # 1        1    5440       OK     Front to Back
-        p1_2_3 = re.compile(r'^(?P<switch>\d+)\s+(?P<fan>\d+)\s+(?P<speed>\d+)\s+(?P<state>[\w]+)\s+(?P<direction>[\w\s]+)$')
+        # 1        1    5440       OK     Front to Back (Port Inlet)
+        p1_2_3 = re.compile(r'^(?P<switch>\d+)\s+(?P<fan>\d+)\s+(?P<speed>\d+)\s+(?P<state>[\w]+)\s+(?P<direction>[\w\s()]+)$')
 
         # FAN PS-1 is OK
         p2 = re.compile(r'^FAN +PS\-(?P<ps>\d+) +is +(?P<state>[\w\s]+)$')

@@ -1,0 +1,6 @@
+Track 3
+  IPv6 route 10:20:30::/64 metric threshold
+  Metric threshold is Up (static/0/1)
+    1 change, last change 00:00:27
+  Metric threshold down 4 up 3
+  First-hop interface is Loopback30

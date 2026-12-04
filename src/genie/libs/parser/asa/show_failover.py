@@ -130,6 +130,9 @@ class ShowFailover(ShowFailoverSchema):
         else:
             out = output
 
+        if not out.strip():
+            return {}
+
         # Failover On
         # Failover Off
         p1 = re.compile(r'^Failover\s(?P<status>On|Off)$')

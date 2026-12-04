@@ -3,6 +3,9 @@
     * "show platform software fed switch active ifm mappings lpn",
     * "sh platform software fed switch {switch_num} ifm mappings lpn"
     * "show platform software fed switch {switch_type} fnf record-count all-asic"
+    * "show platform software fed switch {switch} fnf flow-table
+       mon-id {mon_id} asic {asic} start-index {start_index}
+       num-flows {num_flows}"
 """
 # Python
 import re
@@ -835,7 +838,11 @@ class ShowPlatformSoftwareFedSwitchFnfProfileMapsDump(ShowPlatformSoftwareFedSwi
 class ShowPlatformSoftwareFedSwitchFnfFlowTableMonIdSchema(MetaParser):
     """Schema for:
         * show platform software fed switch {switch} fnf flow-table
-          mon-id {mon_id} asic {asic} start-index {start_index} {num_flows}
+          mon-id {mon_id} asic {asic} start-index {start_index}
+          num-flows {num_flows}
+
+        Supports internal-monitor ranges, IPv4/IPv6 flow counters, optional
+        application columns, summaries and explicit empty-ASIC output.
     """
     schema = {
         'monitor_id': str,
@@ -847,6 +854,26 @@ class ShowPlatformSoftwareFedSwitchFnfFlowTableMonIdSchema(MetaParser):
             'num_flows': int,
         },
         Optional('no_flow_entries'): bool,
+        Optional('flows'): {
+            Any(): {
+                'source': str,
+                'destination': str,
+                'protocol': str,
+                'source_port': int,
+                'destination_port': int,
+                'packet_count': int,
+                'byte_count': int,
+                'create_time': str,
+                'last_hit': str,
+                Optional('direction'): str,
+                Optional('wdavc_aware'): str,
+            },
+        },
+        Optional('summary'): {
+            'total_flows': int,
+            'displayed_flows': int,
+            'stale_flows': int,
+        },
     }
 
 # ======================================================================
@@ -857,7 +884,11 @@ class ShowPlatformSoftwareFedSwitchFnfFlowTableMonId(
         ShowPlatformSoftwareFedSwitchFnfFlowTableMonIdSchema):
     """Parser for:
         * show platform software fed switch {switch} fnf flow-table
-          mon-id {mon_id} asic {asic} start-index {start_index} {num_flows}
+          mon-id {mon_id} asic {asic} start-index {start_index}
+          num-flows {num_flows}
+
+        Flow IDs, ports and counters are integers. Protocol names and creation
+        and last-hit timestamps are retained as displayed by the device.
     """
 
     cli_command = (
@@ -892,7 +923,24 @@ class ShowPlatformSoftwareFedSwitchFnfFlowTableMonId(
 
         # No flow entries found for ASIC 1
         p3 = re.compile(
-            r'No\s+(?:flow\s+entries|internal\s+flow\s+monitors)\s+found\s+for\s+ASIC\s+\d+'
+            r'No\s+(?:flow\s+entries|internal\s+flow\s+monitors)\s+found\s+for\s+ASIC\s+(?P<asic>\d+)'
+        )
+
+        # FlowID, endpoints, protocol, ports, counters, CreateTime and LastHit.
+        p4 = re.compile(
+            r'^(?P<flow_id>\d+)\s+(?P<source>\S+)\s+'
+            r'(?P<destination>\S+)\s+(?P<protocol>\S+)\s+'
+            r'(?P<source_port>\d+)\s+(?P<destination_port>\d+)\s+'
+            r'(?P<packet_count>\d+)\s+(?P<byte_count>\d+)\s+'
+            r'(?P<create_time>\S+)\s+(?P<last_hit>\S+)'
+            r'(?:\s+(?P<direction>IN|OUT)'
+            r'(?:\s+\S+\s+(?P<wdavc_aware>\S+)\s+\d+)?)?$'
+        )
+        # Summary: Total flows in cache: 5 | Displayed: 5 | Stale flows: 0
+        p5 = re.compile(
+            r'^Summary:\s+Total flows in cache:\s+(?P<total_flows>\d+)\s*\|'
+            r'\s*Displayed:\s+(?P<displayed_flows>\d+)\s*\|'
+            r'\s*Stale flows:\s+(?P<stale_flows>\d+)$'
         )
 
         for line in output.splitlines():
@@ -920,8 +968,35 @@ class ShowPlatformSoftwareFedSwitchFnfFlowTableMonId(
             # No flow entries found for ASIC 1
             m = p3.match(line)
             if m:
+                ret_dict.setdefault('monitor_id', str(mon_id))
+                ret_dict.setdefault('asic', int(m.group('asic')))
                 ret_dict['no_flow_entries'] = True
                 continue
+
+            # 5 198.18.20.9 198.19.20.1 UDP 52004 53000 313 159004
+            #   12:51:48 12:52:18 IN NO NO 0
+            m = p4.match(line)
+            if m:
+                ret_dict.setdefault('monitor_id', str(mon_id))
+                ret_dict.setdefault('asic', int(asic))
+                fields = m.groupdict()
+                flow_id = int(fields.pop('flow_id'))
+                fields = {key: value for key, value in fields.items()
+                          if value is not None}
+                for key in ('source_port', 'destination_port',
+                            'packet_count', 'byte_count'):
+                    fields[key] = int(fields[key])
+                ret_dict.setdefault('flows', {})[flow_id] = fields
+                continue
+
+            # Summary: Total flows in cache: 5 | Displayed: 5 | Stale flows: 0
+            m = p5.match(line)
+            if m:
+                ret_dict.setdefault('monitor_id', str(mon_id))
+                ret_dict.setdefault('asic', int(asic))
+                ret_dict['summary'] = {
+                    key: int(value) for key, value in m.groupdict().items()
+                }
 
         return ret_dict
 

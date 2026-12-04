@@ -50,7 +50,7 @@ def version_info(*paths):
 version, version_range = version_info('src', 'genie', 'libs', 'parser', '__init__.py')
 
 # generate package dependencies
-install_requires = ['xmltodict']
+install_requires = ['xmltodict', 'regex>=2026.9.10']
 
 # launch setup
 setup(

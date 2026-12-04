@@ -1,0 +1,44 @@
+slot  1
+=======
+
+  KEY: (1 vdc_id 32768 table, 224.0.0.0/4 group, 0.0.0.0 source)
+         Time              oifl_idx       rpfif df_ord   h_handle l_flags flags flags2      xid     Operation  pfm_idx marker PktCount
+  2026/09/08 05:38:08.823    131069                 0  0xc0ec2840        0  0x804      0      0x80c9     Create        0   5733        0
+  2026/09/08 05:38:08.824    131069                 0  0xc0ec2840        0  0x804      0           0  Create Response Success        0    872        0
+
+  KEY: (1 vdc_id 32768 table, 224.0.0.0/24 group, 0.0.0.0 source)
+         Time              oifl_idx       rpfif df_ord   h_handle l_flags flags flags2      xid     Operation  pfm_idx marker PktCount
+  2026/09/08 05:38:08.823    131069                 0  0xc0ec2840        0  0xa02      0      0x80c9     Create        0   5733        0
+  2026/09/08 05:38:08.824    131069                 0  0xc0ec2840        0  0xa02      0           0  Create Response Success        0    872        0
+
+  KEY: (1 vdc_id 32768 table, 224.0.1.39/32 group, 0.0.0.0 source)
+         Time              oifl_idx       rpfif df_ord   h_handle l_flags flags flags2      xid     Operation  pfm_idx marker PktCount
+  2026/09/08 05:38:08.823    131069                 0  0xc0ec2840        0  0xa02      0      0x80c9     Create        0   5733        0
+  2026/09/08 05:38:08.824    131069                 0  0xc0ec2840        0  0xa02      0           0  Create Response Success        0    872        0
+
+  KEY: (1 vdc_id 32768 table, 224.0.1.40/32 group, 0.0.0.0 source)
+         Time              oifl_idx       rpfif df_ord   h_handle l_flags flags flags2      xid     Operation  pfm_idx marker PktCount
+  2026/09/08 05:38:08.823    131069                 0  0xc0ec2840        0  0xa02      0      0x80c9     Create        0   5733        0
+  2026/09/08 05:38:08.824    131069                 0  0xc0ec2840        0  0xa02      0           0  Create Response Success        0    872        0
+
+  KEY: (1 vdc_id 1 table, 232.0.0.0/8 group, 0.0.0.0 source)
+         Time              oifl_idx       rpfif df_ord   h_handle l_flags flags flags2      xid     Operation  pfm_idx marker PktCount
+  2026/09/15 04:12:26.904    131069                 0  0xc0ec2840        0    0x4      0   0x68adcba     Create        0   5733        0
+  2026/09/15 04:12:26.905    131069                 0  0xc0ec2840        0    0x4      0           0  Create Response Success        0    872        0
+  2026/09/15 09:04:37.650    131069                 0  0xc0ec2840        0    0x4      0   0x69d21ec    Destroy        0   6313        0
+  2026/09/15 09:07:07.297    131069                 0  0xc0ec2840        0    0x4      0   0x69d5323     Create        0   5733        0
+  2026/09/15 09:07:07.297    131069                 0  0xc0ec2840        0    0x4      0           0  Create Response Success        0    872        0
+  2026/09/16 09:38:05.954    131069                 0  0xc0ec2840        0    0x4      0   0x6e58ba3    Destroy        0   6313        0
+  2026/09/16 09:44:04.753    131069                 0  0xc0ec2840        0    0x4      0   0x6e5e43e     Create        0   5733        0
+  2026/09/16 09:44:04.753    131069                 0  0xc0ec2840        0    0x4      0           0  Create Response Success        0    872        0
+
+  KEY: (1 vdc_id 1 table, 239.1.101.1/32 group, 0.0.0.0 source)
+         Time              oifl_idx       rpfif df_ord   h_handle l_flags flags flags2      xid     Operation  pfm_idx marker PktCount
+  2026/09/12 11:16:25.362         1                 0  0xc0ec2840        0    0xc      0           0  Create Response Success   0xb00001    872        0
+  2026/09/12 11:16:25.373         1         Lo0     0  0xc0ec2840        0    0x8      0   0x3e4bff2     Update   0xb00001   5733        0
+  2026/09/12 11:16:25.377         1         Lo0     0  0xc0ec2840        0    0x8      0           0  Create Response Success   0xb00001    872        0
+  2026/09/12 11:16:26.024        11         Lo0     0  0xc0ec2840        0    0x8      0   0x3e4cd0c     Update   0xb0000b   5733        0
+  2026/09/12 11:16:26.028        11         Lo0     0  0xc0ec2840        0    0x8      0           0  Create Response Success   0xb0000b    872        0
+  2026/09/12 11:21:11.790    131069         Lo0     0  0xc0ec2840        0      0      0   0x3e51b22     Update        0   5733        0
+  2026/09/12 11:21:11.791    131069         Lo0     0  0xc0ec2840        0      0      0           0  Create Response Success        0    872        0
+  2026/09/12 11:22:58.468    131069         Lo0     0  0xc0ec2840        0      0      0   0x3e53ebf    Destroy        0   6313        0

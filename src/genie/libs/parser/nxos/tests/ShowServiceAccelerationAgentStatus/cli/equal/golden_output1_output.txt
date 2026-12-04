@@ -1,0 +1,6 @@
+show system internal service-acceleration agent status
+
+
+App Name                                  State              
+-------------------------------------------------------------
+HypershieldAgent                         started

@@ -1,0 +1,2 @@
+show platform software fed switch 1 ipv6 ecr exact-route 2001:DB8:168:191::11 2001:DB8:168:195::11 22250 80 6
+Dest Port:Tunnel40

@@ -1,0 +1,9 @@
+LISP Site Registration Information
+* = Some locators are down or unreachable
+# = Some registrations are sourced by reliable transport
+
+Site Name      Last      Up     Who Last              Inst     EID Prefix
+               Register         Registered            ID
+site1          00:00:13  yes#   192.0.2.11:22191      16777214 L2-ROOT-00064-0003FF
+               00:00:13  yes#   192.0.2.11:22191      16777214 L2-ROOT-00064-000400
+               00:00:13  yes#   192.0.2.11:22191      16777214 L2-xTRs-00064

@@ -127,6 +127,9 @@ class ShowOrchestratorReverseProxyMapping(ShowOrchestratorReverseProxyMappingSch
         else:
             output = output
 
+        if not output.strip():
+            return {}
+
         ret_dict = {}
         rp_dict = {}
         counter_dict = {}

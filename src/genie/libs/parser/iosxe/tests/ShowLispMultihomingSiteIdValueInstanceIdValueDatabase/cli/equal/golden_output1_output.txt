@@ -1,0 +1,10 @@
+iolxtr11#show lisp multihoming site-id 600 instance-id 4100 database
+L2-xTRs-00258, locator-set l2mh-loc-set-600, auto-discover-rlocs
+  Uptime: 01:08:53, Last-change: 01:03:47
+  Domain-ID: local
+  L2 Multihoming Site ID: 600
+  Service-Insertion: N/A
+  Locator       Pri/Wgt  Source     State
+  100.11.11.11   10/50   cfg-intf   site-self, reachable
+  100.22.22.22   10/50   auto-disc  site-other, unknown
+iolxtr11#

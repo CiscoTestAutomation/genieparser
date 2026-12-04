@@ -328,7 +328,7 @@ class ShowCryptoPkiCertificateVerboseSchema(MetaParser):
                     Any(): str
                 }, 
                 Optional('key_usage_hex'): str,
-                'key_usage': {
+                Optional('key_usage'): {
                     Any(): str
                 }, 
                 Optional('subject_key_id'): str,
@@ -2191,6 +2191,9 @@ class ShowCryptoPkiTimerDetail(ShowCryptoPkiTimerDetailSchema):
         if output is None:
             output = self.device.execute(self.cli_command)
 
+        if not output.strip():
+            return {}
+
         # initial return dictionary
         ret_dict = {}
 
@@ -2382,6 +2385,9 @@ class ShowCryptoPkiServerRequests(ShowCryptoPkiServerRequestsSchema):
     def cli(self, server='', output=None):
         if output is None:
             output = self.device.execute(self.cli_command[0].format(server=server))
+
+        if not output.strip():
+            return {}
 
         # initial return dictionary
         ret_dict = {}
@@ -3451,6 +3457,7 @@ class ShowCryptoIsakmpSaSchema(MetaParser):
                     'conn_id': int,
                     'status': str,
                     Optional('current_status'): str,
+                    Optional('profile_name'): str,
                 },
             },
         },
@@ -3464,6 +3471,9 @@ class ShowCryptoIsakmpSa(ShowCryptoIsakmpSaSchema):
     def cli(self, output=None):
         if output is None:
             output = self.device.execute(self.cli_command)
+
+        if not output.strip():
+            return {}
         # initial return dictionary
         ret_dict = {}
 
@@ -3475,7 +3485,9 @@ class ShowCryptoIsakmpSa(ShowCryptoIsakmpSaSchema):
         # 9.45.9.8        9.45.9.7        MM_NO_STATE       1063 ACTIVE (deleted)
         # 2001::1         3001::1         QM_IDLE           1064 ACTIVE
         p2 = re.compile(r'^(?P<dst>\S+)\s+(?P<src>\S+)\s+(?P<state>\S+)\s+'
-                        r'(?P<id>\d+)\s+(?P<stats>\S+)(\s+\((?P<stats_now>\S+)\))?$')
+                        r'(?P<id>\d+)\s+(?P<stats>\S+)'
+                        r'(?:\s+\((?P<stats_now>\S+)\))?'
+                        r'(?:\s+(?P<profile_name>\S+))?$')
 
         count = 0
         for line in output.splitlines():
@@ -3507,6 +3519,8 @@ class ShowCryptoIsakmpSa(ShowCryptoIsakmpSaSchema):
                 isakmp_dict['status'] = m.groupdict()['stats']
                 if  m.groupdict()['stats_now'] is not None:
                     isakmp_dict['current_status'] = m.groupdict()['stats_now']
+                if m.groupdict()['profile_name'] is not None:
+                    isakmp_dict['profile_name'] = m.groupdict()['profile_name']
                 continue
 
         if ret_dict['isakmp_stats']['IPv4'] == {}:
@@ -3557,6 +3571,9 @@ class ShowCryptoIsakmpSaDetail(ShowCryptoIsakmpSaDetailSchema):
     def cli(self, output=None):
         if output is None:
             output = self.device.execute(self.cli_command)
+
+        if not output.strip():
+            return {}
 
         # initial return dictionary
         ret_dict = {}
@@ -8172,6 +8189,9 @@ class ShowCryptoSocketsInternal(ShowCryptoSocketsInternalSchema):
         else:
             out = output
 
+        if not out.strip():
+            return {}
+
         # initial return dictionary
         ret_dict = {}
 
@@ -9206,6 +9226,75 @@ class ShowCryptoIkev2Performance(ShowCryptoIkev2PerformanceSchema):
  # Parser for 'show crypto pki trustpoints '
  # ======================================================
 
+class ShowCryptoIsakmpPerformance(ShowCryptoIkev2Performance):
+    """Parser for legacy ISAKMP performance using the IKEv2 report schema."""
+
+    cli_command = 'show crypto isakmp performance'
+
+
+class ShowCryptoEliStatisticSchema(MetaParser):
+    """Schema for show crypto eli statistic."""
+
+    schema = {
+        'engines': {Any(): {'statistics': {Any(): {'count': int, 'msec': float}}}},
+        Optional('flow_id_space'): {
+            Any(): {
+                'total': int,
+                'free': int,
+                'allocation_failed': int,
+            }
+        },
+    }
+
+
+class ShowCryptoEliStatistic(ShowCryptoEliStatisticSchema):
+    """Parser for show crypto eli statistic."""
+
+    cli_command = 'show crypto eli statistic'
+
+    def cli(self, output=None):
+        if output is None:
+            output = self.device.execute(self.cli_command)
+
+        parsed = {'engines': {}}
+        engine = None
+        table_header = re.compile(r'^(?P<engine>.+?)\s+Count\s+msec$')
+        statistic = re.compile(
+            r'^(?P<name>.+?)\s+(?P<count>\d+)\s+(?P<msec>\d+(?:\.\d+)?)$'
+        )
+        flow_space = re.compile(
+            r'^Total flow Id space:\s*(?P<total>\d+),\s*free:\s*(?P<free>\d+),\s*'
+            r'allocation failed:\s*(?P<failed>\d+)$'
+        )
+        for raw_line in output.splitlines():
+            line = raw_line.strip()
+            match = table_header.match(line)
+            if match:
+                engine = match.group('engine').strip()
+                parsed['engines'][engine] = {'statistics': {}}
+                continue
+            match = flow_space.match(line)
+            if match:
+                parsed.setdefault('flow_id_space', {})[engine or 'unknown'] = {
+                    'total': int(match.group('total')),
+                    'free': int(match.group('free')),
+                    'allocation_failed': int(match.group('failed')),
+                }
+                continue
+            if engine:
+                match = statistic.match(line)
+                if match:
+                    parsed['engines'][engine]['statistics'][
+                        match.group('name').strip()
+                    ] = {
+                        'count': int(match.group('count')),
+                        'msec': float(match.group('msec')),
+                    }
+        if not parsed['engines']:
+            return {}
+        return parsed
+
+
 class ShowCryptoPkiTrustpointsSchema(MetaParser):
     """Schema for show crypto pki trustpoints"""
 
@@ -9471,7 +9560,8 @@ class ShowCryptoIpsecSaInterface(ShowCryptoIpsecSaInterfaceSchema):
         p18 = re.compile(r'^local crypto endpt.: +(?P<local_crypto_endpt>[\w\.\:]+),$')
 
         # plaintext mtu 1476, path mtu 1500, ipv6 mtu 1500, ipv6 mtu idb FiveGigabitEthernet3/0/15
-        p19 = re.compile(r'^plaintext mtu +(?P<plaintext_mtu>\d+),.* +(?P<path_mtu>\d+), ipv6 mtu +(?P<ip_mtu>\d+),.*idb +(?P<ip_mtu_idb>[\w\/]+)$')
+        # plaintext mtu 1476, path mtu 1500, ipv6 mtu 1500, ipv6 mtu idb Port-channel10
+        p19 = re.compile(r'^plaintext mtu +(?P<plaintext_mtu>\d+),.* +(?P<path_mtu>\d+), ipv6 mtu +(?P<ip_mtu>\d+),.*idb +(?P<ip_mtu_idb>[\w\/\-\.]+)$')
 
         #  remote crypto endpt.: FF02::5
         p20 = re.compile(r'^remote crypto endpt.: (?P<remote_crypto_endpt>[\w\.\:]+)$')
@@ -9480,7 +9570,8 @@ class ShowCryptoIpsecSaInterface(ShowCryptoIpsecSaInterfaceSchema):
         p21 = re.compile(r'^local crypto endpt.: +(?P<local_crypto_endpt>[\w\.\:]+),+\s+.+ (?P<remote_crypto_endpt>[\w\.\:]+)$')
 
         # plaintext mtu 1438, path mtu 1500, ip mtu 1500, ip mtu idb GigabitEthernet3 
-        p22 = re.compile(r'^plaintext mtu +(?P<plaintext_mtu>\d+),.* +(?P<path_mtu>\d+), ip mtu +(?P<ip_mtu>\d+),.*idb +(?P<ip_mtu_idb>[\w\/]+)$')
+        # plaintext mtu 1438, path mtu 1500, ip mtu 1500, ip mtu idb Port-channel10
+        p22 = re.compile(r'^plaintext mtu +(?P<plaintext_mtu>\d+),.* +(?P<path_mtu>\d+), ip mtu +(?P<ip_mtu>\d+),.*idb +(?P<ip_mtu_idb>[\w\/\-\.]+)$')
 
         # current outbound spi: 0x397C36EE(964441838) 
         p23 = re.compile(r'^current outbound spi: +(?P<current_outbound_spi>\S+)$')
@@ -12049,18 +12140,18 @@ class ShowCryptoEliSchema(MetaParser):
     """Schema for `show crypto eli`"""
 
     schema = {
-        'hardware_encryption': str,
-        'number_of_hardware_crypto_engines': int,
+        Optional('hardware_encryption'): str,
+        Optional('number_of_hardware_crypto_engines'): int,
         Optional('crypto_engines'): {
             Any(): {
-                'name': str,
-                'state': str,
-                'capability': ListOf(str),
+                Optional('name'): str,
+                Optional('state'): str,
+                Optional('capability'): ListOf(str),
                 Optional('ipsec_session'): {
                     'active': int,
-                    'max': int,
-                    'failed': int,
-                    'created': int,
+                    Optional('max'): int,
+                    Optional('failed'): int,
+                    Optional('created'): int,
                 },
                 Optional('number_of_dh_pregenerated'): int,
                 Optional('dh_lifetime_seconds'): int,
@@ -12483,6 +12574,9 @@ class ShowCryptoAutovpnSession(ShowCryptoAutovpnSessionSchema):
     def cli(self, peerno='', output=None):
         if output is None:
             output = self.device.execute(self.cli_command)
+
+        if not output.strip():
+            return {}
  
         # Initialize the parsed dictionary
         parsed_dict = {}
@@ -12661,6 +12755,9 @@ class ShowCryptoAutovpnSessionPeerno(ShowCryptoAutovpnSessionPeernoSchema):
     def cli(self, output=None):
         if output is None:
             output = self.device.execute(self.cli_command)
+
+        if not output.strip():
+            return {}
  
         # Initialize the parsed dictionary
         parsed_dict = {}

@@ -2,12 +2,139 @@
 
 NX-OS parsers for the following show commands:
     * show segment-routing mpls
+    * show segment-routing mpls ipv4 connected-prefix-sid-map
 """
 
 import re
 
 from genie.metaparser import MetaParser
-from genie.metaparser.util.schemaengine import Optional
+from genie.metaparser.util.schemaengine import Any, Optional
+
+
+# ====================================================================
+# Schema for 'show segment-routing mpls ipv4 connected-prefix-sid-map'
+# ====================================================================
+class ShowSegmentRoutingMplsIpv4ConnectedPrefixSidMapSchema(MetaParser):
+    """Schema for show segment-routing mpls ipv4 connected-prefix-sid-map"""
+
+    schema = {
+        'vrf': str,
+        'table': str,
+        'prefix_sid_mappings': {
+            Any(): {
+                'sid': int,
+                'sid_type': str,
+                'range': int,
+                'srgb': bool,
+            },
+        },
+    }
+
+
+# ====================================================================
+# Parser for 'show segment-routing mpls ipv4 connected-prefix-sid-map'
+# ====================================================================
+class ShowSegmentRoutingMplsIpv4ConnectedPrefixSidMap(
+        ShowSegmentRoutingMplsIpv4ConnectedPrefixSidMapSchema):
+    """Parser for show segment-routing mpls ipv4 connected-prefix-sid-map"""
+
+    cli_command = 'show segment-routing mpls ipv4 connected-prefix-sid-map'
+
+    def cli(self, output=None):
+        if output is None:
+            output = self.device.execute(self.cli_command)
+
+        ret_dict = {}
+
+        # node01# show segment-routing mpls ipv4 connected-prefix-sid-map
+        p1 = re.compile(
+            r'^[A-Za-z0-9_.-]+# +show +segment-routing +mpls +ipv4 '
+            r'+connected-prefix-sid-map$'
+        )
+
+        # Segment-Routing Mpls Prefix-SID Mappings
+        p2 = re.compile(
+            r'^Segment-Routing +Mpls +Prefix-SID +Mappings$'
+        )
+
+        # Prefix-SID mappings for VRF default Table base
+        p3 = re.compile(
+            r'^Prefix-SID +mappings +for +VRF +(?P<vrf>\S+) '
+            r'+Table +(?P<table>\S+)$'
+        )
+
+        # Prefix             SID   Type Range SRGB
+        p4 = re.compile(r'^Prefix +SID +Type +Range +SRGB$')
+
+        # 13.11.2.0/24       713   Indx 1     Y
+        p5 = re.compile(
+            r'^(?P<prefix>\S+) +(?P<sid>\d+) +(?P<sid_type>\S+) '
+            r'+(?P<range>\d+) +(?P<srgb>[YN])$'
+        )
+
+        # *SRGB - Indicates whether Prefix-Sid is within configured SRGB
+        p6 = re.compile(
+            r'^\*SRGB +- +Indicates +whether +Prefix-Sid +is +within '
+            r'+configured +SRGB$'
+        )
+
+        # node01#
+        p7 = re.compile(r'^[A-Za-z0-9_.-]+#$')
+
+        for line in output.splitlines():
+            line = line.strip()
+            if not line:
+                continue
+
+            # node01# show segment-routing mpls ipv4 connected-prefix-sid-map
+            m = p1.match(line)
+            if m:
+                continue
+
+            # Segment-Routing Mpls Prefix-SID Mappings
+            m = p2.match(line)
+            if m:
+                continue
+
+            # Prefix-SID mappings for VRF default Table base
+            m = p3.match(line)
+            if m:
+                groups = m.groupdict()
+                ret_dict['vrf'] = groups['vrf']
+                ret_dict['table'] = groups['table']
+                ret_dict.setdefault('prefix_sid_mappings', {})
+                continue
+
+            # Prefix             SID   Type Range SRGB
+            m = p4.match(line)
+            if m:
+                continue
+
+            # 13.11.2.0/24       713   Indx 1     Y
+            m = p5.match(line)
+            if m:
+                groups = m.groupdict()
+                srgb = groups['srgb'] == 'Y'
+                mappings = ret_dict.setdefault('prefix_sid_mappings', {})
+                mappings[groups['prefix']] = {
+                    'sid': int(groups['sid']),
+                    'sid_type': groups['sid_type'],
+                    'range': int(groups['range']),
+                    'srgb': srgb,
+                }
+                continue
+
+            # *SRGB - Indicates whether Prefix-Sid is within configured SRGB
+            m = p6.match(line)
+            if m:
+                continue
+
+            # node01#
+            m = p7.match(line)
+            if m:
+                continue
+
+        return ret_dict
 
 
 # ====================================================================

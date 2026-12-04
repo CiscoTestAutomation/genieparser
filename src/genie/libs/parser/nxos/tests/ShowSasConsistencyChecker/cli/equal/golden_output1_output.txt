@@ -1,0 +1,112 @@
+show consistency-checker service-acceleration vrf vxlan-1001
+
+
+========================================
+PROCESSING VRF CONSISTENCY CHECK REQUEST
+========================================
+
+VRF 'vxlan-1001' is configured in Service-acceleration
+Executing Service-acceleration consistency check for VRF 'vxlan-1001'
+****************************************
+SERVICE-ACCELERATION CONFIG CONSISTENCY
+****************************************
+ SUCCESS: Firewall admin state is in-service.
+
+ SUCCESS: VRF 'vxlan-1001' is configured with dynamic module affinity (0)
+
+ SUCCESS: Module affinity matches for VRF 'vxlan-1001' - Configured: 0, Programmed: 1-2
+
+****************************************
+SAS OPERATIONAL CONSISTENCY
+****************************************
+ SUCCESS: VRF 'vxlan-1001' operational state 'forwarding ready' is consistent with admin state 'in-service'
+
+****************************************
+SAS REDIRECT CONSISTENCY
+****************************************
+ SUCCESS: Interface Service-Port-Channel512.25 state check passed
+
+ SUCCESS: Pass-1 ACLs in VRF vxlan-1001 have consistent redirect ports: SPo512.25
+
+ SUCCESS: Pass-2 ACLs in VRF vxlan-1001 have consistent redirect ports: SPo512.25
+
+ SUCCESS: ACL: Interface Vlan11 has 2 redirect rule(s) for VRF vxlan-1001
+
+ SUCCESS: ACL: Interface Vlan11 has 2 redirect rule(s) for VRF vxlan-1001
+
+ SUCCESS: ACL: policy: SVC Redir L3 Policy Pass-1(__epbr_ip_dpu_inside) on interface Vlan11 in VRF vxlan-1001 has valid Redirect interface SPo512.25 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L3 Policy Pass-1(__epbr_ipv6_dpu_inside) on interface Vlan11 in VRF vxlan-1001 has valid Redirect interface SPo512.25 in HW
+
+ SUCCESS: ACL: Interface Vlan12 has 2 redirect rule(s) for VRF vxlan-1001
+
+ SUCCESS: ACL: Interface Vlan12 has 2 redirect rule(s) for VRF vxlan-1001
+
+ SUCCESS: ACL: policy: SVC Redir L3 Policy Pass-1(__epbr_ip_dpu_inside) on interface Vlan12 in VRF vxlan-1001 has valid Redirect interface SPo512.25 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L3 Policy Pass-1(__epbr_ipv6_dpu_inside) on interface Vlan12 in VRF vxlan-1001 has valid Redirect interface SPo512.25 in HW
+
+ SUCCESS: ACL: Interface Vlan13 has 2 redirect rule(s) for VRF vxlan-1001
+
+ SUCCESS: ACL: Interface Vlan13 has 2 redirect rule(s) for VRF vxlan-1001
+
+ SUCCESS: ACL: policy: SVC Redir L3 Policy Pass-1(__epbr_ip_dpu_inside) on interface Vlan13 in VRF vxlan-1001 has valid Redirect interface SPo512.25 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L3 Policy Pass-1(__epbr_ipv6_dpu_inside) on interface Vlan13 in VRF vxlan-1001 has valid Redirect interface SPo512.25 in HW
+
+ SUCCESS: ACL: Interface Vlan14 has 2 redirect rule(s) for VRF vxlan-1001
+
+ SUCCESS: ACL: Interface Vlan14 has 2 redirect rule(s) for VRF vxlan-1001
+
+ SUCCESS: ACL: policy: SVC Redir L3 Policy Pass-1(__epbr_ip_dpu_inside) on interface Vlan14 in VRF vxlan-1001 has valid Redirect interface SPo512.25 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L3 Policy Pass-1(__epbr_ipv6_dpu_inside) on interface Vlan14 in VRF vxlan-1001 has valid Redirect interface SPo512.25 in HW
+
+ SUCCESS: ACL: Interface Vlan15 has 2 redirect rule(s) for VRF vxlan-1001
+
+ SUCCESS: ACL: Interface Vlan15 has 2 redirect rule(s) for VRF vxlan-1001
+
+ SUCCESS: ACL: policy: SVC Redir L3 Policy Pass-1(__epbr_ip_dpu_inside) on interface Vlan15 in VRF vxlan-1001 has valid Redirect interface SPo512.25 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L3 Policy Pass-1(__epbr_ipv6_dpu_inside) on interface Vlan15 in VRF vxlan-1001 has valid Redirect interface SPo512.25 in HW
+
+ SUCCESS: ACL: Interface port-channel122.1 has 2 redirect rule(s) for VRF vxlan-1001
+
+ SUCCESS: ACL: Interface port-channel122.1 has 2 redirect rule(s) for VRF vxlan-1001
+
+ SUCCESS: ACL: policy: SVC Redir L3 Policy Pass-1(__epbr_ip_dpu_inside) on interface port-channel122.1 in VRF vxlan-1001 has valid Redirect interface SPo512.25 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L3 Policy Pass-1(__epbr_ipv6_dpu_inside) on interface port-channel122.1 in VRF vxlan-1001 has valid Redirect interface SPo512.25 in HW
+
+ SUCCESS: ACL: Interface Ethernet1/53/1.1 has 2 redirect rule(s) for VRF vxlan-1001
+
+ SUCCESS: ACL: Interface Ethernet1/53/1.1 has 2 redirect rule(s) for VRF vxlan-1001
+
+ SUCCESS: ACL: policy: SVC Redir L3 Policy Pass-1(__epbr_ip_dpu_inside) on interface Ethernet1/53/1.1 in VRF vxlan-1001 has valid Redirect interface SPo512.25 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L3 Policy Pass-1(__epbr_ipv6_dpu_inside) on interface Ethernet1/53/1.1 in VRF vxlan-1001 has valid Redirect interface SPo512.25 in HW
+
+ SUCCESS: ACL: Found Pass-1 redirect rules on 7 interface(s) for VRF vxlan-1001
+
+ SUCCESS: ACL: Interface Service-Port-Channel512 has 4 redirect rule(s) for VRF vxlan-1001
+
+ SUCCESS: ACL: policy: SVC Redir L3 Policy Pass-2(__epbr_ip_dpu_post_fwd) on interface Service-Port-Channel512 in VRF vxlan-1001 has valid Redirect interface SPo512.25 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L3 Policy Pass-2(__epbr_ip_dpu_post_fwd) on interface Service-Port-Channel512 in VRF vxlan-1001 has valid Redirect interface SPo512.25 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L3 Policy Pass-2(__epbr_ipv6_dpu_post_fwd) on interface Service-Port-Channel512 in VRF vxlan-1001 has valid Redirect interface SPo512.25 in HW
+
+ SUCCESS: ACL: policy: SVC Redir L3 Policy Pass-2(__epbr_ipv6_dpu_post_fwd) on interface Service-Port-Channel512 in VRF vxlan-1001 has valid Redirect interface SPo512.25 in HW
+
+ SUCCESS: ACL: Found Pass-2 redirect rules on 1 interface(s) for VRF vxlan-1001
+
+****************************************
+POLICY ENFORCEMENT CONSISTENCY
+****************************************
+ SUCCESS: All data-plane interfaces for vrf vxlan-1001 are present in configured interfaces of Pass-1 ACL '__epbr_ip_dpu_inside'
+
+ SUCCESS: All data-plane interfaces for vrf vxlan-1001 are present in active interfaces for Pass-1 ACL '__epbr_ip_dpu_inside'
+
+ SUCCESS: All data-plane interfaces for vrf vxlan-1001 are present in configured interfaces of Pass-1 ACL '__epbr_ipv6_dpu_inside'
+
+ SUCCESS: All data-plane interfaces for vrf vxlan-1001 are present in active interfaces for Pass-1 ACL '__epbr_ipv6_dpu_inside'

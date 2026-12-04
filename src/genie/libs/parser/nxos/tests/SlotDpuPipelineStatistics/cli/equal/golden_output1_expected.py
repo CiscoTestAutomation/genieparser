@@ -1,0 +1,27 @@
+expected_output = {
+    "counters": {
+        "total_packets_received": 123663,
+        "total_packets_sent": 10711,
+        "total_packets_dropped": 112125,
+        "total_packets_dropped_by_policy": 111436,
+        "unsupported_icmp_code": 16,
+        "iflow_exist": 3264,
+        "session_idle_aged": 157,
+        "session_deleted": 157,
+        "arm_header_missing": 97,
+    },
+    "sessions": {
+        1: 6,
+        2: 6,
+        3: 5,
+        4: 8,
+        5: 6,
+        6: 10,
+        7: 7,
+        8: 6,
+        9: 4,
+        10: 9,
+        11: 6,
+        12: 5,
+    },
+}

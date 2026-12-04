@@ -1,0 +1,7 @@
+show memory fragment
+Tracekey : 1#6c06291ef95aa75b33020682f1877a34
+Free memory size : 1869340506 Number of free blocks:      199
+Allocator PC Summary for allocated blocks in pool: Processor
+   Total      Count     Name               PC
+   525056       8  ACE command con        :5AAC619E5000+13D50888
+   295104       2  Exec                   :5AAC619E5000+BD0CDA8

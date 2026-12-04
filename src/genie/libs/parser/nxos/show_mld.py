@@ -8,6 +8,7 @@ NXOS parsers for the following show commands:
     * show ipv6 mld groups
     * show ipv6 mld groups vrf all
     * show ipv6 mld groups vrf <WORD>
+    * show ipv6 mld snooping groups
     * show ipv6 mld local-groups
     * show ipv6 mld local-groups vrf all
     * show ipv6 mld local-groups vrf <WORD>
@@ -19,7 +20,7 @@ import re
 
 # Metaparser
 from genie.metaparser import MetaParser
-from genie.metaparser.util.schemaengine import Schema, Any, Optional
+from genie.metaparser.util.schemaengine import Schema, Any, Optional, ListOf
 
 # import parser utils
 from genie.libs.parser.utils.common import Common
@@ -686,6 +687,126 @@ class ShowIpv6MldGroups(ShowIpv6MldGroupsSchema):
         return ret_dict
 
 
+# ================================================
+# Parser for 'show ipv6 mld snooping groups'
+# ================================================
+class ShowIpv6MldSnoopingGroupsSchema(MetaParser):
+    """Schema for:
+        show ipv6 mld snooping groups"""
+
+    schema = {
+        'vlan': {
+            Any(): {
+                'group': {
+                    Any(): {
+                        'version': str,
+                        'type': str,
+                        'port_list': ListOf(str),
+                    },
+                },
+            },
+        },
+    }
+
+
+class ShowIpv6MldSnoopingGroups(ShowIpv6MldSnoopingGroupsSchema):
+    """Parser for:
+        show ipv6 mld snooping groups"""
+
+    cli_command = 'show ipv6 mld snooping groups'
+
+    def cli(self, command='', output=None, **kwargs):
+        if output is None:
+            output = self.device.execute(command or self.cli_command)
+
+        ret_dict = {}
+        current_group_dict = None
+
+        # Type: S - Static, D - Dynamic, R - Router port,
+        # F - Fabricpath core port
+        p1 = re.compile(
+            r'^Type: +S +- +Static, +D +- +Dynamic, +R +- +Router +port, +'
+            r'F +- +Fabricpath +core +port$'
+        )
+
+        # Vlan  Group Address      Ver  Type  Port list
+        p2 = re.compile(r'^Vlan +Group +Address +Ver +Type +Port +list$')
+
+        # 1     */*                -    R     Eth1/30 Eth1/33 Eth1/34
+        # 461   ff1e::1:1:22       v1   D     Eth1/5/2
+        p3 = re.compile(
+            r'^(?P<vlan>\d+) +(?P<group_address>\S+) +(?P<version>\S+) +'
+            r'(?P<type>[SDRF]) +(?P<port_list>\S+(?: +\S+)*)$'
+        )
+
+        # R     Eth1/41
+        p4 = re.compile(
+            r'^(?P<type>[SDRF]) +(?P<port_list>\S+(?: +\S+)*)$'
+        )
+
+        for line in output.splitlines():
+            line = line.strip()
+            if not line:
+                continue
+
+            # Type: S - Static, D - Dynamic, R - Router port,
+            # F - Fabricpath core port
+            m = p1.match(line)
+            if m:
+                continue
+
+            # Vlan  Group Address      Ver  Type  Port list
+            m = p2.match(line)
+            if m:
+                continue
+
+            # 1     */*                -    R     Eth1/30 Eth1/33 Eth1/34
+            # 461   ff1e::1:1:22       v1   D     Eth1/5/2
+            m = p3.match(line)
+            if m:
+                groups = m.groupdict()
+                vlan = int(groups['vlan'])
+                group_address = groups['group_address']
+                port_list = [
+                    Common.convert_intf_name(port)
+                    for port in groups['port_list'].split()
+                ]
+
+                current_group_dict = ret_dict.setdefault(
+                    'vlan', {}
+                ).setdefault(
+                    vlan, {}
+                ).setdefault(
+                    'group', {}
+                ).setdefault(
+                    group_address, {}
+                )
+
+                current_group_dict['version'] = groups['version']
+                current_group_dict['type'] = groups['type']
+                current_group_dict.setdefault(
+                    'port_list', []
+                ).extend(port_list)
+                continue
+
+            # R     Eth1/41
+            m = p4.match(line)
+            if m and current_group_dict is not None:
+                groups = m.groupdict()
+                port_list = [
+                    Common.convert_intf_name(port)
+                    for port in groups['port_list'].split()
+                ]
+
+                current_group_dict['type'] = groups['type']
+                current_group_dict.setdefault(
+                    'port_list', []
+                ).extend(port_list)
+                continue
+
+        return ret_dict
+
+
 # ===========================================
 # Schema for 'show ipv6 mld local-groups'
 # Schema for 'show ipv6 mld local-groups vrf all'
@@ -887,4 +1008,3 @@ class ShowIpv6MldLocalGroups(ShowIpv6MldLocalGroupsSchema):
                 continue
 
         return ret_dict
-

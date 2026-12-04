@@ -1,0 +1,1 @@
+[npi_fnf] type npi_fnf_exp_list_node/0f4cbbfe375b73f495e9671471a50454/0 created:70 destroyed:5 diff:65

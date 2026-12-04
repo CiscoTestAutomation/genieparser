@@ -1,0 +1,17 @@
+show lisp multihoming site-id 100 detail
+LISP L2 Multihoming Information for LISP top ID 0
+
+Multihoming Site ID: 100
+  Mode:                Single-Active
+  Peer Sync:           Enabled
+  STP Tracking:        Enabled
+  Interface(s):        Et0/3
+  Interface Status:    Up
+  L2 Host Count:       0
+  Multihoming Peers:
+    Locator           Pri/Wgt   Source     State
+    100.11.11.11       10/50    cfg-intf   site-self, reachable
+    100.22.22.22      254/50    map-notif  reachable
+  DF Status:
+    Active:            1023,1024
+    Standby:           None

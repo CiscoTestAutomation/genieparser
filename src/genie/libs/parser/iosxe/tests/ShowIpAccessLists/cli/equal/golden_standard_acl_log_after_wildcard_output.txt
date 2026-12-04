@@ -1,0 +1,2 @@
+Standard IP access list 20
+    10 permit 12.0.0.0, wildcard bits 0.0.0.255 log (20 matches)

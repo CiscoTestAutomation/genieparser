@@ -1,4 +1,4 @@
-expected_output = {{
+expected_output = {
     'cpu_utilization': {
         'five_sec_cpu_total': 0.01,
         'one_min_cpu': 0.01,
@@ -84,4 +84,4 @@ expected_output = {{
             'process': 'chasync.sh'
         }
     }
-}}
+}

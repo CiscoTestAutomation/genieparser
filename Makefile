@@ -45,7 +45,7 @@ TRUSTED_HOST  = pyats-pypi.cisco.com
 
 # Development pkg requirements
 RELATED_PKGS = genie.libs.parser
-DEPENDENCIES = xmltodict requests netaddr
+DEPENDENCIES = xmltodict requests netaddr 'regex>=2026.9.10'
 
 ifeq ($(MAKECMDGOALS), devnet)
 	BUILD_CMD += --devnet

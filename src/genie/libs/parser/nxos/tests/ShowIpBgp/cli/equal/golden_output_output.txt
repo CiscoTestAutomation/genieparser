@@ -1,0 +1,26 @@
+BGP routing table information for VRF default, address family IPv4 Unicast BGP routing table entry
+for 99.0.0.0/24, version 4
+Paths: (2 available, best #2)
+Flags: (0x00001a) on xmit-list, is in urib, is best urib route
+
+Path type: internal, path is valid, not best reason: Internal path, backup path AS-Path: 200 , path
+sourced external to AS
+2.2.2.6 (metric 0) from 2.2.2.6 (2.2.2.6)
+Origin IGP, MED not set, localpref 100, weight 0
+
+Advertised path-id 1
+Path type: external, path is valid, is best path AS-Path: 200 , path sourced external to AS
+1.1.1.6 (metric 0) from 1.1.1.6 (99.0.0.1)
+Origin IGP, MED not set, localpref 100, weight 0
+
+Path-id 1 advertised to peers: 2.2.2.6
+
+BGP routing table information for VRF default, address family IPv4 Unicast BGP routing table entry
+for 10.0.0.0/24, version 5
+Paths: (1 available, best #1)
+Flags: (0x000002) on xmit-list, is in urib, is best urib route
+
+Path type: local, path is valid, is best path
+AS-Path: NONE, path locally originated
+0.0.0.0 (metric 0) from 0.0.0.0 (1.1.1.1)
+Origin IGP, MED not set, localpref 100, weight 32768

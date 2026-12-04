@@ -1,0 +1,1 @@
+ssh idle-timeout 30

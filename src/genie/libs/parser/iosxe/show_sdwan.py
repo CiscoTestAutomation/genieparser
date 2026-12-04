@@ -775,6 +775,9 @@ class ShowSdwanBfdHistory(ShowSdwanBfdHistorySchema):
         else:
             out = output
 
+        if not out.strip():
+            return {}
+
         #Removing unneccessary header
         try:
             strout= re.findall(r'\s+[DST PUBLIC \s]+RX+\s+TX+\s',out)
@@ -6522,6 +6525,9 @@ class ShowSdwanTenantSumary(ShowSdwanTenantSumarySchema):
         else:
             out = output
 
+        if not out.strip():
+            return {}
+
         # initial variables
         ret_dict = {}
         ret_dict ['org_name'] = {}
@@ -6600,6 +6606,9 @@ class ShowSdwanTenantOmpPeers(ShowSdwanTenantOmpPeersSchema):
         else:
             out = output
 
+        if not out.strip():
+            return {}
+
         # initial variables
         ret_dict = {}
         ret_dict ['peer'] = {}
@@ -6675,6 +6684,9 @@ class ShowSdwanTenantOmpRoutes(ShowSdwanTenantOmpRoutesSchema):
             out = self.device.execute(self.cli_command.format(tenant=tenant))
         else:
             out = output
+
+        if not out.strip():
+            return {}
 
         # initial variables
         ret_dict = {}

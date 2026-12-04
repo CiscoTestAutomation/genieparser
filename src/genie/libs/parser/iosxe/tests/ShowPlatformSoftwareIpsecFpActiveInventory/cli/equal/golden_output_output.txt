@@ -1,0 +1,15 @@
+show platform software ipsec fp active inventory
+IPsec objects counts:
+
+           intf count: 10
+           sadb count: 10
+            acl count: 20
+            ace count: 30
+            spd count: 10
+        spd map count: 10
+     crypto map count: 20
+    DH key pair count: 0
+         IKE SA count: 0
+           flow count: 20
+        sa cont count: 20
+           peer count: 0

@@ -1,0 +1,27 @@
+(vlan/1, *, *), Router ports (OMF), uptime: 22:46:48, igmp
+ Outgoing interface list: (count: 1)
+  Interface Ethernet1/1, uptime: 00:05:22, igmp
+
+(vlan/100, 0.0.0.0, 239.1.0.1), uptime: 00:05:05, igmp
+ Outgoing interface list: (count: 1)
+  Interface Ethernet1/31, uptime: 00:05:05, igmp
+
+(vlan/100, 0.0.0.0, 239.1.0.2), uptime: 00:05:05, igmp
+ Outgoing interface list: (count: 1)
+  Interface Ethernet1/31, uptime: 00:05:05, igmp
+
+(vlan/100, 0.0.0.0, 239.1.0.3), uptime: 00:05:05, igmp
+ Outgoing interface list: (count: 1)
+  Interface Ethernet1/31, uptime: 00:05:05, igmp
+
+(vlan/100, 0.0.0.0, 239.1.0.4), uptime: 00:05:05, igmp
+ Outgoing interface list: (count: 1)
+  Interface Ethernet1/31, uptime: 00:05:05, igmp
+
+(vlan/100, *, *), Router ports (OMF), uptime: 00:08:07, igmp
+ Outgoing interface list: (count: 1)
+  Interface Ethernet1/1, uptime: 00:05:43, igmp
+
+(vlan/101, 0.0.0.0, 239.1.1.1), uptime: 00:05:10, igmp
+ Outgoing interface list: (count: 1)
+  Interface Ethernet1/31, uptime: 00:05:10, igmp

@@ -1,0 +1,32 @@
+Zone-pair: private-public-zp
+Service-policy inspect : pop3_policy
+
+    Class-map: pop3_policy_pop3 (match-any)
+      Match: protocol pop3
+      Inspect
+        Packet inspection statistics [process switch:fast switch]
+        pop3 packets: [0:52]
+        Session creations since subsystem startup or last reset 2
+        Current session counts (estab/half-open/terminating) [0:0:0]
+        Maxever session counts (estab/half-open/terminating) [0:0:0]
+        Last session created 00:00:04
+        Last statistic reset never
+        Last session creation rate 2
+        Last half-open session total 0
+      Service-policy inspect pop3 : pop3_policy_pop3
+
+        Class-map: pop3_policy_pop3_l7 (match-any)
+          3 packets, 175 bytes
+          30 second offered rate 0000 bps, drop rate 0000 bps
+          Match:  invalid-command
+          Match:  login clear-text
+
+        Class-map: class-default (match-any)
+          4 packets, 269 bytes
+          30 second offered rate 0000 bps, drop rate 0000 bps
+          Match: any
+
+    Class-map: class-default (match-any)
+      Match: any
+      Pass
+        0 packets, 0 bytes

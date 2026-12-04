@@ -166,6 +166,7 @@ class ShowNveInterfaceDetailSchema(MetaParser):
         'num_l3vni_cp': int,
         'num_l2vni_cp': int,
         'num_l2vni_dp': int,
+        Optional('num_l2vni_cp_auto'): int,
         Optional('src_intf'): {
             Any(): {
                 'primary_ip': str,
@@ -234,8 +235,9 @@ class ShowNveInterfaceDetail(ShowNveInterfaceDetailSchema):
                         r'\s+VxLAN dport:\s+(?P<vxlan_dport>\d+)$')
 
         # VNI number: L3CP 30 L2CP 3 L2DP 0
+        # VNI number: L3CP 1 L2CP 1024 (auto 0) L2DP 0
         p5 = re.compile(r'^VNI number:\s+L3CP\s+(?P<num_l3vni_cp>[\d]+)'
-                        r'\s+L2CP\s+(?P<num_l2vni_cp>[\d]+)'
+                        r'\s+L2CP\s+(?P<num_l2vni_cp>[\d]+)(\s+\(auto\s+(?P<num_l2vni_cp_auto>[\d]+)\))?'
                         r'\s+L2DP\s+(?P<num_l2vni_dp>[\d]+)$')
 
         # source-interface: Loopback2 (primary: 1.1.1.3 vrf: 0)
@@ -308,6 +310,9 @@ class ShowNveInterfaceDetail(ShowNveInterfaceDetailSchema):
                 parsed_dict.update({'num_l3vni_cp': int(group['num_l3vni_cp']),
                                     'num_l2vni_cp': int(group['num_l2vni_cp']),
                                     'num_l2vni_dp': int(group['num_l2vni_dp'])})
+                if 'num_l2vni_cp_auto' in group and group['num_l2vni_cp_auto']:
+                    parsed_dict.update(
+                        {'num_l2vni_cp_auto': int(group['num_l2vni_cp_auto'])})
                 continue
 
             # source-interface: Loopback1 (primary:1.1.1.2 vrf:0)
@@ -417,6 +422,9 @@ class ShowNveVni(ShowNveVniSchema):
             if vni:
                 cmd = self.cli_command[1].format(vni=vni)
             output = self.device.execute(cmd)
+
+        if not output.strip():
+            return {}
 
         parsed_dict_vlan = oper_fill_tabular(
             header_fields=["Interface", "VNI", "Multicast-group",

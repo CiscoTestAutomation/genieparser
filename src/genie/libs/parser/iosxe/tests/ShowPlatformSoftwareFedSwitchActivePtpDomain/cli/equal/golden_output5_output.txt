@@ -1,0 +1,13 @@
+Displaying data for domain number 24
+=======================================
+
+Profile Type : 8275.1 TELECOM PROFILE
+Profile State: enabled
+Clock Mode : 8275.1 BOUNDARY CLOCK
+Delay Mechanism: : END-TO-END
+PTP clock : 1970-1-1 1:6:39
+mean_path_delay 177 nanoseconds
+Transport Method : 802.3
+Message general ip dscp  : 47
+Message event ip dscp    : 59
+TTL Value  :  1

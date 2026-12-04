@@ -1,0 +1,96 @@
+Forwarding Counts: Pkt Count/Pkts per second/Avg Pkt Size/Kilobits per second
+Other counts:      Total/RPF failed/Other drops(OIF-null, rate-limit etc)
+Default
+ 30 routes, 17 (*,G)s, 3 (*,G/m)s
+Group: 224.0.0.0/4
+  RP-tree,
+   SW Forwarding: 0/0/0/0, Other: 0/0/0
+   HW Forwarding:   0/0/0/0, Other: 0/0/0
+Group: 224.0.1.40
+  RP-tree,
+   SW Forwarding: 0/0/0/0, Other: 0/0/0
+   HW Forwarding:   0/0/0/0, Other: 0/0/0
+Group: 225.1.0.1
+  RP-tree,
+   SW Forwarding: 5/0/494/0, Other: 0/0/0
+   HW Forwarding:   0/0/0/0, Other: 0/0/0
+  Source: 14.14.14.1,
+   SW Forwarding: 9/0/494/0, Other: 0/0/0
+   HW Forwarding:   9998/199/512/799, Other: 0/0/0
+  Totals - Source count: 1, Packet count: 10012
+Group: 225.1.0.2
+  RP-tree,
+   SW Forwarding: 4/0/494/0, Other: 0/0/0
+   HW Forwarding:   0/0/0/0, Other: 0/0/0
+  Source: 14.14.14.1,
+   SW Forwarding: 10/0/494/0, Other: 0/0/0
+   HW Forwarding:   11232/200/512/800, Other: 0/0/0
+  Totals - Source count: 1, Packet count: 11246
+Group: 225.1.0.3
+  RP-tree,
+   SW Forwarding: 4/0/494/0, Other: 0/0/0
+   HW Forwarding:   0/0/0/0, Other: 0/0/0
+  Source: 14.14.14.1,
+   SW Forwarding: 10/0/494/0, Other: 0/0/0
+   HW Forwarding:   11232/200/512/800, Other: 0/0/0
+  Totals - Source count: 1, Packet count: 11246
+Group: 225.1.0.4
+  RP-tree,
+   SW Forwarding: 4/0/494/0, Other: 0/0/0
+   HW Forwarding:   0/0/0/0, Other: 0/0/0
+  Source: 14.14.14.1,
+   SW Forwarding: 9/0/494/0, Other: 0/0/0
+   HW Forwarding:   9997/199/512/799, Other: 0/0/0
+  Totals - Source count: 1, Packet count: 10010
+Group: 225.1.0.5
+  RP-tree,
+   SW Forwarding: 6/0/494/0, Other: 0/0/0
+   HW Forwarding:   0/0/0/0, Other: 0/0/0
+  Source: 14.14.14.1,
+   SW Forwarding: 8/0/494/0, Other: 0/0/0
+   HW Forwarding:   11232/200/512/800, Other: 0/0/0
+  Totals - Source count: 1, Packet count: 11246
+Group: 226.1.0.1
+  RP-tree,
+   SW Forwarding: 5/0/494/0, Other: 0/0/0
+   HW Forwarding:   0/0/0/0, Other: 0/0/0
+  Source: 11.11.11.2,
+   SW Forwarding: 3/0/494/0, Other: 0/0/0
+   HW Forwarding:   11233/200/512/800, Other: 0/0/0
+  Totals - Source count: 1, Packet count: 11241
+Group: 226.1.0.2
+  RP-tree,
+   SW Forwarding: 5/0/494/0, Other: 0/0/0
+   HW Forwarding:   0/0/0/0, Other: 0/0/0
+  Source: 11.11.11.2,
+   SW Forwarding: 4/0/494/0, Other: 0/0/0
+   HW Forwarding:   11233/200/512/800, Other: 0/0/0
+  Totals - Source count: 1, Packet count: 11242
+Group: 226.1.0.3
+  RP-tree,
+   SW Forwarding: 3/0/494/0, Other: 0/0/0
+   HW Forwarding:   0/0/0/0, Other: 0/0/0
+  Source: 11.11.11.2,
+   SW Forwarding: 10/0/494/0, Other: 0/0/0
+   HW Forwarding:   11230/200/512/800, Other: 0/0/0
+  Totals - Source count: 1, Packet count: 11243
+Group: 226.1.0.4
+  RP-tree,
+   SW Forwarding: 8/0/494/0, Other: 0/0/0
+   HW Forwarding:   0/0/0/0, Other: 0/0/0
+  Source: 11.11.11.2,
+   SW Forwarding: 3/0/494/0, Other: 0/0/0
+   HW Forwarding:   11230/200/512/800, Other: 0/0/0
+  Totals - Source count: 1, Packet count: 11241
+Group: 226.1.0.5
+  RP-tree,
+   SW Forwarding: 8/0/494/0, Other: 0/0/0
+   HW Forwarding:   0/0/0/0, Other: 0/0/0
+  Source: 11.11.11.2,
+   SW Forwarding: 4/0/494/0, Other: 0/0/0
+   HW Forwarding:   7999/199/512/799, Other: 0/0/0
+  Totals - Source count: 1, Packet count: 8011
+Group: 232.0.0.0/8
+  RP-tree,
+   SW Forwarding: 0/0/0/0, Other: 0/0/0
+   HW Forwarding:   0/0/0/0, Other: 0/0/0

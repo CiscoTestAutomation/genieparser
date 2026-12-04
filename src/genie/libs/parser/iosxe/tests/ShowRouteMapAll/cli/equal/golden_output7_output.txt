@@ -1,0 +1,6 @@
+route-map VPN-LEAK4, permit, sequence 1
+  Match clauses:
+    ip address prefix-lists: TEST-PL
+    track-object 1
+  Set clauses:
+  Policy routing matches: 0 packets, 0 bytes

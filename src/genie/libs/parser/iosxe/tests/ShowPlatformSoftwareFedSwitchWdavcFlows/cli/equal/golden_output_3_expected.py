@@ -1,0 +1,26 @@
+expected_output = {
+    "curr_flows": 1,
+    "watermark": 1,
+    "index": {
+        1: {
+            "ip1": "2001:db8:1811:22::10",
+            "ip2": "2001:db8:1811:22::80",
+            "port1": 1058,
+            "port2": 666,
+            "l3_proto": 2,
+            "l4_proto": 6,
+            "vrf_vlan": 0,
+            "timeout_sec": 360,
+            "timeout_hl": "HW",
+            "app_name": "http",
+            "tuple_type": "Full",
+            "flow_type": "Real Flow",
+            "swapped": "Yes",
+            "clients": "0x00",
+            "allow_bp": False,
+            "final": False,
+            "pkts": 40,
+            "bypass_pkt": 0,
+        },
+    },
+}

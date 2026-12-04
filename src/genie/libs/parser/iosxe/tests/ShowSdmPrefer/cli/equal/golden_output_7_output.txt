@@ -8,7 +8,7 @@ OGACL                                               2048
 SGACL Hosts                                         131072
 SGACL Cells                                         24576
 Max MPLS Label                                      40960
-L3 Multicast entries (Stats)                        32768 (32768)
+L3 Multicast entries (Stats)                        65536 (32768)
 L2 Multicast entries                                8192
 Number of VLANs                                     4094 (**)
 Overflow Unicast MAC addresses                      512 (**)

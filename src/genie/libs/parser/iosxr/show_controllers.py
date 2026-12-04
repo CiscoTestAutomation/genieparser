@@ -148,26 +148,37 @@ class ShowControllersCoherentDSPSchema(MetaParser):
             'ber_thresholds_sf': str,
             'ber_thresholds_sd': str,
             'performance_monitoring': str,
+            Optional('bandwidth'): str,
             'alarm_info': {
-                'los': int,
-                'lof': int,
-                'lom': int,
-                'oof': int,
-                'oom': int,
-                'ais': int,
-                'iae': int,
-                'biae': int,
-                'sf_ber': int,
-                'sd_ber': int,
-                'bdi': int,
-                'tim': int,
-                'fecmis_match': int,
-                'fec_unc': int,
+                Optional('los'): int,
+                Optional('los_p'): int,
+                Optional('lof'): int,
+                Optional('lom'): int,
+                Optional('oof'): int,
+                Optional('oom'): int,
+                Optional('ais'): int,
+                Optional('iae'): int,
+                Optional('biae'): int,
+                Optional('sf_ber'): int,
+                Optional('sd_ber'): int,
+                Optional('bdi'): int,
+                Optional('tim'): int,
+                Optional('fecmis_match'): int,
+                Optional('fec_unc'): int,
+                Optional('flexo_gidm'): int,
+                Optional('flexo_mm'): int,
+                Optional('flexo_lom'): int,
+                Optional('flexo_rdi'): int,
+                Optional('flexo_lof'): int,
+                Optional('flexo_lol'): int,
+                Any(): int,
             },
             'detected_alarms': str,
             'bit_error_rate_info': {
                 'prefec_ber': str,
                 'postfec_ber': str,
+                Optional('q_factor'): str,
+                Optional('q_margin'): str,
             },
             'otu_tti': str,
             'fec_mode': str,
@@ -219,21 +230,23 @@ class ShowControllersCoherentDSP(ShowControllersCoherentDSPSchema):
         # Performance Monitoring    : Enable
         p8 = re.compile(r'^Performance +Monitoring +: +(?P<performance_monitoring>\w+)$')
 
+        # Bandwidth                 : 400.0Gb/s
+        p8_1 = re.compile(r'^Bandwidth +: +(?P<bandwidth>\S+)$')
+
         # Alarm Information:
+        # LOS = 0
         # LOS = 1 LOF = 0 LOM = 0
-        p9 = re.compile(r'^LOS += +(?P<los>\d+) +LOF += +(?P<lof>\d+) +LOM += +(?P<lom>\d+)$')
-
-        # OOF = 0 OOM = 0 AIS = 0
-        p10 = re.compile(r'^OOF += +(?P<oof>\d+) +OOM += +(?P<oom>\d+) +AIS += +(?P<ais>\d+)$')
-
-        # IAE = 0 BIAE = 0    SF_BER = 0
-        p11 = re.compile(r'^IAE += +(?P<iae>\d+) +BIAE += +(?P<biae>\d+) +SF_BER += +(?P<sf_ber>\d+)$')
-
-        # SD_BER = 0     BDI = 2 TIM = 0
-        p12 = re.compile(r'^SD_BER += +(?P<sd_ber>\d+) +BDI += +(?P<bdi>\d+) +TIM += +(?P<tim>\d+)$')
-
-        # FECMISMATCH = 0  FEC-UNC = 0
-        p13 = re.compile(r'^FECMISMATCH += +(?P<fecmis_match>\d+) +FEC-UNC += +(?P<fec_unc>\d+)$')
+        # LOS = 0 LOS-P = 0 LOF = 0
+        # FECMISMATCH = 0 FEC-UNC = 0
+        # FLEXO-RDI = 0 FLEXO-LOF = 0 FLEXO-LOL = 0
+        p9 = re.compile(r'^(?:[\w-]+ += +\d+\s*)+$')
+        # LOS = 0
+        # LOS = 1 LOF = 0 LOM = 0
+        # FLEXO-RDI = 0 FLEXO-LOF = 0 FLEXO-LOL = 0
+        p9_item = re.compile(r'(?P<alarm>[\w-]+) += +(?P<value>\d+)')
+        alarm_key_map = {
+            'FECMISMATCH': 'fecmis_match',
+        }
 
         # Detected Alarms    : None
         p14 = re.compile(r'^Detected +Alarms +: +(?P<detected_alarms>\w+)$')
@@ -245,11 +258,18 @@ class ShowControllersCoherentDSP(ShowControllersCoherentDSPSchema):
         # POSTFEC BER        : 0.0E+00
         p16 = re.compile(r'^POSTFEC +BER +: +(?P<postfec_ber>\S+)$')
 
+        # Q-Factor           : 0.00 dB
+        p16_1 = re.compile(r'^Q-Factor +: +(?P<q_factor>.+)$')
+
+        # Q-Margin           : 0.00 dB
+        p16_2 = re.compile(r'^Q-Margin +: +(?P<q_margin>.+)$')
+
         # OTU TTI Received
         p17 = re.compile(r'^OTU +TTI +(?P<otu_tti>\w+)$')
 
         # FEC mode           : STANDARD
-        p18 = re.compile(r'^FEC +mode +: +(?P<fec_mode>\w+)$')
+        # FEC mode           : C_FEC
+        p18 = re.compile(r'^FEC +mode +: +(?P<fec_mode>\S+)$')
 
         for line in out.splitlines():
             line = line.replace('\t', ' ').strip()
@@ -315,45 +335,27 @@ class ShowControllersCoherentDSP(ShowControllersCoherentDSPSchema):
                 port_dict.update({'performance_monitoring': performance_monitoring})
                 continue
 
+            # Bandwidth                 : 400.0Gb/s
+            m = p8_1.match(line)
+            if m:
+                port_dict.update({'bandwidth': m.groupdict()['bandwidth']})
+                continue
+
             # Alarm Information:
+            # LOS = 0
             # LOS = 1 LOF = 0 LOM = 0
+            # LOS = 0 LOS-P = 0 LOF = 0
+            # FECMISMATCH = 0 FEC-UNC = 0
+            # FLEXO-RDI = 0 FLEXO-LOF = 0 FLEXO-LOL = 0
             m = p9.match(line)
             if m:
-                group = m.groupdict() 
                 alarm_dict = port_dict.setdefault('alarm_info', {})
-                alarm_dict.update({k: int(v) for k, v in group.items()})
-                continue
-
-            # OOF = 0 OOM = 0 AIS = 0
-            m = p10.match(line)
-            if m:
-                group = m.groupdict() 
-                alarm_dict = port_dict.setdefault('alarm_info', {})
-                alarm_dict.update({k: int(v) for k, v in group.items()})
-                continue
-
-            # IAE = 0 BIAE = 0    SF_BER = 0
-            m = p11.match(line)
-            if m:
-                group = m.groupdict() 
-                alarm_dict = port_dict.setdefault('alarm_info', {})
-                alarm_dict.update({k: int(v) for k, v in group.items()})
-                continue
-
-            # SD_BER = 0     BDI = 2 TIM = 0
-            m = p12.match(line)
-            if m:
-                group = m.groupdict() 
-                alarm_dict = port_dict.setdefault('alarm_info', {})
-                alarm_dict.update({k: int(v) for k, v in group.items()})
-                continue
-
-            # FECMISMATCH = 0  FEC-UNC = 0
-            m = p13.match(line)
-            if m:
-                group = m.groupdict() 
-                alarm_dict = port_dict.setdefault('alarm_info', {})
-                alarm_dict.update({k: int(v) for k, v in group.items()})
+                for item in p9_item.finditer(line):
+                    alarm = item.group('alarm')
+                    alarm_key = alarm_key_map.get(
+                        alarm, alarm.lower().replace('-', '_')
+                    )
+                    alarm_dict[alarm_key] = int(item.group('value'))
                 continue
 
             # Detected Alarms    : None
@@ -379,6 +381,20 @@ class ShowControllersCoherentDSP(ShowControllersCoherentDSPSchema):
                 bit_info_dict.update({'postfec_ber': postfec_ber})
                 continue
 
+            # Q-Factor          : 0.00 dB
+            m = p16_1.match(line)
+            if m:
+                bit_info_dict = port_dict.setdefault('bit_error_rate_info', {})
+                bit_info_dict.update({'q_factor': m.groupdict()['q_factor']})
+                continue
+
+            # Q-Margin         : 0.00 dB
+            m = p16_2.match(line)
+            if m:
+                bit_info_dict = port_dict.setdefault('bit_error_rate_info', {})
+                bit_info_dict.update({'q_margin': m.groupdict()['q_margin']})
+                continue
+
             # OTU TTI Received
             m = p17.match(line)
             if m:
@@ -387,6 +403,7 @@ class ShowControllersCoherentDSP(ShowControllersCoherentDSPSchema):
                 continue
 
             # FEC mode           : STANDARD
+            # FEC mode           : C_FEC
             m = p18.match(line)
             if m:
                 fec_mode = m.groupdict()['fec_mode']
@@ -949,8 +966,9 @@ class ShowControllersOptics(ShowControllersOpticsSchema):
         # Lane Laser Bias TX Power   RX Power    Output Frequency
         # ---- ---------- ---------- ----------  ----------------
         # 0    38.9 mA    1.42 dBm   -2.04 dBm   N/A
-        p22_2 = re.compile(r'^(?P<lane>\d+) +(?P<laser_bias>[\w.-]+ +\w+) '
-                           r'+(?P<tx_power>[\w.-]+ +\w+) +(?P<rx_power>[\w.-]+ +\w+) '
+        # 0    N/A        N/A        N/A         N/A
+        p22_2 = re.compile(r'^(?P<lane>\d+) +(?P<laser_bias>N/A|[\w.-]+ +\w+) '
+                           r'+(?P<tx_power>N/A|[\w.-]+ +\w+) +(?P<rx_power>N/A|[\w.-]+ +\w+) '
                            r'+(?P<output_frequency>[\S\s]+)$')
 
         # Temperature = 35.00 Celsius 
@@ -1288,6 +1306,7 @@ class ShowControllersOptics(ShowControllersOpticsSchema):
             # Lane Laser Bias TX Power   RX Power    Output Frequency
             # ---- ---------- ---------- ----------  ----------------
             # 0    38.9 mA    1.42 dBm   -2.04 dBm   N/A
+            # 0    N/A        N/A        N/A         N/A
             m = p22_2.match(line)
             if m:
                 group = m.groupdict()

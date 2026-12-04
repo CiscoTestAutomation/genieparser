@@ -1,0 +1,14 @@
+Router# show platform hardware qfp active infrastructure bqs schedule output default interface GigabitEthernet3/0/4
+
+Interface: GigabitEthernet3/0/4 QFP: 0.0 if_h: 40 Num Queues/Schedules: 1
+  Schedule specifics:
+    Index 0 (SID:0x0, Name: GigabitEthernet3/0/4)
+      Software Control Info:
+        evfc_fc_id: 0x5, fc_sid: 0xa01bf, num_entries (active): 1, service_fragment: False
+      REM Schedule Info:
+        mode: 0, exponent: 0, pdud: 0
+        pidl: 0, pe: 14
+        cp_ena: True, cp_vld: 0, cp_val: 1, congested: 1
+        evfc_id: 0x41e, evfc_spd_grp: 0
+        fc: 1, sfc: 0
+        cvt: 43, sv_or_p3_cvt: 154

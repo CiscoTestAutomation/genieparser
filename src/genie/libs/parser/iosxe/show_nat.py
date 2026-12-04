@@ -889,6 +889,9 @@ class ShowNat64MappingsDynamic(ShowNat64MappingsDynamicSchema):
                 
             output = self.device.execute(cmd)
 
+        if not output.strip():
+            return {}
+
         ret_dict = {}
         domain_dict = ret_dict.setdefault('dynamic_mappings', {})
         pool_dict = {}
@@ -983,10 +986,11 @@ class ShowNat64StatisticsPrefixStateful(ShowNat64StatisticsPrefixStatefulSchema)
     def cli(self, ipv6_prefix="", output=None):
 
         if output is None:
-            if ipv6_prefix:
-                cmd = self.cli_command[0].format(ipv6_prefix=ipv6_prefix)
-                
-        output = self.device.execute(cmd)
+            cmd = self.cli_command[0].format(ipv6_prefix=ipv6_prefix)
+            output = self.device.execute(cmd)
+
+        if not output.strip():
+            return {}
 
     
         ret_dict = {}

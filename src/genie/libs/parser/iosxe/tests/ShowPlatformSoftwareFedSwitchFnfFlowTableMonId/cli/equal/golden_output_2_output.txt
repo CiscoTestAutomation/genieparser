@@ -1,0 +1,3 @@
+FlowID  Source IP     Dest IP   Proto   SrcPort  DstPort  PktCnt  ByteCnt  CreateTime  LastHit   Dir
+19      11.222.173.2  1.17.0.35 UNK_10  0        65535    31      15748    06:55:19    06:55:48  IN
+Summary: Total flows in cache: 1 | Displayed: 1 | Stale flows: 0

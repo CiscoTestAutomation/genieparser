@@ -1,0 +1,11 @@
+Card #  Type    Provisioned     State
+=====================================================
+5       8208    Yes             ADDED
+8       8209    Yes             ADDED
+
+Configuration register is 0x102
+
+Card #  FRU type        FRU ports       State
+=====================================================
+5       4               8               ADDED
+8       4               8               ADDED

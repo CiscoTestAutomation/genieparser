@@ -2,6 +2,7 @@
 
 Parser for the following show commands:
     * show vpc
+    * show vpc consistency-parameters global
 """
 
 # Python
@@ -9,7 +10,7 @@ import re
 
 # Metaparser
 from genie.metaparser import MetaParser
-from genie.metaparser.util.schemaengine import Any, Optional
+from genie.metaparser.util.schemaengine import Any, ListOf, Optional
 
 # import parser utils
 from genie.libs.parser.utils.common import Common
@@ -550,4 +551,147 @@ class ShowVpc(ShowVpcSchema):
                 group = match.groupdict()
                 ret_dict.update({'virtual_peerlink_mode': group['peerlink_mode']})
                 continue
+        return ret_dict
+
+
+# ======================================================
+# Schema for "show vpc consistency-parameters global"
+# ======================================================
+class ShowVpcConsistencyParametersGlobalSchema(MetaParser):
+    """Schema for show vpc consistency-parameters global"""
+
+    schema = {
+        'parameters': ListOf(
+            {
+                'name': str,
+                'type': str,
+                Optional('local_value'): ListOf(str),
+                Optional('peer_value'): ListOf(str),
+            }
+        ),
+    }
+
+
+# ======================================================
+# Parser for "show vpc consistency-parameters global"
+# ======================================================
+class ShowVpcConsistencyParametersGlobal(
+    ShowVpcConsistencyParametersGlobalSchema
+):
+    """Parser for show vpc consistency-parameters global"""
+
+    cli_command = 'show vpc consistency-parameters global'
+
+    def cli(self, output=None):
+        if output is None:
+            output = self.device.execute(self.cli_command)
+
+        ret_dict = {}
+        rows = []
+        current_row = None
+
+        # STP MST Simulate PVST       1     Enabled                Enabled
+        # STP MST Region Instance to  1
+        p1 = re.compile(r'^(?P<name>\S(?:[^\r\n]*?\S)?) {2,}(?P<type>[12-])(?: {2,}(?P<local_value>\S(?:[^\r\n]*?\S)?) {2,}(?P<peer_value>\S(?:[^\r\n]*\S)?))?$')
+
+        # BPDUFilter, Edge BPDUGuard        Disabled               Disabled
+        p2 = re.compile(r'^(?P<name>\S(?:[^\r\n]*?\S)?) {2,}(?P<local_value>\S(?:[^\r\n]*?\S)?) {2,}(?P<peer_value>\S(?:[^\r\n]*\S)?)$')
+
+        # [], [], [], [])        [], [], [], [])
+        p3 = re.compile(r'^(?P<local_value>\S(?:[^\r\n]*?\S)?) {2,}(?P<peer_value>\S(?:[^\r\n]*\S)?)$')
+
+        # VLAN Mapping
+        # capability
+        # F->Disabled)
+        p4 = re.compile(r'^(?P<name>\S(?:[^\r\n]*\S)?)$')
+
+        for line in output.splitlines():
+            line = line.strip()
+            if not line:
+                continue
+
+            # STP MST Simulate PVST       1     Enabled                Enabled
+            # STP MST Region Instance to  1
+            m = p1.match(line)
+            if m:
+                if current_row is not None:
+                    rows.append(current_row)
+
+                groups = m.groupdict()
+                current_row = {
+                    'name': [groups['name'].strip()],
+                    'type': groups['type'],
+                    'local_value': [],
+                    'peer_value': [],
+                }
+                local_value = (groups['local_value'] or '').strip()
+                peer_value = (groups['peer_value'] or '').strip()
+                if local_value:
+                    current_row['local_value'].append(local_value)
+                if peer_value:
+                    current_row['peer_value'].append(peer_value)
+                continue
+
+            if current_row is None:
+                continue
+
+            # BPDUFilter, Edge BPDUGuard        Disabled               Disabled
+            m = p2.match(line)
+            if m:
+                groups = m.groupdict()
+                name = groups['name'].strip()
+                local_value = groups['local_value'].strip()
+                peer_value = groups['peer_value'].strip()
+                if name:
+                    current_row['name'].append(name)
+                if local_value:
+                    current_row['local_value'].append(local_value)
+                if peer_value:
+                    current_row['peer_value'].append(peer_value)
+                continue
+
+            # [], [], [], [])        [], [], [], [])
+            m = p3.match(line)
+            if m:
+                groups = m.groupdict()
+                current_row['local_value'].append(groups['local_value'])
+                current_row['peer_value'].append(groups['peer_value'])
+                continue
+
+            # VLAN Mapping
+            # capability
+            # F->Disabled)
+            m = p4.match(line)
+            if m:
+                current_row['name'].append(m.groupdict()['name'].strip())
+                continue
+
+        if current_row is not None:
+            rows.append(current_row)
+
+        parameters = []
+        for row in rows:
+            parameter = {
+                'name': ' '.join(row['name']),
+                'type': row['type'],
+            }
+            if row['local_value']:
+                local_value = ' '.join(row['local_value'])
+                if local_value.startswith('(') and local_value.endswith(')'):
+                    local_value = local_value[1:-1]
+                parameter['local_value'] = [
+                    value.strip() for value in local_value.split(',')
+                ]
+            if row['peer_value']:
+                peer_value = ' '.join(row['peer_value'])
+                if peer_value.startswith('(') and peer_value.endswith(')'):
+                    peer_value = peer_value[1:-1]
+                parameter['peer_value'] = [
+                    value.strip() for value in peer_value.split(',')
+                ]
+            parameters.append(parameter)
+
+        if parameters:
+            ret_dict['parameters'] = parameters
+
         return ret_dict

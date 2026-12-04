@@ -1,0 +1,5 @@
+FlowID   Source IP                               Dest IP                                 Proto  SrcPort DstPort PktCnt       ByteCnt      CreateTime   LastHit      Dir WDAVC_Del  WDAVC_Aware HW_AppID
+136      0.0.16.1                                32.1.0.0                                UNK_0  5       33024   0            0            00:00:00     00:00:00     IN  NO         NO         0
+Summary: Total flows in cache: 1 | Displayed: 1 | Stale flows: 1
+
+Note: 1 stale flows detected (0 pkts, 0 bytes).

@@ -1,0 +1,9 @@
+Device# show wireless interface summary
+
+Wireless Interface Summary
+
+
+Interface Name Interface Type VLAN ID IP Address      IP Netmask     MAC Address
+--------------------------------------------------------------------------------
+Vlan147        Management     147     192.0.2.147     255.255.255.0  0200.0000.0147
+                                      2001:db8:147::2/64

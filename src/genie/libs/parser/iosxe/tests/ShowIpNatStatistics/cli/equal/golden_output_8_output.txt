@@ -1,0 +1,13 @@
+show ip nat statistics
+Total active translations: 5 (2 static, 3 dynamic; 5 extended)
+Outside interfaces:
+  GigabitEthernet1/0/35
+Inside interfaces:
+  Vlan10, Port-channel10, GigabitEthernet1/0/37.10
+Hits: 27  Misses: 0
+CEF Translated packets: 0, CEF Punted packets: 0
+ Reserved port setting disabled provisioned no
+Expired translations: 6
+Dynamic mappings:
+-- Inside Source
+[Id: 1] access-list 10 interface GigabitEthernet1/0/35 refcount 0

@@ -1,0 +1,51 @@
+show crypto ipsec sa interface Tunnel10
+
+interface: Tunnel10
+    Crypto map tag: Tunnel10-head-0, local addr 101.1.1.2
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (0.0.0.0/0.0.0.0/0/0)
+   remote ident (addr/mask/prot/port): (0.0.0.0/0.0.0.0/0/0)
+   current_peer 101.1.1.1 port 4500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 90025, #pkts encrypt: 90025, #pkts digest: 90025
+    #pkts decaps: 90025, #pkts decrypt: 90025, #pkts verify: 90025
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 101.1.1.2, remote crypto endpt.: 101.1.1.1
+     plaintext mtu 1438, path mtu 1500, ip mtu 1500, ip mtu idb Port-channel10
+     current outbound spi: 0x73265AF(120743343)
+     PFS (Y/N): N, DH group: none
+
+     inbound esp sas:
+      spi: 0xA7B287C(175843452)
+        transform: esp-gcm 256 ,
+        in use settings ={Tunnel UDP-Encaps, esn}
+        conn id: 2061, flow_id: CAT9K:61, sibling_flags FFFFFFFF80000048, crypto map: Tunnel10-head-0, initiator : False
+        sa timing: remaining key lifetime (sec): 651
+        Kilobyte Volume Rekey has been disabled
+        IV size: 8 bytes
+        replay detection support: Y
+        Status: ACTIVE(ACTIVE)
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+      spi: 0x73265AF(120743343)
+        transform: esp-gcm 256 ,
+        in use settings ={Tunnel UDP-Encaps, esn}
+        conn id: 2062, flow_id: CAT9K:62, sibling_flags FFFFFFFF80000048, crypto map: Tunnel10-head-0, initiator : False
+        sa timing: remaining key lifetime (sec): 651
+        Kilobyte Volume Rekey has been disabled
+        IV size: 8 bytes
+        replay detection support: Y
+        Status: ACTIVE(ACTIVE)
+
+     outbound ah sas:
+
+     outbound pcp sas:

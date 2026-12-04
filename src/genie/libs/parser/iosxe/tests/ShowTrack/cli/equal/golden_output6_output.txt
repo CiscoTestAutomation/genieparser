@@ -1,0 +1,8 @@
+Track 1
+  IP route 1.2.3.0 255.255.255.0 reachability
+  Reachability is Up (static)
+    2 changes, last change 01:01:07
+  VPN Routing/Forwarding table "LAN-VRF4"
+  First-hop interface is Null0
+  Tracked by:
+    Route Map VPN-LEAK4

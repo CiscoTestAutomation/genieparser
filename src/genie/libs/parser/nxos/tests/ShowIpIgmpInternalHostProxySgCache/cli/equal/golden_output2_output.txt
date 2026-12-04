@@ -1,0 +1,1 @@
+IGMP Total Host proxy routes: 0

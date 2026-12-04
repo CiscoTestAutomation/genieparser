@@ -1,6 +1,7 @@
 ''' show_flow.py
 
 IOSXE parsers for the following show commands:
+    * show flow monitor {name} cache | count {match}
     * show flow monitor {name} cache format table
     * show flow exporter statistics
     * show flow exporter {exporter} statistics
@@ -17,10 +18,38 @@ import re
 
 # Metaparser
 from genie.metaparser import MetaParser
-from genie.metaparser.util.schemaengine import Schema, Any, Or, ListOf, Optional, And, Default, Use
+from genie.metaparser.util.schemaengine import (
+    Any, Or, ListOf, Optional, And, Default, Use,
+)
 
 # Common
 from genie.libs.parser.utils.common import Common
+
+
+class ShowFlowMonitorCacheCountSchema(MetaParser):
+    """Schema for 'show flow monitor {name} cache | count {match}'."""
+
+    schema = {'line_count': int}
+
+
+class ShowFlowMonitorCacheCount(ShowFlowMonitorCacheCountSchema):
+    """Parser for 'show flow monitor {name} cache | count {match}'."""
+
+    cli_command = 'show flow monitor {name} cache | count {match}'
+
+    def cli(self, name, match, output=None):
+        if output is None:
+            output = self.device.execute(
+                self.cli_command.format(name=name, match=match))
+        result = {}
+        # Number of lines which match regexp = 10
+        p1 = re.compile(
+            r'^Number of lines which match regexp = (?P<count>\d+)$')
+        for line in output.splitlines():
+            m = p1.fullmatch(line.strip())
+            if m:
+                result['line_count'] = int(m.group('count'))
+        return result
 
 # =========================================================
 # Schema for 'show flow monitor {name} cache format table'
@@ -249,11 +278,13 @@ class ShowFlowMonitorCacheSchema(MetaParser):
     '''
 
     schema = {
-        'cache_type': str,
-        'cache_size': int,
-        'current_entries': int,
+        Optional('monitor_name'): str,
+        Optional('no_cache'): bool,
+        Optional('cache_type'): str,
+        Optional('cache_size'): int,
+        Optional('current_entries'): int,
         Optional('high_water_mark'): int,
-        'flows_added': int,
+        Optional('flows_added'): int,
         Optional('flows_aged'): {
             'total': int,
             Optional('active_timeout_secs'): int,
@@ -288,6 +319,9 @@ class ShowFlowMonitorCacheSchema(MetaParser):
                 Optional('tcp_flags'): str,
                 Optional('counter_bytes'): int,
                 Optional('counter_pkts_long'): int,
+                Optional('application_name'): str,
+                Optional('connection_server_packets_counter'): int,
+                Optional('connection_client_packets_counter'): int,
                 Optional('timestamp_abs_first'): str,
                 Optional('timestamp_abs_last'): str,
                 Optional('timestamp_first'): str,
@@ -359,7 +393,9 @@ class ShowFlowMonitorCache(ShowFlowMonitorCacheSchema):
         # returns the (entry_dict, index) pair the caller should now use.
         def next_entry(entries_parent, current_entry, current_index, field_name):
             if not current_entry or field_name in current_entry:
-                current_index += 1
+                # Port-first records historically start at zero.
+                if current_entry or field_name != 'trns_src_port':
+                    current_index += 1
                 current_entry = entries_parent.setdefault(
                     'entries', {}).setdefault(current_index, {})
             return current_entry, current_index
@@ -429,7 +465,8 @@ class ShowFlowMonitorCache(ShowFlowMonitorCacheSchema):
         p18 = re.compile(r'^TRNS DESTINATION PORT: +(?P<trns_dst_port>\d+)$')
 
         # FLOW DIRECTION:            Input
-        p19 = re.compile(r'^FLOW DIRECTION: +(?P<flow_direction>\S+)$')
+        # flow direction:                           Input
+        p19 = re.compile(r'^FLOW DIRECTION: +(?P<flow_direction>\S+)$', re.IGNORECASE)
 
         # VXLAN VXLAN VNID:          20015
         p20 = re.compile(r'^VXLAN VXLAN VNID: +(?P<vxlan_vni_id>\S+)$')
@@ -538,6 +575,36 @@ class ShowFlowMonitorCache(ShowFlowMonitorCacheSchema):
         
         # connection client network bytes counter:  0
         p42 = re.compile(r'^connection client network bytes counter:\s+(?P<connection_client_nw_bytes_counter>\d+)$')   
+
+        # % Flow Monitor: 'MONITOR_IN' has no cache.
+        p43 = re.compile(
+            r"^% Flow Monitor: '(?P<monitor_name>[^']+)' has no cache\.$")
+
+        # CONNECTION IPV4 INITIATOR ADDRESS:        31.4.0.110
+        p44 = re.compile(
+            r'^CONNECTION IPV4 INITIATOR ADDRESS:\s+(?P<ipv4_src_addr>\S+)$')
+
+        # CONNECTION IPV4 RESPONDER ADDRESS:        203.0.113.2
+        p45 = re.compile(
+            r'^CONNECTION IPV4 RESPONDER ADDRESS:\s+(?P<ipv4_dst_addr>\S+)$')
+
+        # CONNECTION INITIATOR PORT:                41009
+        p46 = re.compile(
+            r'^CONNECTION INITIATOR PORT:\s+(?P<trns_src_port>\d+)$')
+
+        # CONNECTION RESPONDER PORT:                53
+        p47 = re.compile(
+            r'^CONNECTION RESPONDER PORT:\s+(?P<trns_dst_port>\d+)$')
+
+        # APPLICATION NAME:                         port dns
+        p48 = re.compile(
+            r'^APPLICATION NAME:\s+(?P<application_name>.+)$')
+
+        # connection server packets counter:        0
+        # connection client packets counter:        203
+        p49 = re.compile(
+            r'^(?P<key>connection (?:server|client) packets counter):\s+'
+            r'(?P<value>\d+)$')
 
         for line in output.splitlines():
             line = line.strip()
@@ -688,7 +755,8 @@ class ShowFlowMonitorCache(ShowFlowMonitorCacheSchema):
             m = p17.match(line)
             if m:
                 group = m.groupdict()
-                entry_dict = ret_dict.setdefault('entries', {}).setdefault(index, {})
+                entry_dict, index = next_entry(
+                    ret_dict, entry_dict, index, 'trns_src_port')
                 entry_dict.update({'trns_src_port': int(group['trns_src_port'])})
                 continue
 
@@ -956,6 +1024,68 @@ class ShowFlowMonitorCache(ShowFlowMonitorCacheSchema):
                 entry_dict.update({'connection_client_nw_bytes_counter': int(group['connection_client_nw_bytes_counter'])})
                 continue
 
+            # % Flow Monitor: 'MONITOR_IN' has no cache.
+            m = p43.match(line)
+            if m:
+                ret_dict.update(monitor_name=m.group('monitor_name'),
+                                no_cache=True)
+                continue
+
+            # CONNECTION IPV4 INITIATOR ADDRESS:        31.4.0.110
+            m = p44.match(line)
+            if m:
+                entry_dict, index = next_entry(
+                    ret_dict, entry_dict, index, 'ipv4_src_addr')
+                entry_dict.setdefault('ipv4_src_addr', m.group('ipv4_src_addr'))
+                continue
+
+            # CONNECTION IPV4 RESPONDER ADDRESS:        203.0.113.2
+            m = p45.match(line)
+            if m:
+                entry_dict.setdefault('ipv4_dst_addr', m.group('ipv4_dst_addr'))
+                continue
+
+            # CONNECTION INITIATOR PORT:                41009
+            m = p46.match(line)
+            if m:
+                entry_dict.setdefault('trns_src_port',
+                                      int(m.group('trns_src_port')))
+                continue
+
+            # CONNECTION RESPONDER PORT:                53
+            m = p47.match(line)
+            if m:
+                entry_dict.setdefault('trns_dst_port',
+                                      int(m.group('trns_dst_port')))
+                continue
+
+            # APPLICATION NAME:                         port dns
+            m = p48.match(line)
+            if m:
+                entry_dict.update(m.groupdict())
+                continue
+
+            # connection client packets counter:        203
+            m = p49.match(line)
+            if m:
+                key = m.group('key').lower().replace(' ', '_')
+                entry_dict[key] = int(m.group('value'))
+                continue
+
+        # Built-in records may omit totals but retain both endpoint counters.
+        for entry in ret_dict.get('entries', {}).values():
+            if 'counter_pkts_long' not in entry and (
+                    'connection_server_packets_counter' in entry or
+                    'connection_client_packets_counter' in entry):
+                entry['counter_pkts_long'] = (
+                    entry.get('connection_server_packets_counter', 0) +
+                    entry.get('connection_client_packets_counter', 0))
+            if 'counter_bytes' not in entry and (
+                    'connection_server_nw_bytes_counter' in entry or
+                    'connection_client_nw_bytes_counter' in entry):
+                entry['counter_bytes'] = (
+                    entry.get('connection_server_nw_bytes_counter', 0) +
+                    entry.get('connection_client_nw_bytes_counter', 0))
         return ret_dict
 
 class ShowFlowMonitorCacheRecord(ShowFlowMonitorCache):

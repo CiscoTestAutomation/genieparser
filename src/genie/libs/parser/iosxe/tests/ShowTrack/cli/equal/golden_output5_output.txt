@@ -1,0 +1,8 @@
+Track 1
+  IPv6 route 1:2:3::4/64 reachability
+  Reachability is Up (static)
+    1 change, last change 00:02:53
+  VPN Routing/Forwarding table "LAN-VRF6"
+  First-hop interface is Null0
+  Tracked by:
+    Route Map VPN-LEAK6

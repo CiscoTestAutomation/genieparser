@@ -67,6 +67,8 @@ expected_output={
                             "ipsec_sa": {
                                 "spi": {
                                     "0xBB7AA559(3145377113)": {
+                                        "anti_replay_count": 20,
+                                        "anti_replay_method": "Time Based",
                                         "transform": "esp-256-aes esp-sha512-hmac",
                                         "sa_remaining_key_lifetime": 661,
                                         "tag_method": "disabled",
@@ -75,6 +77,8 @@ expected_output={
                                         "encaps": "ENCAPS_TUNNEL",
                                     },
                                     "0x1190A473(294691955)": {
+                                        "anti_replay_count": 20,
+                                        "anti_replay_method": "Time Based",
                                         "transform": "esp-256-aes esp-sha512-hmac",
                                         "sa_remaining_key_lifetime": 36,
                                         "tag_method": "disabled",

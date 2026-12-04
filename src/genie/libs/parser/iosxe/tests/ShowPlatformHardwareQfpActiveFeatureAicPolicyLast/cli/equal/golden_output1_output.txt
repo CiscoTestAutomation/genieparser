@@ -1,0 +1,12 @@
+AIC imap policy detail
+Cg id: 4237968
+Label: 23
+Pid: 4237968
+Dirty flag: false
+Number of classes: 2
+
+Class list
+Class id      Actions
+--------------------------
+14352465      20
+1593          0

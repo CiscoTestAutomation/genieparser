@@ -1,6 +1,9 @@
 """show_track.py
 IOSXE parser for the following show commands:
     * 'show track'
+    * 'show track {track_number}'
+    * 'show track ip route'
+    * 'show track ipv6 route'
 """
 
 # Python
@@ -22,6 +25,7 @@ class ShowTrackSchema(MetaParser):
                 Optional('name'): str,
                 Optional('address'): str,
                 Optional('mask'): str,
+                Optional('prefix_length'): int,
                 'state': str,
                 Optional('state_description'): str,
                 Optional('delayed'): {
@@ -40,12 +44,14 @@ class ShowTrackSchema(MetaParser):
         Optional('delay_up_secs'): float,
         Optional('delay_down_secs'): float,
         Optional('first_hop_interface_state'): str,
+        Optional('vrf'): str,
         Optional('prev_first_hop_interface'): str,
         Optional('tracked_by'): {
             Optional(Any()): {   #increasing index 0, 1, 2, 3, ...
                 Optional('name'): str,
                 Optional('interface'): str,
                 Optional('group_id'): str,
+                Optional('route_map'): str,
             }
         },
     }
@@ -54,12 +60,20 @@ class ShowTrackSchema(MetaParser):
 # Parser for 'show track'
 # =======================
 class ShowTrack(ShowTrackSchema):
-    """ Parser for 'show track' """
-    cli_command = 'show track'
+    """Parser for show track and show track {track_number}."""
+    cli_command = [
+        'show track',
+        'show track {track_number}',
+    ]
 
-    def cli(self, output=None):
+    def cli(self, output=None, track_number=None):
         if output is None:
-            output = self.device.execute(self.cli_command)
+            if track_number is not None:
+                command = self.cli_command[1].format(
+                    track_number=track_number)
+            else:
+                command = self.cli_command[0]
+            output = self.device.execute(command)
 
         #Init vars
         parsed_dict = {}
@@ -74,11 +88,22 @@ class ShowTrack(ShowTrackSchema):
         # IP SLA 34 state
         p1_1 = re.compile(r'^(?P<type>.*)state')
 
+        # IPv6 route 1:2:3::4/64 reachability
+        p1_v6 = re.compile(r'^(?P<type>IPv6 route) +'
+            r'(?P<address>[a-fA-F\d:.]+)/(?P<prefix_length>\d+) +'
+            r'(?P<parameter>[\w \-]+)$')
+
+        # VPN Routing/Forwarding table "LAN-VRF6"
+        p_vrf = re.compile(r'^VPN Routing/Forwarding +table +"(?P<vrf>[^"]+)"$')
+
+        # Route Map VPN-LEAK6
+        p_route_map = re.compile(r'^Route Map +(?P<route_map>\S+)$')
+
         # Line protocol is Up
         # Reachability is Down (no ip route), delayed Up (1 sec remaining) (connected)
         # Metric threshold is Down (no route)
         p2 = re.compile(r'^(?P<parameter>[\w ]+) +is +(?P<state>Up|Down)'
-            r'( +\((?P<state_description>[\w ]+)\),*( delayed '
+            r'( +\((?P<state_description>[\w /]+)\),*( delayed '
             r'(?P<delayed_state>Up|Down) \((?P<secs_remaining>\d+) sec '
             r'remaining\) \((?P<connection_state>\w+)\))*)*')
 
@@ -120,19 +145,21 @@ class ShowTrack(ShowTrackSchema):
             # Interface GigabitEthernet3.420 line-protocol
             # IP route 10.21.12.0 255.255.255.0 reachability
             # IP route 172.16.52.0 255.255.255.0 metric threshold
-            m = p1.match(line)
+            m = p1.match(line) or p1_v6.match(line)
             if m:
                 group = m.groupdict()
                 type_name = group['type']
                 type_dict = parsed_dict.setdefault('type', {})\
                     .setdefault(type_name, {})
 
-                if group['name']:
+                if group.get('name'):
                     type_dict['name'] = group['name']
                 if group['address']:
                     type_dict['address'] = group['address']
-                if group['mask']:
+                if group.get('mask'):
                     type_dict['mask'] = group['mask']
+                if group.get('prefix_length'):
+                    type_dict['prefix_length'] = int(group['prefix_length'])
                 continue
             
             # IP SLA 34 state
@@ -142,6 +169,23 @@ class ShowTrack(ShowTrackSchema):
                 type_name = group['type'].rstrip().replace(' ','_')
                 type_dict = parsed_dict.setdefault('type', {})\
                     .setdefault(type_name, {})
+
+            # VPN Routing/Forwarding table "LAN-VRF6"
+            m = p_vrf.match(line)
+            if m:
+                parsed_dict['vrf'] = m.group('vrf')
+                continue
+
+            # Route Map VPN-LEAK6
+            m = p_route_map.match(line)
+            if m:
+                tracked_by_dict = parsed_dict.setdefault('tracked_by', {})
+                tracker_index = len(tracked_by_dict) + 1
+                tracked_by_dict[tracker_index] = {
+                    'name': 'Route Map',
+                    'route_map': m.group('route_map'),
+                }
+                continue
 
             # Line protocol is Up
             # Reachability is Down (no ip route), delayed Up (1 sec remaining) (connected)
@@ -247,4 +291,39 @@ class ShowTrack(ShowTrackSchema):
                 if group['latest_rtt_ms']:
                     type_dict['latest_rtt_ms'] = int(group['latest_rtt_ms'])
         
+        return parsed_dict
+
+
+class ShowTrackRoute(ShowTrack):
+    """Parser for show track ip route and show track ipv6 route."""
+
+    cli_command = 'show track {address_family} route'
+
+    schema = {
+        'track': {
+            Any(): ShowTrackSchema.schema,
+        },
+    }
+
+    def cli(self, output=None, address_family='ip'):
+        if output is None:
+            command = self.cli_command.format(address_family=address_family)
+            output = self.device.execute(command)
+
+        parsed_dict = {}
+        # Track 1
+        #   IP route 192.168.1.0 255.255.255.0 reachability
+        # ...
+        # Track 2
+        #   IP route 1.2.3.4 255.255.255.255 metric threshold
+        # ...
+        blocks = re.split(
+            r'^Track +(\d+)\s*$', output, flags=re.MULTILINE)
+
+        for index in range(1, len(blocks), 2):
+            track_number = int(blocks[index])
+            track_dict = super().cli(output=blocks[index + 1])
+            if track_dict:
+                parsed_dict.setdefault('track', {})[track_number] = track_dict
+
         return parsed_dict

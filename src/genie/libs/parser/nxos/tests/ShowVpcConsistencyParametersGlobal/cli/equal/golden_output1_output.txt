@@ -1,0 +1,39 @@
+    Legend:
+        Type 1 : vPC will be suspended in case of mismatch
+
+Name                        Type  Local Value            Peer Value
+-------------               ----  ---------------------- -----------------------
+STP MST Simulate PVST       1     Enabled                Enabled
+STP Port Type, Edge         1     Normal, Disabled,      Normal, Disabled,
+BPDUFilter, Edge BPDUGuard        Disabled               Disabled
+STP MST Region Name         1     ""                     ""
+STP Disabled                1     None                   None
+STP Mode                    1     Rapid-PVST             Rapid-PVST
+STP Bridge Assurance        1     Enabled                Enabled
+STP Loopguard               1     Disabled               Disabled
+STP MST Region Instance to  1
+ VLAN Mapping
+STP MST Region Revision     1     0                      0
+Interface-vlan admin up     2
+Interface-vlan routing      2     1                      1
+capability
+Xconnect Vlans              1
+QoS (Cos)                   2     ([0-7], [], [], [],    ([0-7], [], [], [],
+                                  [], [], [], [])        [], [], [], [])
+Network QoS (MTU)           2     (1500, 1500, 1500,     (1500, 1500, 1500,
+                                  1500, 1500, 1500,      1500, 1500, 1500,
+                                  1500, 1500)            1500, 1500)
+Network Qos (Pause:         2     (F, F, F, F, F, F, F,  (F, F, F, F, F, F, F,
+T->Enabled, F->Disabled)          F)                     F)
+Input Queuing (Bandwidth)   2     (0, 0, 0, 0, 0, 0, 0,  (0, 0, 0, 0, 0, 0, 0,
+                                  0)                     0)
+Input Queuing (Absolute     2     (F, F, F, F, F, F, F,  (F, F, F, F, F, F, F,
+Priority: T->Enabled,             F)                     F)
+F->Disabled)
+Output Queuing (Bandwidth   2     (100, 0, 0, 0, 0, 0,   (100, 0, 0, 0, 0, 0,
+Remaining)                        0, 0)                  0, 0)
+Output Queuing (Absolute    2     (F, F, F, F, F, F, F,  (F, F, F, F, F, F, F,
+Priority: T->Enabled,             T)                     T)
+F->Disabled)
+Allowed VLANs               -     1,100-131,200-201      1,100-131,200-201
+Local suspended VLANs       -     -                      -

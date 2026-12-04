@@ -1,0 +1,2 @@
+ FIPS Status: disabled
+Switch Mode: NON FIPS

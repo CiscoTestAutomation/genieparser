@@ -36,6 +36,8 @@ class ShowIpv6MldSnoopingGroups(ShowIpv6MldSnoopingGroupsSchema):
                 out = self.device.execute(cmd)
             else:
                 out = output
+        else:
+            out = output
 
         # initial return dictionary
         mld_dict = {}
@@ -395,6 +397,9 @@ class ShowIpv6MldSnoopingMrouter(ShowIpv6MldSnoopingMrouterSchema):
     def cli(self, vlan=int(), output=None):
         if output is None:
             output = self.device.execute(f'{self.cli_command} vlan {vlan}' if vlan else self.cli_command)
+
+        if not output.strip():
+            return {}
         
         ret_dict = dict()
 

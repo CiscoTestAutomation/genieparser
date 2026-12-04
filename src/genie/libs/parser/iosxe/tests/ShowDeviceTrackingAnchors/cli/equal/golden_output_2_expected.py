@@ -1,6 +1,7 @@
 expected_output = {
     'vlan': {
         '2020': {
+            'status': 'NOT-READY',
             'l3vni': 33001,
             'rmac': 'aabb.cc83.6500',
             'tunnel_src': '100.193.0.2',

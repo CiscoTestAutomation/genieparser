@@ -1,0 +1,183 @@
+  Cache type:                               Normal (Platform cache)
+  Cache size:                                10000
+  Current entries:                              10
+
+  Flows added:                                  10
+  Flows aged:                                    0
+
+CONNECTION IPV4 INITIATOR ADDRESS:        31.4.0.110
+CONNECTION INITIATOR PORT:                41009
+CONNECTION IPV4 RESPONDER ADDRESS:        203.0.113.2
+CONNECTION RESPONDER PORT:                53
+FLOW OBSPOINT ID:                         15
+IP VERSION:                               4
+IP PROTOCOL:                              17
+APPLICATION NAME:                         port dns
+flow direction:                           Input
+timestamp abs first:                      05:20:03.000
+timestamp abs last:                       05:20:23.000
+connection initiator:                     Initiator
+connection count new:                     1
+connection server packets counter:        0
+connection client packets counter:        203
+connection server network bytes counter:  0
+connection client network bytes counter:  51156
+
+CONNECTION IPV4 INITIATOR ADDRESS:        31.4.0.102
+CONNECTION INITIATOR PORT:                41001
+CONNECTION IPV4 RESPONDER ADDRESS:        203.0.113.2
+CONNECTION RESPONDER PORT:                53
+FLOW OBSPOINT ID:                         15
+IP VERSION:                               4
+IP PROTOCOL:                              17
+APPLICATION NAME:                         port dns
+flow direction:                           Input
+timestamp abs first:                      05:20:03.000
+timestamp abs last:                       05:20:23.000
+connection initiator:                     Initiator
+connection count new:                     1
+connection server packets counter:        0
+connection client packets counter:        203
+connection server network bytes counter:  0
+connection client network bytes counter:  51156
+
+CONNECTION IPV4 INITIATOR ADDRESS:        31.4.0.107
+CONNECTION INITIATOR PORT:                41006
+CONNECTION IPV4 RESPONDER ADDRESS:        203.0.113.2
+CONNECTION RESPONDER PORT:                53
+FLOW OBSPOINT ID:                         15
+IP VERSION:                               4
+IP PROTOCOL:                              17
+APPLICATION NAME:                         port dns
+flow direction:                           Input
+timestamp abs first:                      05:20:04.000
+timestamp abs last:                       05:20:24.000
+connection initiator:                     Initiator
+connection count new:                     1
+connection server packets counter:        0
+connection client packets counter:        210
+connection server network bytes counter:  0
+connection client network bytes counter:  52920
+
+CONNECTION IPV4 INITIATOR ADDRESS:        31.4.0.109
+CONNECTION INITIATOR PORT:                41008
+CONNECTION IPV4 RESPONDER ADDRESS:        203.0.113.2
+CONNECTION RESPONDER PORT:                53
+FLOW OBSPOINT ID:                         15
+IP VERSION:                               4
+IP PROTOCOL:                              17
+APPLICATION NAME:                         port dns
+flow direction:                           Input
+timestamp abs first:                      05:20:03.000
+timestamp abs last:                       05:20:23.000
+connection initiator:                     Initiator
+connection count new:                     1
+connection server packets counter:        0
+connection client packets counter:        203
+connection server network bytes counter:  0
+connection client network bytes counter:  51156
+
+CONNECTION IPV4 INITIATOR ADDRESS:        31.4.0.104
+CONNECTION INITIATOR PORT:                41003
+CONNECTION IPV4 RESPONDER ADDRESS:        203.0.113.2
+CONNECTION RESPONDER PORT:                53
+FLOW OBSPOINT ID:                         15
+IP VERSION:                               4
+IP PROTOCOL:                              17
+APPLICATION NAME:                         port dns
+flow direction:                           Input
+timestamp abs first:                      05:20:03.000
+timestamp abs last:                       05:20:23.000
+connection initiator:                     Initiator
+connection count new:                     1
+connection server packets counter:        0
+connection client packets counter:        203
+connection server network bytes counter:  0
+connection client network bytes counter:  51156
+
+CONNECTION IPV4 INITIATOR ADDRESS:        31.4.0.106
+CONNECTION INITIATOR PORT:                41005
+CONNECTION IPV4 RESPONDER ADDRESS:        203.0.113.2
+CONNECTION RESPONDER PORT:                53
+FLOW OBSPOINT ID:                         15
+IP VERSION:                               4
+IP PROTOCOL:                              17
+APPLICATION NAME:                         port dns
+flow direction:                           Input
+timestamp abs first:                      05:20:04.000
+timestamp abs last:                       05:20:24.000
+connection initiator:                     Initiator
+connection count new:                     1
+connection server packets counter:        0
+connection client packets counter:        210
+connection server network bytes counter:  0
+connection client network bytes counter:  52920
+
+CONNECTION IPV4 INITIATOR ADDRESS:        31.4.0.101
+CONNECTION INITIATOR PORT:                41000
+CONNECTION IPV4 RESPONDER ADDRESS:        203.0.113.2
+CONNECTION RESPONDER PORT:                53
+FLOW OBSPOINT ID:                         15
+IP VERSION:                               4
+IP PROTOCOL:                              17
+APPLICATION NAME:                         port dns
+flow direction:                           Input
+timestamp abs first:                      05:20:03.000
+timestamp abs last:                       05:20:23.000
+connection initiator:                     Initiator
+connection count new:                     1
+connection server packets counter:        0
+connection client packets counter:        203
+connection server network bytes counter:  0
+connection client network bytes counter:  51156
+
+CONNECTION IPV4 INITIATOR ADDRESS:        31.4.0.103
+CONNECTION INITIATOR PORT:                41002
+CONNECTION IPV4 RESPONDER ADDRESS:        203.0.113.2
+CONNECTION RESPONDER PORT:                53
+FLOW OBSPOINT ID:                         15
+IP VERSION:                               4
+IP PROTOCOL:                              17
+APPLICATION NAME:                         port dns
+flow direction:                           Input
+timestamp abs first:                      05:20:03.000
+timestamp abs last:                       05:20:23.000
+connection initiator:                     Initiator
+connection count new:                     1
+connection server packets counter:        0
+connection client packets counter:        203
+connection server network bytes counter:  0
+connection client network bytes counter:  51156
+
+CONNECTION IPV4 INITIATOR ADDRESS:        31.4.0.108
+CONNECTION INITIATOR PORT:                41007
+CONNECTION IPV4 RESPONDER ADDRESS:        203.0.113.2
+CONNECTION RESPONDER PORT:                53
+FLOW OBSPOINT ID:                         15
+IP VERSION:                               4
+IP PROTOCOL:                              17
+APPLICATION NAME:                         port dns
+flow direction:                           Input
+timestamp abs first:                      05:20:03.000
+timestamp abs last:                       05:20:23.000
+connection initiator:                     Initiator
+connection count new:                     1
+connection server packets counter:        0
+connection client packets counter:        204
+connection server network bytes counter:  0
+connection client network bytes counter:  51408
+
+CONNECTION IPV4 INITIATOR ADDRESS:        31.4.0.105
+CONNECTION INITIATOR PORT:                41004
+CONNECTION IPV4 RESPONDER ADDRESS:        203.0.113.2
+CONNECTION RESPONDER PORT:                53
+FLOW OBSPOINT ID:                         15
+IP VERSION:                               4
+IP PROTOCOL:                              17
+APPLICATION NAME:                         port dns
+flow direction:                           Input
+timestamp abs first:                      05:20:03.000
+timestamp abs last:                       05:20:23.000
+connection initiator:                     Initiator
+connection count new:                     1
+connection server packets counter:        0

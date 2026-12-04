@@ -23,6 +23,7 @@ expected_output = {
         "unknown_multicast_blocked": False,
         "trunk_vlans": "1,111,130,131,400,405,410,420,430,439-442,450,451,460,470,480,490,500,616,619,700,709-712,720,723-725,760",
         "unknown_unicast_blocked": False,
+        "voice_vlan": "none",
     },
     "TenGigabitEthernet1/1/2": {
         "access_vlan": "1",
@@ -50,5 +51,6 @@ expected_output = {
         },
         "unknown_unicast_blocked": False,
         "pruning_vlans": "2-1001",
+        "voice_vlan": "none",
     },
 }

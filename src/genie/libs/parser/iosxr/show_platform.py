@@ -2833,7 +2833,9 @@ class ShowRedundancySummary(ShowRedundancySummarySchema):
                 standby_node = str(m.groupdict()['standby_node'])
                 if re.search(r"\(B\)", standby_node):
                     backup_node = standby_node
-                elif standby_node == 'N/A':
+                elif standby_node == 'N/A' and node in redundancy_summary['node']:
+                    # A row with no standby must never replace a real standby
+                    # already recorded for the same node.
                     continue
 
                 # set everything
@@ -2844,9 +2846,8 @@ class ShowRedundancySummary(ShowRedundancySummarySchema):
                 redundancy_summary['node'][node]['node_detail'] = \
                     str(m.groupdict()['node_detail'])
 
-                if re.search(r'NSR: +Ready', str(m.groupdict()['node_detail'])):
+                if re.search(r'NSR: *Ready', str(m.groupdict()['node_detail'])):
                     redundancy_communication = True
-                redundancy_summary['redundancy_communication'] = redundancy_communication
                 if backup_node is not None:
                     redundancy_summary['node'][node]['backup_node'] = \
                         backup_node
@@ -2883,6 +2884,9 @@ class ShowRedundancySummary(ShowRedundancySummarySchema):
                         backup_node
                     continue
 
+        if 'node' in redundancy_summary:
+            redundancy_summary['redundancy_communication'] = redundancy_communication
+
         return redundancy_summary
 
 # ============================
@@ -2897,6 +2901,7 @@ class ShowRedundancySchema(MetaParser):
                 {'role': str,
                  Optional('valid_partner'): str,
                  Optional('ready'): str,
+                 Optional('nsr_ready'): str,
                  Optional('group'):
                     {Any():
                         {'primary': str,
@@ -3000,13 +3005,24 @@ class ShowRedundancy(ShowRedundancySchema):
                 continue
 
             # Standby node in 0/RSP1/CPU0 is ready
-            # Standby node in 0/RSP1/CPU0 is NSR-ready
-            p3_2 = re.compile(r'\s*Standby *node *in *([a-zA-Z0-9\/]+)'
-                               r' *is *(?P<ready>[a-zA-Z\-]+)$')
-            m = p3_2.match(line)
+            # Standby node in 0/RSP1/CPU0 is not ready
+            p3_4 = re.compile(r'\s*Standby *node *in *([a-zA-Z0-9\/]+)'
+                               r' *is *(?P<ready>(?:not +)?(?!NSR-)[a-zA-Z\-]+)$')
+            m = p3_4.match(line)
             if m:
                 redundancy_dict['node'][node]['ready'] = \
                     str(m.groupdict()['ready'])
+                continue
+
+            # Standby node in 0/RSP1/CPU0 is NSR-ready
+            # Standby node in 0/RP1/CPU0 is not NSR-ready
+            # Standby node in 0/RSP0/CPU0 is NSR-not-configured
+            p3_5 = re.compile(r'\s*Standby *node *in *([a-zA-Z0-9\/]+)'
+                               r' *is *(?P<nsr_ready>(?:not +)?NSR-[a-zA-Z\-]+)$')
+            m = p3_5.match(line)
+            if m:
+                redundancy_dict['node'][node]['nsr_ready'] = \
+                    str(m.groupdict()['nsr_ready'])
                 continue
 
             # Node 0/RP0/CPU0 has no valid partner

@@ -1,0 +1,64 @@
+
+=============
+gRPC Endpoint
+=============
+
+Vrf            : management
+Server address : [::]:50051
+
+Cert notBefore : Mar 13 19:05:24 2020 GMT
+Mar 13 19:05:24 2020 GMT
+Cert notAfter  : Nov 20 19:05:24 2033 GMT
+Nov 20 19:05:24 2033 GMT
+Client Root Cert notBefore : n/a
+Client Root Cert notAfter  : n/a
+
+Max concurrent calls            :  16
+Listen calls                    :  1
+Active calls                    :  0
+KeepAlive Timeout               :  600
+
+Number of created calls         :  1
+Number of bad calls             :  0
+
+Subscription stream/once/poll   :  0/0/0
+
+Max gNMI::Get concurrent        :  12
+Max grpc message size           :  25165824
+gNMI Synchronous calls          :  0
+gNMI Synchronous errors         :  0
+gNMI Adapter errors             :  0
+gNMI Dtx errors                 :  0
+
+
+
+=============
+gRPC Endpoint
+=============
+
+Vrf            : default
+Server address : [::]:50051
+
+Cert notBefore : Mar 13 19:05:24 2020 GMT
+Mar 13 19:05:24 2020 GMT
+Cert notAfter  : Nov 20 19:05:24 2033 GMT
+Nov 20 19:05:24 2033 GMT
+Client Root Cert notBefore : n/a
+Client Root Cert notAfter  : n/a
+
+Max concurrent calls            :  16
+Listen calls                    :  1
+Active calls                    :  0
+KeepAlive Timeout               :  600
+
+Number of created calls         :  1
+Number of bad calls             :  0
+
+Subscription stream/once/poll   :  0/0/0
+
+Max gNMI::Get concurrent        :  12
+Max grpc message size           :  25165824
+gNMI Synchronous calls          :  0
+gNMI Synchronous errors         :  0
+gNMI Adapter errors             :  0
+gNMI Dtx errors                 :  0

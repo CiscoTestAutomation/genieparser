@@ -1,0 +1,2 @@
+Port          Send FlowControl  Receive FlowControl  RxPause TxPause
+Gi1/0/1       Unsupp.           on                   0       0

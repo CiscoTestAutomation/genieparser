@@ -1,6 +1,8 @@
 """show_platform_software_fed.py
 
     * 'show platform software fed active fnf et-analytics-flows'
+    * 'show platform software fed switch {switch} wdavc function
+       wdavc_stile_cp_show_info_ui'
     * 'show platform software fed active inject packet-capture detailed'
     * 'show platform software fed switch active ifm mappings lpn'
     * 'show platform software fed switch active ifm mappings lpn | include {interface}'
@@ -44,6 +46,8 @@
     * 'show platform software fed active ifm interface_name tunnel5'
     * 'show platform software fed switch active oifset urid <id>'
     * 'show platform software fed switch active oifset urid <id> detail'
+    * 'show platform software fed active oifset config'
+    * 'show platform software fed switch active oifset config'
     * 'show platform software fed switch active ifm interfaces virtualportgroup'
     * 'show platform software fed active ifm interfaces virtualportgroup'
     * 'show platform software fed switch {mode} ifm interfaces ethernet'
@@ -55,6 +59,7 @@
     * 'show platform software fed {switch_var} ifm interfaces tunnel'
     * 'show platform software fed switch {switch_var} pbr info route-map {route_map}'
     * 'show platform software fed switch {switch_var} pbr usage route-map {route_map}'
+    * 'show platform software fed switch {type} {ip_type} ecr exact-route {sourceip} {destinationip} {sourceport} {destinationport} {protocol}'
 """
 # Python
 import re
@@ -1147,13 +1152,15 @@ class ShowPlatformSoftwareFedSwitchActivePtpDomain(
         )
 
         # Profile Type : DEFAULT
-        p2 = re.compile(r"^Profile\sType\s\:\s(?P<profile_type>[a-zA-Z]+)$")
+        # Profile Type : 8275.1 TELECOM PROFILE
+        p2 = re.compile(r"^Profile\sType\s\:\s(?P<profile_type>[\w\.\s]+)$")
 
         # Profile State: enabled
         p3 = re.compile(r"^Profile\sState\:\s(?P<profile_state>\S+)$")
 
         # Clock Mode : BOUNDARY CLOCK
-        p4 = re.compile(r"^Clock\sMode\s\:\s(?P<clock_mode>[A-Z\s]+)$")
+        # Clock Mode : 8275.1 BOUNDARY CLOCK
+        p4 = re.compile(r"^Clock\sMode\s\:\s(?P<clock_mode>[\w\.\s]+)$")
 
         # Delay Mechanism: : END-TO-END
         p5 = re.compile(r"^Delay\sMechanism\:\s\:\s(?P<delay_mechanism>[A-Z\-]+)$")
@@ -2216,13 +2223,15 @@ class ShowPlatformSoftwareFedSwitchActivePtpDomain(
         )
 
         # Profile Type : DEFAULT
-        p2 = re.compile(r"^Profile\sType\s\:\s(?P<profile_type>\w+)$")
+        # Profile Type : 8275.1 TELECOM PROFILE
+        p2 = re.compile(r"^Profile\sType\s\:\s(?P<profile_type>[\w\.\s]+)$")
 
         # Profile State: enabled
         p3 = re.compile(r"^Profile\sState\:\s(?P<profile_state>\S+)$")
 
         # Clock Mode : BOUNDARY CLOCK
-        p4 = re.compile(r"^Clock\sMode\s\:\s(?P<clock_mode>[A-Z\s]+)$")
+        # Clock Mode : 8275.1 BOUNDARY CLOCK
+        p4 = re.compile(r"^Clock\sMode\s\:\s(?P<clock_mode>[\w\.\s]+)$")
 
         # Delay Mechanism: : END-TO-END
         p5 = re.compile(r"^Delay\sMechanism\:\s\:\s(?P<delay_mechanism>[A-Z\-]+)$")
@@ -10529,30 +10538,71 @@ class ShowPlatformSoftwareFedActiveFnfRecordCountAsicNum(ShowPlatformSoftwareFed
                 continue
         return ret_dict
 
-class ShowPlatformSoftwareFedSwitchActiveipecrexactroutesourceipdestinationipSchema(MetaParser):
+class ShowPlatformSoftwareFedSwitchActiveipecrexactroutesourceipdestinationipSchema(
+    MetaParser):
     """
-    Schema for show platform software fed switch {type} ip ecr exact-route {sourceip} {destinationip} {sourceport} {destinationport} {protocol}
-    show platform software fed switch {type} ip ecr exact-route {sourceip} {destinationip} {sourceport} {destinationport} {protocol}
+    Schema for
+    show platform software fed switch {type} ip ecr exact-route
+    {sourceip} {destinationip}
+    show platform software fed switch {type} ip ecr exact-route
+    {sourceip} {destinationip} {sourceport} {destinationport} {protocol}
+    show platform software fed switch {type} {ip_type} ecr exact-route
+    {sourceip} {destinationip} {sourceport} {destinationport} {protocol}
     """
 
     schema = {
         'destport': str,
         }
 
-class ShowPlatformSoftwareFedSwitchActiveipecrexactroutesourceipdestinationip(ShowPlatformSoftwareFedSwitchActiveipecrexactroutesourceipdestinationipSchema):
-    """ Parser for show platform software fed switch {type} ip ecr exact-route {sourceip} {destinationip} {sourceport} {destinationport} {protocol}"""
+class ShowPlatformSoftwareFedSwitchActiveipecrexactroutesourceipdestinationip(
+    ShowPlatformSoftwareFedSwitchActiveipecrexactroutesourceipdestinationipSchema):
+    """ Parser for
+    show platform software fed switch {type} ip ecr exact-route
+    {sourceip} {destinationip}
+    show platform software fed switch {type} ip ecr exact-route
+    {sourceip} {destinationip} {sourceport} {destinationport} {protocol}
+    show platform software fed switch {type} {ip_type} ecr exact-route
+    {sourceip} {destinationip} {sourceport} {destinationport} {protocol}
+    """
 
-    cli_command = ['show platform software fed switch {type} ip ecr exact-route {sourceip} {destinationip}',
-                   'show platform software fed switch {type} ip ecr exact-route {sourceip} {destinationip} {sourceport} {destinationport} {protocol}']
+    cli_command = [
+        (
+            'show platform software fed switch {type} ip ecr exact-route '
+            '{sourceip} {destinationip}'
+        ),
+        (
+            'show platform software fed switch {type} ip ecr exact-route '
+            '{sourceip} {destinationip} {sourceport} {destinationport} '
+            '{protocol}'
+        ),
+        (
+            'show platform software fed switch {type} {ip_type} ecr exact-route '
+            '{sourceip} {destinationip} {sourceport} {destinationport} '
+            '{protocol}'
+        ),
+    ]
 
-
-    def cli(self, type, sourceip, destinationip,sourceport=None,destinationport=None,protocol=None, output=None):
+    def cli(self, type, sourceip, destinationip,sourceport=None,
+            destinationport=None,protocol=None, output=None, ip_type=None):
 
         if output is None:
-            if sourceport and destinationport and protocol :
-                cmd = self.cli_command[1].format(type=type,sourceip=sourceip,destinationip=destinationip,sourceport=sourceport,destinationport=destinationport,protocol=protocol)
+            if sourceport and destinationport and protocol and not ip_type:
+                cmd = self.cli_command[1].format(type=type,
+                                                 sourceip=sourceip,
+                                                 destinationip=destinationip,
+                                                 sourceport=sourceport,
+                                                destinationport=destinationport,
+                                                 protocol=protocol)
+            elif sourceport and destinationport and protocol and ip_type:
+                cmd = self.cli_command[2].format(type=type,ip_type=ip_type,
+                                                 sourceip=sourceip,
+                                                 destinationip=destinationip,
+                                                 sourceport=sourceport,
+                                                destinationport=destinationport,
+                                                 protocol=protocol)
             else:
-                cmd = self.cli_command[0].format(type=type,sourceip=sourceip,destinationip=destinationip)
+                cmd = self.cli_command[0].format(type=type,sourceip=sourceip,
+                                                 destinationip=destinationip)
             output = self.device.execute(cmd)
 
         ret_dict = {}
@@ -16045,6 +16095,62 @@ class ShowPlatformSoftwareFedSwitchActiveOifset(ShowPlatformSoftwareFedSwitchAct
 
         return ret_dict
 
+
+class ShowPlatformSoftwareFedOifsetConfigSchema(MetaParser):
+    """Schema for FED OIFSET Stats Prefer and route capacity."""
+
+    schema = {
+        'l3m_stats_prefer': str,
+        'layer3_max_scale': {
+            'route_max_entries': int,
+        },
+    }
+
+
+class ShowPlatformSoftwareFedOifsetConfig(
+    ShowPlatformSoftwareFedOifsetConfigSchema
+):
+    """Parse FED OIFSET Stats Prefer and route capacity settings."""
+
+    cli_command = [
+        'show platform software fed active oifset config',
+        'show platform software fed switch active oifset config',
+    ]
+
+    def cli(self, command=None, output=None, **kwargs):
+        if output is None:
+            output = self.device.execute(command)
+
+        # L3M Stats Prefer               : Enabled
+        stats_prefer_pattern = re.compile(
+            r'^L3M Stats Prefer\s*:\s*(?P<l3m_stats_prefer>Enabled|Disabled)\s*$'
+        )
+        # Route Max Entries            : 32,768
+        route_entries_pattern = re.compile(
+            r'^Route Max Entries\s*:\s*(?P<route_max_entries>[\d,]+)\s*$'
+        )
+        parsed = {}
+
+        for line in output.splitlines():
+            line = line.strip()
+            # L3M Stats Prefer               : Enabled
+            stats_match = stats_prefer_pattern.match(line)
+            if stats_match:
+                parsed['l3m_stats_prefer'] = stats_match.group(
+                    'l3m_stats_prefer'
+                )
+                continue
+
+            # Route Max Entries            : 32,768
+            route_match = route_entries_pattern.match(line)
+            if route_match:
+                layer3_max_scale = parsed.setdefault('layer3_max_scale', {})
+                layer3_max_scale['route_max_entries'] = int(
+                    route_match.group('route_max_entries').replace(',', '')
+                )
+
+        return parsed
+
 class ShowPlatformSoftwareFedSwAcAccessSecurityAuthAclSumSchema(MetaParser):
     """Schema for 'show platform software fed switch {switch_type} access-security auth-acl sum'"""
     schema = {
@@ -17733,6 +17839,9 @@ class ShowPlatformSoftwareFedActiveSdmFeature(
                 cmd = self.cli_command[2].format(switch=switch)
             output = self.device.execute(cmd)
 
+        if not output.strip():
+            return {}
+
         ret_dict = {}
         entry_dict = ret_dict.setdefault('entries', {})
 
@@ -18718,6 +18827,101 @@ class ShowPlatformSoftwareFedSwitchAclManagerAclGroupIifId(ShowPlatformSoftwareF
 
         return ret_dict
 
+class ShowPlatformSoftwareFedSwitchWdavcStileInfoSchema(MetaParser):
+    """Schema for show platform software fed switch {switch} wdavc function
+    wdavc_stile_cp_show_info_ui.
+    """
+
+    schema = {
+        'dp_activated': bool,
+        'graph_count': int,
+        'queue_state': str,
+        'requests_in_queue': int,
+        Optional('counters'): {Any(): int},
+    }
+
+
+class ShowPlatformSoftwareFedSwitchWdavcStileInfo(
+        ShowPlatformSoftwareFedSwitchWdavcStileInfoSchema):
+    """Parser for show platform software fed switch {switch} wdavc function
+    wdavc_stile_cp_show_info_ui.
+    """
+
+    cli_command = (
+        'show platform software fed switch {switch} wdavc function '
+        'wdavc_stile_cp_show_info_ui'
+    )
+
+    def cli(self, switch, output=None):
+        if output is None:
+            output = self.device.execute(self.cli_command.format(switch=switch))
+        ret_dict = {}
+        in_counters = False
+
+        # Is DP activated         : TRUE
+        p1 = re.compile(r'^Is DP activated\s*:\s*(?P<dp_activated>TRUE|FALSE)$')
+
+        # Current number of graphs: 1
+        p2 = re.compile(
+            r'^Current number of graphs\s*:\s*(?P<graph_count>\d+)$')
+
+        # Requests queue state                 : WDAVC_STILE_REQ_QUEUE_STATE_UP
+        p3 = re.compile(r'^Requests queue state\s*:\s*(?P<queue_state>\S+)$')
+
+        # Number of requests in queue          : 0
+        p4 = re.compile(
+            r'^Number of requests in queue\s*:\s*(?P<requests_in_queue>\d+)$')
+
+        # Counters:
+        p5 = re.compile(r'^Counters:\s*$')
+
+        # null_msg_to_resp_error                  : 0
+        p6 = re.compile(r'^(?P<key>\w+)\s*:\s*(?P<value>\d+)$')
+
+        for line in output.splitlines():
+            line = line.strip()
+
+            # Is DP activated         : TRUE
+            m = p1.match(line)
+            if m:
+                ret_dict['dp_activated'] = m.group('dp_activated') == 'TRUE'
+                continue
+
+            # Current number of graphs: 1
+            m = p2.match(line)
+            if m:
+                ret_dict['graph_count'] = int(m.group('graph_count'))
+                continue
+
+            # Requests queue state : WDAVC_STILE_REQ_QUEUE_STATE_UP
+            m = p3.match(line)
+            if m:
+                ret_dict['queue_state'] = m.group('queue_state')
+                continue
+
+            # Number of requests in queue          : 0
+            m = p4.match(line)
+            if m:
+                ret_dict['requests_in_queue'] = int(
+                    m.group('requests_in_queue'))
+                continue
+
+            # Counters:
+            m = p5.match(line)
+            if m:
+                in_counters = True
+                continue
+
+            # null_msg_to_resp_error                  : 0
+            m = p6.match(line)
+            if m and in_counters:
+                ret_dict.setdefault('counters', {})[m.group('key')] = int(
+                    m.group('value'))
+                continue
+
+        return ret_dict
+
+
 class ShowPlatformSoftwareFedSwitchWdavcFlowsSchema(MetaParser):
     """
     Schema for show platform software fed switch {switch_num} wdavc flows
@@ -18738,6 +18942,7 @@ class ShowPlatformSoftwareFedSwitchWdavcFlowsSchema(MetaParser):
                 "l4_proto": int,
                 "vrf_vlan": int,
                 "timeout_sec": int,
+                Optional("timeout_hl"): str,
                 "app_name": str,
                 "tuple_type": str,
                 "flow_type": str,
@@ -18772,7 +18977,10 @@ class ShowPlatformSoftwareFedSwitchWdavcFlows(ShowPlatformSoftwareFedSwitchWdavc
         #---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
         #1   |10.10.1.166                             |66.220.146.224                          |52059|80   |1    |6    |0   |360  HW|facebook                        |Full    |Real Flow|No      |0x01   |True  |True  |69    |21    |
 
-        p1 = re.compile(r'^(?P<ix>\d+)\s+\|(?P<ip1>[^\|]+)\|(?P<ip2>[^\|]+)\|(?P<port1>[^\|]+)\|(?P<port2>[^\|]+)\|(?P<l3_proto>[^\|]+)\|(?P<l4_proto>[^\|]+)\|(?P<vrf_vlan>[^\|]+)\|(?P<timeout_sec>\d+)\s+(?:HW|SW)\|(?P<app_name>[^\|]+)\|(?P<tuple_type>[^\|]+)\|(?P<flow_type>[^\|]+)\|(?P<swapped>[^\|]+)\|(?P<clients>[^\|]+)\|(?P<allow_bp>[^\|]+)\|(?P<final>[^\|]+)\|(?P<pkts>[^\|]+)\|(?P<bypass_pkt>[^\|]+)\|$')
+        # Preserve HW/SW and captured FL rows with unknown/non-final state.
+        # Example timeout/application columns: |7    FL|unknown
+        # Its colon is regex syntax, not a literal in the device output.
+        p1 = re.compile(r'^(?P<ix>\d+)\s+\|(?P<ip1>[^\|]+)\|(?P<ip2>[^\|]+)\|(?P<port1>[^\|]+)\|(?P<port2>[^\|]+)\|(?P<l3_proto>[^\|]+)\|(?P<l4_proto>[^\|]+)\|(?P<vrf_vlan>[^\|]+)\|(?P<timeout_sec>\d+)\s+(?P<timeout_hl>(?:HW|SW|FL))\|(?P<app_name>[^\|]+)\|(?P<tuple_type>[^\|]+)\|(?P<flow_type>[^\|]+)\|(?P<swapped>[^\|]+)\|(?P<clients>[^\|]+)\|(?P<allow_bp>[^\|]+)\|(?P<final>[^\|]+)\|(?P<pkts>[^\|]+)\|(?P<bypass_pkt>[^\|]+)\|$')
 
         # CurrFlows=5000, Watermark=5000
         p2 = re.compile(r'^CurrFlows=(?P<curr_flows>\d+),\s+Watermark=(?P<watermark>\d+)$')
@@ -18802,6 +19010,7 @@ class ShowPlatformSoftwareFedSwitchWdavcFlows(ShowPlatformSoftwareFedSwitchWdavc
                 index_dict["l4_proto"] = int(group["l4_proto"])
                 index_dict["vrf_vlan"] = int(group["vrf_vlan"])
                 index_dict["timeout_sec"] = int(group["timeout_sec"])
+                index_dict["timeout_hl"] = group["timeout_hl"]
                 index_dict["app_name"] = group["app_name"].strip()
                 index_dict["tuple_type"] = group["tuple_type"].strip()
                 index_dict["flow_type"] = group["flow_type"].strip()
@@ -21569,7 +21778,7 @@ class ShowPlatformSoftwareFedSwitchActivePbrInfoRouteMapSchema(MetaParser):
                         "protocol": str,
                         "is_cgm_attach": str,
                         "ref_cnt": int,
-                        "sequence_list": {
+                        Optional("sequence_list"): {
                             Any(): {
                                 "seq_num": int,
                                 "adj_id": str,

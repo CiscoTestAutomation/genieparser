@@ -1,0 +1,62 @@
+iolxtr11#show lisp multihoming site-id 600 statistics
+
+LISP Multihoming Statistics for MSI 600 - last cleared: 01:29:24
+  Mode:                                     Single-Active
+  Peer Sync:                                Enabled
+  STP Tracking:                             Enabled
+  Current peers:                            2
+  Current IIDs:                             4
+
+Control Packets:
+ xTR:
+    MSI Map-Registers sent:                                   15
+    MSI Map-Notifies received:                                15
+    Root Map-Registers sent:                                  19
+    Root Map-Notifies received:                               15
+    Subscription requests sent:                               1
+    Publications received:                                    34
+  Map-Server:
+    MSI Map-Registers received:                               0
+    MSI Map-Notifies sent:                                    0
+    Root Map-Registers received:                              0
+    Root Map-Notifies sent:                                   0
+    MSI locator-set merge updates:                            0
+    Root locator-set merge updates:                           0
+    Subscription entries created/deleted:                     0/0
+    Publications sent:                                        0
+
+EID:
+ xTR:
+    Local MAC EIDs current/created/deleted:                   0/4/4
+    EID registrations with MSI sent/withdrawn:                34/0
+    MSI mirror entries current/created/deleted:               2/11/9
+    Publications applied/dropped:                             33/1
+    Proxy-to-local replays attempted:                         6
+  Map-Server:
+    MSI-tagged EID registrations received/withdrawn:          0/0
+    MSI-tagged database mappings current:                     0
+
+Multihoming Events:
+  DF election count:                        23
+  DF transitions to active/to standby:      6/7
+  Peer-set changes applied:                 20
+  Root-ID changes detected:                 4
+  Failovers due to access/peer:             0/10
+  Access ports enabled/disabled by DF logic:6/17
+  MSI mirror replay walks started/completed:6/6
+  Current active/standby IIDs:              2/2
+
+Errors:
+ xTR:
+    Subscription failures:                                    0
+    Publications parse drops:                                 0
+    MSI mirror allocation failures:                           0
+    DF election failures:                                     0
+    MSI mirror replay failures:                               0
+  Map-Server:
+    Invalid MSI Map-Registers received:                       0
+    Subscription lookup failures:                             0
+    Publications build failures:                              0
+    MSI Map-Notify send failures:                             0
+    Root Map-Notify send failures:                            0
+iolxtr11#

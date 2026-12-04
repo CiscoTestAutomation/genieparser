@@ -252,6 +252,10 @@ class ShowLispSessionCapabilityRLOC(ShowLispSessionCapabilityRLOCSchema):
         if output is None:
             if vrf and rloc:
                 output = self.device.execute(self.cli_command[0].format(vrf=vrf,rloc=rloc))
+
+        if not output.strip():
+            return {}
+
         ret_dict = {}
 
         # Output for router lisp vrf red

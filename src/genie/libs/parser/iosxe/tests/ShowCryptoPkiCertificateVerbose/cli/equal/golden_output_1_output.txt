@@ -1,0 +1,32 @@
+Router Self-Signed Certificate
+  Status: Available
+  Version: 3
+  Certificate Serial Number (hex): 04
+  Certificate Usage: General Purpose
+  Issuer:
+    serialNumber=TST0000A0AA
+    hostname=router.example.com
+    cn=Self
+  Subject:
+    Name: router.example.com
+    Serial Number: TST0000A0AA
+    serialNumber=TST0000A0AA
+    hostname=router.example.com
+    cn=Self
+  Validity Date:
+    start date: 22:11:56 IST Nov 9 2026
+    end   date: 22:11:56 IST Nov 8 2036
+  Subject Key Info:
+    Public Key Algorithm: rsaEncryption
+    RSA Public Key: (2048 bit)
+  Signature Algorithm: SHA512 with RSA Encryption
+  Fingerprint MD5: 00112233 44556677 8899AABB CCDDEEFF
+  Fingerprint SHA1: 00112233 44556677 8899AABB CCDDEEFF 00112233
+  X509v3 extensions:
+    X509v3 Subject Key ID: 11223344 55667788 99AABBCC DDEEFF00 11223344
+    X509v3 Basic Constraints:
+        CA: TRUE
+    X509v3 Authority Key ID: 11223344 55667788 99AABBCC DDEEFF00 11223344
+    Authority Info Access:
+  Cert install time: 22:11:56 IST Nov 9 2026
+  Associated Trustpoints: Self

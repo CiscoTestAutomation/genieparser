@@ -1,4 +1,5 @@
 VLAN 2020
+  Status      : NOT-READY
   L3VNI       : 33001
   RMAC        : aabb.cc83.6500
   Tunnel-Src  : 100.193.0.2

@@ -1,0 +1,2 @@
+Candidate DB Name              DB ID                PID Holding Lock     DB Flag
+session-3                      8                    11369                CANDIDATE_SESSION

@@ -1,0 +1,6 @@
+show platform software ipv6 FP active cef summary
+Forwarding Table Summary
+
+Name             VRF id  Table id    Protocol         Prefixes    State
+------------------------------------------------------------------------------------------------
+Default          0       0           IPv6             11          hw: 0x6044173b1a80 (created)

@@ -1,0 +1,6 @@
+Mode 3:
+120K IPv4 Host table
+16k LPM table (> 65 < 127 1k entry reserved)
+Mode 4:
+16k V4 host/4k V6 host
+128k v4 LPM/20K V6 LPM

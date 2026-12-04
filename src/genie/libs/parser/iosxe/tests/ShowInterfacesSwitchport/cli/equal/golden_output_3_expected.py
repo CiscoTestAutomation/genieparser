@@ -26,5 +26,6 @@ expected_output = {
         'trunk_vlans': 'all',
         'unknown_multicast_blocked': False,
         'unknown_unicast_blocked': False,
+        "voice_vlan": "none",
     }
 }

@@ -1,0 +1,3 @@
+{
+  "command": "show ip bgp 99.0.0.0/24"
+}

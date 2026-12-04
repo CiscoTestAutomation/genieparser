@@ -1,0 +1,16 @@
+ Fset Platform                  : 9550L
+ L2M Oif Share                  : Enabled
+ L3M Oif Share                  : Enabled
+ L3M Stats Prefer               : Enabled
+ SSDP Hw Forwarding             : Disabled
+ L2M Create Hold Time           : 5000 ms
+ L2M Delete Hold Time           : 100 ms
+ L3M Create Hold Time           : 5000 ms
+ L3M Delete Hold Time           : 100 ms
+ Layer2 Maximum Scale
+   Group Max Entries            : 8192
+   Group Max Oifs               : 90112
+ Layer3 Maximum Scale
+   Route Max Entries            : 32768
+   Route Max Oifs               : 212992
+   SVI Collapsed Scale          : 16384

@@ -1,0 +1,96 @@
+expected_output = {
+    'interface': {
+        'Tunnel10': {
+            'crypto_map_tag': 'Tunnel10-head-0',
+            'ident': {
+                1: {
+                    'acl': 'origin_is_acl,',
+                    'action': 'PERMIT',
+                    'current_outbound_spi': '0x73265AF(120743343)',
+                    'dh_group': 'none',
+                    'inbound_ah_sas': {
+                    },
+                    'inbound_esp_sas': {
+                        'spi': {
+                            '0xA7B287C(175843452)': {
+                                'conn_id': 2061,
+                                'crypto_map': 'Tunnel10-head-0',
+                                'flow_id': 'CAT9K',
+                                'flow_id_val': 61,
+                                'initiator_flag': 'False',
+                                'iv_size': '8 bytes',
+                                'kilobyte_volume_rekey': 'disabled',
+                                'remaining_key_lifetime': '651',
+                                'replay_detection_support': 'Y',
+                                'sibling_flags': 'FFFFFFFF80000048',
+                                'status': 'ACTIVE(ACTIVE)',
+                                'transform': 'esp-gcm',
+                            },
+                        },
+                    },
+                    'inbound_pcp_sas': {
+                    },
+                    'ip_mtu': 1500,
+                    'ip_mtu_idb': 'Port-channel10',
+                    'local_crypto_endpt': '101.1.1.2',
+                    'local_ident': {
+                        'addr': '0.0.0.0',
+                        'mask': '0.0.0.0',
+                        'port': '0',
+                        'prot': '0',
+                    },
+                    'outbound_ah_sas': {
+                    },
+                    'outbound_esp_sas': {
+                        'spi': {
+                            '0x73265AF(120743343)': {
+                                'conn_id': 2062,
+                                'crypto_map': 'Tunnel10-head-0',
+                                'flow_id': 'CAT9K',
+                                'flow_id_val': 62,
+                                'initiator_flag': 'False',
+                                'iv_size': '8 bytes',
+                                'kilobyte_volume_rekey': 'disabled',
+                                'remaining_key_lifetime': '651',
+                                'replay_detection_support': 'Y',
+                                'sibling_flags': 'FFFFFFFF80000048',
+                                'status': 'ACTIVE(ACTIVE)',
+                                'transform': 'esp-gcm',
+                            },
+                        },
+                    },
+                    'outbound_pcp_sas': {
+                    },
+                    'path_mtu': 1500,
+                    'peer_ip': '101.1.1.1',
+                    'pfs': 'N',
+                    'pkts_compr_failed': 0,
+                    'pkts_compressed': 0,
+                    'pkts_decaps': 90025,
+                    'pkts_decompress_failed': 0,
+                    'pkts_decompressed': 0,
+                    'pkts_decrypt': 90025,
+                    'pkts_digest': 90025,
+                    'pkts_encaps': 90025,
+                    'pkts_encrypt': 90025,
+                    'pkts_not_compressed': 0,
+                    'pkts_not_decompressed': 0,
+                    'pkts_verify': 90025,
+                    'plaintext_mtu': 1438,
+                    'port': 4500,
+                    'protected_vrf': 'none',
+                    'recv_errors': 0,
+                    'remote_crypto_endpt': '101.1.1.1',
+                    'remote_ident': {
+                        'addr': '0.0.0.0',
+                        'mask': '0.0.0.0',
+                        'port': '0',
+                        'prot': '0',
+                    },
+                    'send_errors': 0,
+                },
+            },
+            'local_addr': '101.1.1.2',
+        },
+    },
+}

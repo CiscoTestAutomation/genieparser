@@ -1,0 +1,20 @@
+Redundancy information for node 0/RP0/CPU0:
+==========================================
+Node 0/RP0/CPU0 is in ACTIVE role
+Partner node (0/RP1/CPU0) is in STANDBY role
+Standby node in 0/RP1/CPU0 is ready
+Standby node in 0/RP1/CPU0 is NSR-ready
+
+Reload and Boot Info
+-----------------------
+RP reloaded Fri Feb 13 13:17:16 2026: 5 weeks, 2 days, 19 hours, 24 minutes ago
+Active node booted Fri Feb 13 13:17:16 2026: 5 weeks, 2 days, 19 hours, 24 minutes ago
+Standby node boot Fri Feb 13 13:17:40 2026: 5 weeks, 2 days, 19 hours, 24 minutes ago
+Standby node last went not ready Wed Mar 18 16:06:59 2026: 4 days, 16 hours, 34 minutes ago
+Standby node last went ready Wed Mar 18 16:06:59 2026: 4 days, 16 hours, 34 minutes ago
+Standby node last went not NSR-ready Fri Feb 13 13:18:47 2026: 5 weeks, 2 days, 19 hours, 23 minutes ago
+Standby node last went NSR-ready Fri Feb 13 13:22:32 2026: 5 weeks, 2 days, 19 hours, 19 minutes ago
+There have been 0 switch-overs since reload
+
+Active node reload ""
+Standby node reload " "

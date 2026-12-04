@@ -1,0 +1,5 @@
+IGMP Total Host proxy routes: 2
+IGMP Host proxy routes for context default count: 2
+Group Address       Source Address       RPF iif
+231.1.1.1           80.80.80.1           Eth1/17
+232.9.9.9           80.80.80.1           Eth1/18

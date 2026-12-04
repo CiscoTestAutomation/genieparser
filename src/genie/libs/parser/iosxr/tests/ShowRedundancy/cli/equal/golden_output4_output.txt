@@ -1,0 +1,16 @@
+Redundancy information for node 0/RP0/CPU0:
+==========================================
+Node 0/RP0/CPU0 is in ACTIVE role
+Node 0/RP0/CPU0 has no valid partner
+
+Details
+--------
+Current active rmf state:
+    NSR not ready since Standby is not Present
+
+Reload and boot info
+----------------------
+RP reloaded Wed Apr 15 17:01:08 2026: 21 hours, 58 minutes ago
+Active node booted Wed Apr 15 17:01:08 2026: 21 hours, 58 minutes ago
+
+Active node reload ""

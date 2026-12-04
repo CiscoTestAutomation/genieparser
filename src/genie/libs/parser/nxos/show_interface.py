@@ -39,6 +39,7 @@ NXOS parsers for the following show commands:
     * show interface {interface} transceiver details
     * show interface fec
     * show interface hardware-mappings
+    * show interface {interface} counters brief
     * show interface counters errors
     * show interface  {interface} counters  errors
     * show interface snmp-ifindex
@@ -50,7 +51,7 @@ import re
 
 # metaparser
 from genie.metaparser import MetaParser
-from genie.metaparser.util.schemaengine import Schema, Any, Optional, ListOf
+from genie.metaparser.util.schemaengine import Or, Schema, Any, Optional, ListOf
 
 # import parser utils
 from genie.libs.parser.utils.common import Common
@@ -64,6 +65,7 @@ class ShowInterfaceSchema(MetaParser):
 
     schema = {
         Any(): {
+            Optional('service_acceleration_dpu'): int,
             Optional("description"): str,
             Optional("types"): str,
             Optional("parent_interface"): str,
@@ -543,6 +545,9 @@ class ShowInterface(ShowInterfaceSchema):
         # 28910552 broadcast packets 63295517997 bytes
         p39 = re.compile(r'^(?P<in_broadcast_pkts>[0-9]+) +broadcast +packets +(?P<in_octets>[0-9]+) +bytes$')
 
+        # Hardware: Service Ethernet, DPU-1
+        p_sas_dpu = re.compile(r'^Hardware:.*\bDPU-(?P<dpu>\d+)\b.*$')
+
         interface_dict = {}
 
         rx = False
@@ -550,6 +555,12 @@ class ShowInterface(ShowInterfaceSchema):
         for line in output.splitlines():
             line = line.replace('\t', '    ')
             line = line.strip()
+
+            # Hardware: Service Ethernet, DPU-1
+            sas_match = p_sas_dpu.match(line)
+            if sas_match and interface in interface_dict:
+                interface_dict[interface]['service_acceleration_dpu'] = int(
+                    sas_match['dpu'])
 
             # Ethernet2/1.10 is down (Administratively down)
             # Vlan1 is down (Administratively down), line protocol is down, autostate enabled
@@ -5519,3 +5530,79 @@ class ShowInterfaceCountersTable(ShowInterfaceCountersTableSchema):
                 continue
 
         return result_dict
+
+class ShowInterfaceCountersBriefSchema(MetaParser):
+    """Schema for show interface {interface} counters brief."""
+
+    schema = {
+        Optional("rate_unit"): str,
+        "interfaces": {
+            Any(): {
+                "intervals": {
+                    Any(): {
+                        "input": {"rate": Or(int, float), "frames": int},
+                        "output": {"rate": Or(int, float), "frames": int},
+                    }
+                },
+            }
+        },
+    }
+
+class ShowInterfaceCountersBrief(ShowInterfaceCountersBriefSchema):
+    """show interface {interface} counters brief.
+
+    The device's rate unit is retained; MB/s is not mislabeled as Mbps.
+    Continuation rows belong to the last interface at their own interval.
+    """
+
+    cli_command = "show interface {interface} counters brief"
+
+    def cli(self, interface, output=None):
+        if output is None:
+            command = self.cli_command.format(interface=interface)
+            output = self.device.execute(command)
+        result = {}
+        current = None
+        # MB/s     Frames     MB/s     Frames       interval (seconds)
+        p_unit = re.compile(
+            r"^(?P<unit>MB/s|Mb/s|Mbps|MBps) +Frames +(?:MB/s|Mb/s|Mbps|MBps) +Frames"
+        )
+        # SPo512            0        2196       0        2196         30
+        p_row = re.compile(
+            r"^(?P<interface>[A-Za-z][A-Za-z0-9/.:_-]*) +(?P<input_rate>\d+(?:\.\d+)?) +(?P<input_frames>\d+) +(?P<output_rate>\d+(?:\.\d+)?) +(?P<output_frames>\d+) +(?P<interval>\d+)$"
+        )
+        #                   0        770        0        791          300
+        p_cont = re.compile(
+            r"^(?P<input_rate>\d+(?:\.\d+)?) +(?P<input_frames>\d+) +(?P<output_rate>\d+(?:\.\d+)?) +(?P<output_frames>\d+) +(?P<interval>\d+)$"
+        )
+        for line in output.splitlines():
+            line = line.strip()
+            # MB/s     Frames     MB/s     Frames       interval (seconds)
+            match = p_unit.match(line)
+            if match:
+                result["rate_unit"] = match["unit"]
+                continue
+            # SPo512            0        2196       0        2196         30
+            match = p_row.match(line)
+            if match:
+                name = Common.convert_intf_name(match["interface"])
+                current = result.setdefault("interfaces", {}).setdefault(
+                    name, {"intervals": {}}
+                )
+            else:
+                #                   0        770        0        791          300
+                match = p_cont.match(line)
+            if match and current is not None:
+                current["intervals"][int(match["interval"])] = {
+                    "input": {
+                        "rate": float(match["input_rate"]),
+                        "frames": int(match["input_frames"]),
+                    },
+                    "output": {
+                        "rate": float(match["output_rate"]),
+                        "frames": int(match["output_frames"]),
+                    },
+                }
+        if "interfaces" not in result:
+            return {}
+        return result

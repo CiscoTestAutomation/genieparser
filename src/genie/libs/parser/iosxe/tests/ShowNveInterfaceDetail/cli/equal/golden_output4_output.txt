@@ -1,0 +1,12 @@
+show nve interface nve 1 detail
+Interface: nve1, State: Admin Up, Oper Up
+Encapsulation: Vxlan IPv4
+Multicast BUM encapsulation: Vxlan IPv4
+BGP host reachability: Enabled, VxLAN dport: 4789
+Load interval: 300 seconds
+Group-based policy: Disabled
+VNI number: L3CP 1 L2CP 1024 (auto 0) L2DP 0
+source-interface: Loopback0 (primary: 1.1.1.1 vrf: 0)
+tunnel interface: Tunnel1
+   Pkts In   Bytes In   Pkts Out  Bytes Out
+         9       1110         12       1488

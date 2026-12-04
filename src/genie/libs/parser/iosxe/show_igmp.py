@@ -1079,6 +1079,9 @@ class ShowIpIgmpSnoopingGroupsVlanHosts(
         else:
             out = output
 
+        if not out.strip():
+            return {}
+
         parsed_dict = oper_fill_tabular(
             header_fields=[r"Host \(MAC\/IP\)", "Filter mode",
                            "Expires", "Uptime", "# Sources"],

@@ -2045,7 +2045,8 @@ class ShowInterfacesSwitchport(ShowInterfacesSwitchportSchema):
 
         # Voice VLAN: none
         # Voice VLAN: 100 (Fallback-Voice)
-        p11 = re.compile(r'^Voice +VLAN: +(?P<vlan>[\d\-]+)'
+        # Voice VLAN: dot1p
+        p11 = re.compile(r'^Voice +VLAN: +(?P<vlan>[\w\-]+)'
                          r'( *\((?P<voice_vlan_name>.+)\))?$')
 
         # Administrative private-vlan host-association: none
@@ -2530,6 +2531,13 @@ class ShowIpInterfaceSchema(MetaParser):
                     Optional('bgp_policy_mapping'): bool,
                     Optional('input_features'): list,
                     Optional('multicast_groups'): list,
+                    Optional('unicast_rpf'): {
+                        Optional('mode'): str,
+                        Optional('acl'): str,
+                        Optional('verification_drops'): int,
+                        Optional('suppressed_verification_drops'): int,
+                        Optional('verification_drop_rate'): int,
+                    },
                 },
             }
 
@@ -3175,6 +3183,41 @@ class ShowIpInterface(ShowIpInterfaceSchema):
                     interface_dict[interface]['ipv4'][address]['ip'] = address
                 continue
 
+            m = re.match(
+                r'^IP verify source reachable-via (?P<mode>\S+), ACL (?P<acl>\S+)$',
+                line, re.IGNORECASE)
+            if m:
+                urpf_counters = interface_dict[interface].setdefault(
+                    'unicast_rpf', {})
+                urpf_counters['mode'] = m.group('mode').lower()
+                urpf_counters['acl'] = m.group('acl')
+                continue
+
+            m = re.match(r'^(?P<count>\d+) verification drops$', line,
+                         re.IGNORECASE)
+            if m:
+                urpf_counters = interface_dict[interface].setdefault(
+                    'unicast_rpf', {})
+                urpf_counters['verification_drops'] = int(m.group('count'))
+                continue
+
+            m = re.match(r'^(?P<count>\d+) suppressed verification drops$',
+                         line, re.IGNORECASE)
+            if m:
+                urpf_counters = interface_dict[interface].setdefault(
+                    'unicast_rpf', {})
+                urpf_counters['suppressed_verification_drops'] = int(
+                    m.group('count'))
+                continue
+
+            m = re.match(r'^(?P<count>\d+) verification drop-rate$', line,
+                         re.IGNORECASE)
+            if m:
+                urpf_counters = interface_dict[interface].setdefault(
+                    'unicast_rpf', {})
+                urpf_counters['verification_drop_rate'] = int(m.group('count'))
+                continue
+
         return interface_dict
 
 
@@ -3228,6 +3271,14 @@ class ShowIpv6InterfaceSchema(MetaParser):
                     Optional('vrf'): str,
                     Optional('addresses_config_method'): str,
                     Optional('joined_group_addresses'): list,
+                    Optional('unicast_rpf'): {
+                        Optional('mode'): str,
+                        Optional('acl'): str,
+                        Optional('verification_drops_process'): int,
+                        Optional('verification_drops_cef'): int,
+                        Optional('suppressed_verification_drops_process'): int,
+                        Optional('suppressed_verification_drops_cef'): int,
+                    },
                 },
             }
 
@@ -3260,7 +3311,6 @@ class ShowIpv6Interface(ShowIpv6InterfaceSchema):
         status_code = {'ten': 'tentative',
                        'dep': 'duplicate',
                        'pre': 'preferre'}
-
         # Vlan211 is up, line protocol is up
         # GigabitEthernet1/0/1 is administratively down, line protocol is down
         p1 = re.compile(r'^(?P<interface>[\w\/\.\-\:]+) +is +(?P<enabled>[\w\s]+), +line +protocol +is +(?P<oper_status>\w+)$')
@@ -3339,7 +3389,12 @@ class ShowIpv6Interface(ShowIpv6InterfaceSchema):
 
         # No global unicast address is configured
         p20 = re.compile(r'^No +global +unicast +address +is +configured$')
-
+        p_urpf_mode = re.compile(
+            r'^IPv6 verify source reachable-via (?P<mode>\S+), ACL (?P<acl>\S+)$',
+            re.IGNORECASE)
+        p_urpf_drops = re.compile(
+            r'^(?P<process>\d+) (?P<kind>suppressed )?verification drop\(s\) '
+            r'\(process\), (?P<cef>\d+) \(CEF\)$', re.IGNORECASE)
         for line in out.splitlines():
             line = line.strip()
 
@@ -3621,6 +3676,22 @@ class ShowIpv6Interface(ShowIpv6InterfaceSchema):
             if m:
                 ipv6_dict = ret_dict[intf].setdefault('ipv6', {})
                 ipv6_dict['enabled'] = False
+                continue
+
+            m = p_urpf_mode.match(line)
+            if m:
+                urpf = ret_dict[intf].setdefault('unicast_rpf', {})
+                urpf['mode'] = m.group('mode').lower()
+                urpf['acl'] = m.group('acl')
+                continue
+
+            m = p_urpf_drops.match(line)
+            if m:
+                urpf = ret_dict[intf].setdefault('unicast_rpf', {})
+                kind = 'suppressed_' if m.group('kind') else ''
+                urpf[f'{kind}verification_drops_process'] = int(
+                    m.group('process'))
+                urpf[f'{kind}verification_drops_cef'] = int(m.group('cef'))
                 continue
 
         return ret_dict

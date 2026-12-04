@@ -1,0 +1,6 @@
+run bash sudo docker images
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           [1m[106m[30mi[0m[0m [96mInfo → [0m[0m [38;5;0m[48;5;14m U [0m In Use
+[39m[1mIMAGE[0m                  [39m[1mID[0m             [39m[1mDISK USAGE[0m   [39m[1mCONTENT SIZE[0m   [39m[1mEXTRA[0m
+[34m[1mcisco_sleep:latest[0m     [39m22eaf3ddac71[0m       [39m8.83MB[0m             [39m0B[0m   [38;5;0m[48;5;14m U [0m  
+[34m[1misovalent/agw:10.0.0[0m   [39mc7ecacccfd7a[0m        [39m309MB[0m             [39m0B[0m   [38;5;0m[48;5;14m U [0m

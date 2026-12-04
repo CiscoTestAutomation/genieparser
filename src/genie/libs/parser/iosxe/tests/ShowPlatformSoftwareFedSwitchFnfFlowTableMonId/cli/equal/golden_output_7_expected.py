@@ -1,0 +1,43 @@
+expected_output = {
+    "monitor_id": "5764607523034234882",
+    "asic": 0,
+    "range": {
+        "start": 0,
+        "end": 100,
+        "start_index": 0,
+        "num_flows": 100,
+    },
+    "flows": {
+        2: {
+            "source": "2001:db8:1811:22::10",
+            "destination": "2001:db8:1811:22::80",
+            "protocol": "TCP",
+            "source_port": 1058,
+            "destination_port": 666,
+            "packet_count": 1659,
+            "byte_count": 236616,
+            "create_time": "07:42:17",
+            "last_hit": "07:42:37",
+            "direction": "IN",
+            "wdavc_aware": "YES",
+        },
+        3: {
+            "source": "2001:db8:1811:22::80",
+            "destination": "2001:db8:1811:22::10",
+            "protocol": "TCP",
+            "source_port": 666,
+            "destination_port": 1058,
+            "packet_count": 1242,
+            "byte_count": 93564,
+            "create_time": "07:42:17",
+            "last_hit": "07:42:37",
+            "direction": "IN",
+            "wdavc_aware": "YES",
+        },
+    },
+    "summary": {
+        "total_flows": 2,
+        "displayed_flows": 2,
+        "stale_flows": 0,
+    },
+}

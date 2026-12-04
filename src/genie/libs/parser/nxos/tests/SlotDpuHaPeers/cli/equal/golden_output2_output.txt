@@ -1,0 +1,128 @@
+Slot 1 dpu 1 dpctl hs ha peers show
+
+=== HA Configuration ===
+
+HA Enabled:              Yes
+Flow Sync Enabled:       Yes
+Keepalive Interval:      5000 ms
+Keepalive Timeout:       5000 ms
+Delete Query Timeout:    600000 ms
+Delete Query Idle:       600000 ms
+Keepalive Up Update:     120 s
+Max Missed Keepalives:   2
+
+=== HA Keepalive Peers ===
+
+Local HA IP: 198.18.0.19
+Local HA Port: 28680
+Keepalive Running: Yes
+
+Peer IP          SrcPort  DstPort  State      Last REQ Sent  Last RSP Rcvd  TX Count   RX Count  
+--------         -------  -------  -------    -------------  -------------  --------   --------  
+198.18.0.20    28680    28680    UP         26             26             26         25        
+
+=== Bulk Sync Status ===
+
+TX State:            DONE
+Bulk Sync Active:    No
+Local Sync Done:     Yes
+Peer Sync Done:      Yes
+
+--- TX Statistics ---
+Starting Sessions:   63
+Sessions Sent:       29
+Batches Sent:        11
+Single Session Repair Sent: 0
+START Msgs Sent:     1
+ACK Msgs Received:   11
+DONE Msgs Sent:      1
+Total Retries:       0
+ACK Failures:        0
+
+TX Skipped Entries:  38
+  Missing:           0
+  Already Synced:    34
+  After Cutoff:      4
+  Populate Failed:   0
+
+Sessions Freed During Sync: 1
+  By Aging (sends del):    0 (before_tx=0, after_tx=0)
+  By Destructor:           0 (before_tx=0, after_tx=0)
+  By Other:                1 (before_tx=1, after_tx=0)
+
+--- RX Statistics ---
+Sessions Received:   34
+Batches Received:    11
+START Msgs Received: 1
+ACK Msgs Sent:       11
+DONE Msgs Received:  1
+Single Session Repair Received: 0
+Delete Query NACK HA Unsynced: 0
+
+RX Skipped Entries:  7
+  Alloc Failed:      0 (flow not created)
+  Flow Exists:       6 (local flow retained)
+  IFlow Failed:      1 (flow not created)
+  RFlow Failed:      0 (flow partially created)
+  Session Failed:    0 (flow created)
+  TCP State Failed:  0 (flow created)
+  HA local policy Denied:     0 (flow not created)
+
+--- Timing ---
+Duration:            431 ms
+
+=== HA Event Send Stats ===
+
+--- Sent ---
+Keepalive Up:        1
+Keepalive Down:      0
+Bulk Sync Done:      1
+Bulk Sync Peer Done: 1
+
+--- Resent ---
+Keepalive Up:        2
+Keepalive Down:      0
+Bulk Sync Done:      1
+Bulk Sync Peer Done: 1
+
+=== Flow Sync Status ===
+
+
+--- TX Statistics ---
+Request:       8
+Response:      2
+Delete:        2
+DeleteReq:     0
+DeleteRsp:     0
+
+--- RX Statistics ---
+Request:       2
+Response:      8
+Delete:        15
+DeleteReq:     0
+DeleteRsp:     0
+DeleteSessionNotFound: 0
+
+--- Error Statistics ---
+ErrorRequestInvalid:          0
+ErrorRequestOuterProto:       0
+ErrorRequestInnerProto:       0
+ErrorRequestDPUProto:         0
+ErrorDeleteFailed:            0
+
+=== Delete Query Windowing ===
+
+Active:              No
+Iterations Complete: 0
+
+--- Batch Statistics ---
+Batches Sent:        0
+Batches Acked:       0
+Batches Timeout:     0
+Batches Retried:     0
+Batches Failed:      0
+
+--- Session Scan Statistics ---
+Sessions Scanned:       0
+Skipped (Not Idle):     0
+Skipped (Read Fail):    0

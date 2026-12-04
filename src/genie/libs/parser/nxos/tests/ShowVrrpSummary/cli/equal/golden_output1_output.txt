@@ -1,0 +1,17 @@
+
+
+VRRP Summary
+------------
+
+Total Number of Groups Configured: 0
+
+        Init : 0        Backup : 0      Master : 0
+
+
+Number of VRRP enabled interfaces : 0
+
+
+Total MTS: Rx: 38, Tx: 1
+
+
+Total Pkts: Rx: 0, Tx: 0

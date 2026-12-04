@@ -37,6 +37,9 @@ class ShowNameif(ShowNameifSchema):
         else:
             out = output
 
+        if not out.strip():
+            return {}
+
         # Interface                Name                     Security
         # GigabitEthernet0/0       outside                    0
         header = ['Interface', 'Name', 'Security']

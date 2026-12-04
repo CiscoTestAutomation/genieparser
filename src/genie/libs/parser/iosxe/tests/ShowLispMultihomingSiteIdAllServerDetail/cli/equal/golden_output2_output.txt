@@ -1,0 +1,35 @@
+iolmsmr11#show lisp multihoming site-id * server detail
+LISP Site Registration Information
+
+Site name: site1
+Allowed configured locators: any
+Allowed EID-prefixes:
+
+  EID-prefix: L2-xTRs-123 instance-id 16777214
+    First registered:     00:01:02
+    Last registered:      00:01:02
+    Routing table tag:    0
+    Origin:               Dynamic, more specific of all-named-services
+    Merge active:         No
+    Proxy reply:          Yes
+    Skip Publication:     No
+    Force Withdraw:       No
+    TTL:                  1d00h
+    State:                complete
+    Extranet IID:         Unspecified
+    Registration errors:
+      Authentication failures:   0
+      Allowed locators mismatch: 0
+    ETR 100.11.11.11:39252
+      last registered 00:01:02, proxy-reply, map-notify
+      TTL 1d00h, no merge, hash-function sha1
+      state complete, no security-capability
+      nonce 0x2902BC79-0xF7C62CC5
+      xTR-ID 0x54119694-0x42ECB454-0x6AA4AB9C-0xF07FBFAF
+      site-ID unspecified
+      L2 Multihoming Site ID 600
+      Domain-ID 1
+      Multihoming-ID unspecified
+      sourced by reliable transport
+      Locator       Local  State      Pri/Wgt  Scope       RDP
+      100.11.11.11  yes    up          10/50   IPv4 none   [-]

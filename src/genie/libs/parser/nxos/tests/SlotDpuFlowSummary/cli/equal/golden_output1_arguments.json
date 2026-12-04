@@ -1,0 +1,5 @@
+{
+  "slot": 1,
+  "dpu": 1,
+  "command": "slot 1 dpu 1 quoted \"dpctl show flow --summary\""
+}

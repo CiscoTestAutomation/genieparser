@@ -86,6 +86,9 @@ class ShowDeviceSensor(ShowDeviceSensorSchema):
         else:
             output = output
 
+        if not output.strip():
+            return {}
+
         # initial variables
         ret_dict = {'device': {}}
 

@@ -26,11 +26,14 @@ NXOS parsers for the following show commands:
     * 'show bgp <address_family>  labels vrf <WORD> | xml'
     * 'show bgp <address_family>  labels'
     * 'show bgp <address_family>  labels | xml'
+    * 'show ip bgp <route>'
     * 'show bgp l2vpn evpn summary'
     * 'show bgp l2vpn evpn route-type <route-type>'
     * 'show bgp l2vpn evpn route-type <route-type> vrf <vrf>'
     * 'show bgp l2vpn evpn <WORD> | be "best path, in rib" n <WORD>'
+    * 'show bgp ipv6 unicast <prefix>'
     * 'show bgp ipv4 unicast <prefix>'
+    * 'show bgp ipv4 unicast path-attribute unknown'
 
 """
 
@@ -50,6 +53,296 @@ from genie.libs.parser.nxos.show_bgp_vrf import *
 
 # import parser utils
 from genie.libs.parser.utils.common import Common
+
+
+# =====================================
+# Schema for 'show ip bgp <route>'
+# =====================================
+class ShowIpBgpSchema(MetaParser):
+    """Schema for show ip bgp <route>"""
+
+    schema = {
+        'instance': {
+            Any(): {
+                'vrf': {
+                    Any(): {
+                        'address_family': {
+                            Any(): {
+                                'prefix': {
+                                    Any(): {
+                                        'prefix': str,
+                                        'prefixversion': int,
+                                        'totalpaths': int,
+                                        'bestpathnr': int,
+                                        Optional('flag_code'): str,
+                                        Optional('flags'): str,
+                                        'path': {
+                                            Any(): {
+                                                'pathnr': int,
+                                                'pathtype': str,
+                                                'pathvalid': bool,
+                                                'pathbest': bool,
+                                                Optional('not_best_reason'): str,
+                                                Optional('backup_path'): bool,
+                                                Optional('advertised_path_id'): int,
+                                                Optional('as_path'): str,
+                                                Optional('internal_external'): str,
+                                                Optional('locally_originated'): bool,
+                                                'ipnexthop': str,
+                                                'nexthopmetric': int,
+                                                'neighbor': str,
+                                                'neighborid': str,
+                                                'origin': str,
+                                                Optional('med'): Or(int, str),
+                                                'localpref': int,
+                                                'weight': int,
+                                                Optional('advertisedto'): ListOf(str),
+                                            },
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                    },
+                },
+            },
+        },
+    }
+
+
+# ===================================
+# Parser for 'show ip bgp <route>'
+# ===================================
+class ShowIpBgp(ShowIpBgpSchema):
+    """Parser for show ip bgp <route>"""
+
+    cli_command = 'show ip bgp {route}'
+
+    def cli(self, command, output=None):
+        if output is None:
+            output = self.device.execute(command)
+
+        ret_dict = {}
+        instance = 'default'
+        vrf = None
+        af_name = None
+        prefix_dict = None
+        path_dict = None
+        path_index = 0
+        pending_advertised_path_id = None
+        path_by_advertised_id = {}
+        advertising_path_id = None
+
+        # BGP routing table information for VRF default, address family IPv4 Unicast BGP routing table entry
+        p1 = re.compile(r'^BGP +routing +table +information +for +VRF +(?P<vrf>[^,]+), +address +family +(?P<af>[A-Za-z0-9 ]+?)(?: +BGP +routing +table +entry)?$')
+
+        # BGP routing table entry for 99.0.0.0/24, version 4
+        p2 = re.compile(r'^BGP +routing +table +entry +for +(?P<prefix>\S+), +version +(?P<prefixversion>\d+)$')
+
+        # for 99.0.0.0/24, version 4
+        p2_1 = re.compile(r'^for +(?P<prefix>\S+), +version +(?P<prefixversion>\d+)$')
+
+        # Paths: (2 available, best #2)
+        p3 = re.compile(r'^Paths: +\((?P<totalpaths>\d+) +available, +best +#(?P<bestpathnr>\d+)\)$')
+
+        # Flags: (0x00001a) on xmit-list, is in urib, is best urib route
+        p4 = re.compile(r'^Flags: +\((?P<flag_code>0x[0-9A-Fa-f]+)\) +(?P<flags>.+?)$')
+
+        # Advertised path-id 1
+        p5 = re.compile(r'^Advertised +path-id +(?P<path_id>\d+)$')
+
+        # Path type: internal, path is valid, not best reason: Internal path, backup path AS-Path: 200 , path
+        # Path type: external, path is valid, is best path AS-Path: 200 , path sourced external to AS
+        p6 = re.compile(r'^Path +type: +(?P<path_type>[^,]+), +(?P<path_attrs>.+?) +AS-Path: +(?P<as_path>[^,]+?) *, +path(?: +sourced +(?P<internal_external>\S+) +to +AS)?$')
+
+        # Path type: local, path is valid, is best path
+        p6_1 = re.compile(r'^Path +type: +(?P<path_type>[^,]+), +(?P<path_attrs>.+?)$')
+
+        # AS-Path: NONE, path locally originated
+        # AS-Path: 200 , path sourced external to AS
+        p7 = re.compile(r'^AS-Path: +(?P<as_path>[^,]+?)(?: *, +path +(?:(?P<locally_originated>locally +originated)|sourced +(?P<internal_external>\S+) +to +AS))?$')
+
+        # sourced external to AS
+        p8 = re.compile(r'^sourced +(?P<internal_external>\S+) +to +AS$')
+
+        # 2.2.2.6 (metric 0) from 2.2.2.6 (2.2.2.6)
+        p9 = re.compile(r'^(?P<ipnexthop>\S+) +\(metric +(?P<nexthopmetric>\d+)\) +from +(?P<neighbor>\S+) +\((?P<neighborid>[^)]+)\)$')
+
+        # Origin IGP, MED not set, localpref 100, weight 0
+        p10 = re.compile(r'^Origin +(?P<origin>\S+), +MED +(?P<med>not +set|\d+), +localpref +(?P<localpref>\d+), +weight +(?P<weight>\d+)$')
+
+        # Path-id 1 advertised to peers: 2.2.2.6
+        p11 = re.compile(r'^Path-id +(?P<path_id>\d+) +advertised +to +peers: *(?P<advertisedto>[0-9A-Fa-f:\. ]*)$')
+
+        # 2.2.2.6
+        p12 = re.compile(r'^(?P<advertisedto>(?:[0-9A-Fa-f:\.]+ +)*[0-9A-Fa-f:\.]+)$')
+
+        for line in output.splitlines():
+            line = line.strip()
+            if not line:
+                continue
+
+            # BGP routing table information for VRF default, address family IPv4 Unicast BGP routing table entry
+            m = p1.match(line)
+            if m:
+                groups = m.groupdict()
+                vrf = groups['vrf']
+                af_name = groups['af'].lower()
+                continue
+
+            # BGP routing table entry for 99.0.0.0/24, version 4
+            m = p2.match(line)
+            if not m:
+                # for 99.0.0.0/24, version 4
+                m = p2_1.match(line)
+            if m and vrf and af_name:
+                groups = m.groupdict()
+                prefix = groups['prefix']
+                vrf_dict = ret_dict.setdefault('instance', {}) \
+                    .setdefault(instance, {}) \
+                    .setdefault('vrf', {}) \
+                    .setdefault(vrf, {})
+                af_dict = vrf_dict.setdefault('address_family', {}) \
+                    .setdefault(af_name, {})
+                prefix_dict = af_dict.setdefault('prefix', {}) \
+                    .setdefault(prefix, {})
+                prefix_dict.update({
+                    'prefix': prefix,
+                    'prefixversion': int(groups['prefixversion']),
+                })
+                path_index = 0
+                path_by_advertised_id = {}
+                advertising_path_id = None
+                continue
+
+            # Paths: (2 available, best #2)
+            m = p3.match(line)
+            if m and prefix_dict is not None:
+                groups = m.groupdict()
+                prefix_dict.update({
+                    'totalpaths': int(groups['totalpaths']),
+                    'bestpathnr': int(groups['bestpathnr']),
+                })
+                continue
+
+            # Flags: (0x00001a) on xmit-list, is in urib, is best urib route
+            m = p4.match(line)
+            if m and prefix_dict is not None:
+                groups = m.groupdict()
+                prefix_dict.update({
+                    'flag_code': groups['flag_code'],
+                    'flags': groups['flags'],
+                })
+                continue
+
+            # Advertised path-id 1
+            m = p5.match(line)
+            if m:
+                pending_advertised_path_id = int(m.groupdict()['path_id'])
+                continue
+
+            # Path type: internal, path is valid, not best reason: Internal path, backup path AS-Path: 200 , path
+            # Path type: external, path is valid, is best path AS-Path: 200 , path sourced external to AS
+            m = p6.match(line)
+            if not m:
+                # Path type: local, path is valid, is best path
+                m = p6_1.match(line)
+            if m and prefix_dict is not None:
+                path_index += 1
+                groups = m.groupdict()
+                path_attrs = groups['path_attrs']
+                path_dict = prefix_dict.setdefault('path', {}) \
+                    .setdefault(path_index, {})
+                path_dict.update({
+                    'pathnr': path_index - 1,
+                    'pathtype': groups['path_type'],
+                    'pathvalid': 'path is valid' in path_attrs,
+                    'pathbest': 'is best path' in path_attrs,
+                })
+                if 'not best reason:' in path_attrs:
+                    reason = path_attrs.split('not best reason:', 1)[1]
+                    reason = reason.split(', backup path', 1)[0].strip()
+                    path_dict['not_best_reason'] = reason
+                if 'backup path' in path_attrs:
+                    path_dict['backup_path'] = True
+                if groups.get('as_path'):
+                    path_dict['as_path'] = groups['as_path'].strip().lower()
+                if groups.get('internal_external'):
+                    path_dict['internal_external'] = groups['internal_external']
+                if pending_advertised_path_id is not None:
+                    path_dict['advertised_path_id'] = pending_advertised_path_id
+                    path_by_advertised_id[pending_advertised_path_id] = path_dict
+                    pending_advertised_path_id = None
+                continue
+
+            # AS-Path: NONE, path locally originated
+            # AS-Path: 200 , path sourced external to AS
+            m = p7.match(line)
+            if m and path_dict is not None:
+                groups = m.groupdict()
+                path_dict['as_path'] = groups['as_path'].strip().lower()
+                if groups['locally_originated']:
+                    path_dict['locally_originated'] = True
+                if groups['internal_external']:
+                    path_dict['internal_external'] = groups['internal_external']
+                continue
+
+            # sourced external to AS
+            m = p8.match(line)
+            if m and path_dict is not None:
+                path_dict['internal_external'] = m.groupdict()['internal_external']
+                continue
+
+            # 2.2.2.6 (metric 0) from 2.2.2.6 (2.2.2.6)
+            m = p9.match(line)
+            if m and path_dict is not None:
+                groups = m.groupdict()
+                path_dict.update({
+                    'ipnexthop': groups['ipnexthop'],
+                    'nexthopmetric': int(groups['nexthopmetric']),
+                    'neighbor': groups['neighbor'],
+                    'neighborid': groups['neighborid'],
+                })
+                continue
+
+            # Origin IGP, MED not set, localpref 100, weight 0
+            m = p10.match(line)
+            if m and path_dict is not None:
+                groups = m.groupdict()
+                med = groups['med']
+                if med.isdigit():
+                    med = int(med)
+                path_dict.update({
+                    'origin': groups['origin'].lower(),
+                    'med': med,
+                    'localpref': int(groups['localpref']),
+                    'weight': int(groups['weight']),
+                })
+                continue
+
+            # Path-id 1 advertised to peers: 2.2.2.6
+            m = p11.match(line)
+            if m:
+                groups = m.groupdict()
+                advertising_path_id = int(groups['path_id'])
+                advertised_path_dict = path_by_advertised_id.get(
+                    advertising_path_id, path_dict)
+                if groups['advertisedto'] and advertised_path_dict is not None:
+                    advertised_path_dict.setdefault('advertisedto', []) \
+                        .extend(groups['advertisedto'].split())
+                continue
+
+            # 2.2.2.6
+            m = p12.match(line)
+            if m and advertising_path_id is not None:
+                advertised_path_dict = path_by_advertised_id.get(
+                    advertising_path_id, path_dict)
+                if advertised_path_dict is not None:
+                    advertised_path_dict.setdefault('advertisedto', []) \
+                        .extend(m.groupdict()['advertisedto'].split())
+                continue
+
+        return ret_dict
 
 
 # =====================================
@@ -4979,6 +5272,7 @@ class ShowBgpPolicyStatisticsNeighbor(ShowBgpPolicyStatisticsParser):
 
         return super().cli(cmd=cmd,output=output)
 
+
     def xml(self, address_family, neighbor, vrf=''):
         if vrf:
             cmd = self.xml_command[0].format(vrf=vrf, address_family=address_family, neighbor=neighbor)
@@ -8056,6 +8350,337 @@ class ShowBgpIpMvpnSaadDetail(ShowBgpIpMvpnSaadDetailSchema):
 
         return result_dict
 
+class ShowBgpIpv6UnicastPrefixSchema(MetaParser):
+    """Schema for:
+        show bgp ipv6 unicast {prefix}
+        show bgp ipv6 unicast 2001:DB8:1::1/64
+    """
+
+    schema = {
+        'instance': {
+            Any(): {
+                'vrf': {
+                    Any(): {
+                        'address_family': {
+                            Any(): {
+                                'prefix': {
+                                    Any(): {
+                                        'prefix': str,
+                                        'prefixversion': int,
+                                        'totalpaths': int,
+                                        'bestpathnr': int,
+                                        Optional('flag_code'): str,
+                                        Optional('on_xmitlist'): bool,
+                                        Optional('in_u6rib'): bool,
+                                        Optional('best_u6rib_route'): bool,
+                                        Optional('in_hw'): bool,
+                                        'path': {
+                                            Any(): {
+                                                'pathnr': int,
+                                                Optional('advertised_path_id'): int,
+                                                'pathtype': str,
+                                                'pathvalid': bool,
+                                                'pathbest': bool,
+                                                Optional('in_rib'): bool,
+                                                Optional('imported_from'): str,
+                                                Optional('imported_from_vrf'): str,
+                                                Optional('as_path'): str,
+                                                Optional('as_path_source'): str,
+                                                'ipnexthop': str,
+                                                'nexthopmetric': int,
+                                                'neighbor': str,
+                                                'neighborid': str,
+                                                'origin': str,
+                                                Optional('med'): Or(int, str),
+                                                'localpref': int,
+                                                'weight': int,
+                                                Optional('inlabel'): int,
+                                                Optional('extcommunity'): ListOf(str),
+                                                Optional('originatorid'): str,
+                                                Optional('clusterlist'): ListOf(str),
+                                                Optional('advertisedto'): ListOf(str),
+                                                Optional('not_advertised'): bool,
+                                            }
+                                        },
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+
+# ===================================================
+#  Parser for show bgp ipv6 unicast <prefix>
+# ===================================================
+class ShowBgpIpv6UnicastPrefix(ShowBgpIpv6UnicastPrefixSchema):
+    """Parser for:
+        show bgp ipv6 unicast {prefix}
+        show bgp ipv6 unicast 2001:DB8:1::1/64
+    """
+
+    cli_command = 'show bgp ipv6 unicast {prefix}'
+
+    def cli(self, prefix, output=None):
+        if output is None:
+            command = self.cli_command.format(prefix=prefix)
+            output = self.device.execute(command)
+
+        ret_dict = {}
+        af_dict = None
+        prefix_dict = None
+        path_dict = None
+        section = None
+        index = 0
+        current_path_id = None
+        path_by_id = {}
+        advertised_path_dict = None
+
+        # BGP routing table information for VRF default, address family IPv6 Unicast
+        p1 = re.compile(r'^BGP +routing +table +information +for +VRF +(?P<vrf>\S+), +address +family +(?P<address_family>[A-Za-z0-9 ]+)$')
+
+        # BGP routing table entry for 2001:DB8:1::1/64, version 13
+        p2 = re.compile(r'^BGP +routing +table +entry +for +(?P<prefix>\S+), +version +(?P<prefixversion>\d+)$')
+
+        # Paths: (1 available, best #1)
+        p3 = re.compile(r'^Paths: +\((?P<totalpaths>\d+) +available, +best +#(?P<bestpathnr>\d+)\)$')
+
+        # Flags: (0x08041a) on xmit-list, is in u6rib, is best u6rib route, is in HW
+        p4 = re.compile(r'^Flags: +\((?P<flag_code>0x[0-9A-Fa-f]+)\) +(?P<flags>[^\r\n]+)$')
+
+        # Advertised path-id 1
+        p5 = re.compile(r'^Advertised +path-id +(?P<path_id>\d+)$')
+
+        # Path type: internal, path is valid, is best path
+        p6 = re.compile(r'^Path +type: +(?P<path_type>[^,]+), +(?P<path_attrs>[^\r\n]+)$')
+
+        # Imported from 192.168.3.3:3:2001:DB8:1::1/64 (VRF vni100)
+        p7 = re.compile(r'^Imported +from +(?P<imported_from>\S+)(?: +\(VRF +(?P<imported_from_vrf>[^\)]+)\))?$')
+
+        # AS-Path: 150 , path sourced external to AS
+        p8 = re.compile(r'^AS-Path: +(?P<as_path>[^,]+?)(?: *, +path +sourced +(?P<as_path_source>\S+) +to +AS)?$')
+
+        # ::ffff:192.168.1.0 (metric 81) from 192.168.101.101 (192.168.101.101)
+        p9 = re.compile(r'^(?P<ipnexthop>\S+) +\(metric +(?P<nexthopmetric>\d+)\) +from +(?P<neighbor>\S+) +\((?P<neighborid>[^\)]+)\)$')
+
+        # Origin incomplete, MED 0, localpref 100, weight 0
+        p10 = re.compile(r'^Origin +(?P<origin>\S+), +MED +(?P<med>\S+), +localpref +(?P<localpref>\d+), +weight +(?P<weight>\d+)$')
+
+        # Received label 100
+        p11 = re.compile(r'^Received +label +(?P<inlabel>\d+)$')
+
+        # Extcommunity:
+        p12 = re.compile(r'^Extcommunity:$')
+
+        # RT:100:100
+        # ENCAP:8
+        # Router MAC:5254.004e.a437
+        p13 = re.compile(r'^(?P<extcommunity>(?:RT|ENCAP|Router +MAC):[^\r\n]+)$')
+
+        # Originator: 192.168.1.0 Cluster list: 192.168.101.101
+        p14 = re.compile(r'^Originator: +(?P<originatorid>\S+) +Cluster +list: +(?P<clusterlist>[^\r\n]+)$')
+
+        # Path-id 1 advertised to peers:
+        p15 = re.compile(r'^Path-id +(?P<path_id>\d+) +advertised +to +peers:$')
+
+        # 30::2
+        p16 = re.compile(r'^(?P<advertisedto>\S+(?: +\S+)*)$')
+
+        # Path-id 1 not advertised to any peer
+        p17 = re.compile(r'^Path-id +(?P<path_id>\d+) +not +advertised +to +any +peer$')
+
+        for line in output.splitlines():
+            line = line.strip()
+            if not line:
+                continue
+
+            # BGP routing table information for VRF default, address family IPv6 Unicast
+            m = p1.match(line)
+            if m:
+                groups = m.groupdict()
+                vrf = groups['vrf']
+                address_family = groups['address_family'].lower()
+                vrf_dict = ret_dict.setdefault('instance', {}).\
+                    setdefault('default', {}).setdefault('vrf', {}).\
+                    setdefault(vrf, {})
+                af_dict = vrf_dict.setdefault('address_family', {}).\
+                    setdefault(address_family, {})
+                continue
+
+            # BGP routing table entry for 2001:DB8:1::1/64, version 13
+            m = p2.match(line)
+            if m and af_dict is not None:
+                groups = m.groupdict()
+                prefix = groups['prefix']
+                prefix_dict = af_dict.setdefault('prefix', {}).\
+                    setdefault(prefix, {})
+                prefix_dict.update({
+                    'prefix': prefix,
+                    'prefixversion': int(groups['prefixversion']),
+                })
+                index = 0
+                path_by_id = {}
+                advertised_path_dict = None
+                continue
+
+            # Paths: (1 available, best #1)
+            m = p3.match(line)
+            if m and prefix_dict is not None:
+                groups = m.groupdict()
+                prefix_dict.update({
+                    'totalpaths': int(groups['totalpaths']),
+                    'bestpathnr': int(groups['bestpathnr']),
+                })
+                continue
+
+            # Flags: (0x08041a) on xmit-list, is in u6rib, is best u6rib route, is in HW
+            m = p4.match(line)
+            if m and prefix_dict is not None:
+                groups = m.groupdict()
+                flags = groups['flags']
+                prefix_dict['flag_code'] = groups['flag_code']
+                if 'on xmit-list' in flags:
+                    prefix_dict['on_xmitlist'] = True
+                if 'is in u6rib' in flags:
+                    prefix_dict['in_u6rib'] = True
+                if 'is best u6rib route' in flags:
+                    prefix_dict['best_u6rib_route'] = True
+                if 'is in HW' in flags:
+                    prefix_dict['in_hw'] = True
+                continue
+
+            # Advertised path-id 1
+            m = p5.match(line)
+            if m:
+                current_path_id = int(m.groupdict()['path_id'])
+                continue
+
+            # Path type: internal, path is valid, is best path
+            m = p6.match(line)
+            if m and prefix_dict is not None:
+                groups = m.groupdict()
+                index += 1
+                path_attrs = groups['path_attrs']
+                path_dict = prefix_dict.setdefault('path', {}).setdefault(index, {})
+                path_dict.update({
+                    'pathnr': index - 1,
+                    'pathtype': groups['path_type'],
+                    'pathvalid': 'path is valid' in path_attrs,
+                    'pathbest': 'is best path' in path_attrs,
+                })
+                if current_path_id is not None:
+                    path_dict['advertised_path_id'] = current_path_id
+                    path_by_id[current_path_id] = path_dict
+                    current_path_id = None
+                if 'in rib' in path_attrs:
+                    path_dict['in_rib'] = True
+                section = None
+                continue
+
+            # Imported from 192.168.3.3:3:2001:DB8:1::1/64 (VRF vni100)
+            m = p7.match(line)
+            if m and path_dict is not None:
+                groups = m.groupdict()
+                path_dict['imported_from'] = groups['imported_from']
+                if groups['imported_from_vrf']:
+                    path_dict['imported_from_vrf'] = groups['imported_from_vrf']
+                continue
+
+            # AS-Path: 150 , path sourced external to AS
+            m = p8.match(line)
+            if m and path_dict is not None:
+                groups = m.groupdict()
+                path_dict['as_path'] = groups['as_path'].strip()
+                if groups['as_path_source']:
+                    path_dict['as_path_source'] = groups['as_path_source']
+                continue
+
+            # ::ffff:192.168.1.0 (metric 81) from 192.168.101.101 (192.168.101.101)
+            m = p9.match(line)
+            if m and path_dict is not None:
+                groups = m.groupdict()
+                path_dict.update({
+                    'ipnexthop': groups['ipnexthop'],
+                    'nexthopmetric': int(groups['nexthopmetric']),
+                    'neighbor': groups['neighbor'],
+                    'neighborid': groups['neighborid'],
+                })
+                continue
+
+            # Origin incomplete, MED 0, localpref 100, weight 0
+            m = p10.match(line)
+            if m and path_dict is not None:
+                groups = m.groupdict()
+                med = int(groups['med']) if groups['med'].isdigit() else \
+                    groups['med']
+                path_dict.update({
+                    'origin': groups['origin'].lower(),
+                    'med': med,
+                    'localpref': int(groups['localpref']),
+                    'weight': int(groups['weight']),
+                })
+                continue
+
+            # Received label 100
+            m = p11.match(line)
+            if m and path_dict is not None:
+                path_dict['inlabel'] = int(m.groupdict()['inlabel'])
+                continue
+
+            # Extcommunity:
+            m = p12.match(line)
+            if m and path_dict is not None:
+                section = 'extcommunity'
+                continue
+
+            # RT:100:100
+            # ENCAP:8
+            # Router MAC:5254.004e.a437
+            m = p13.match(line)
+            if m and path_dict is not None and section == 'extcommunity':
+                path_dict.setdefault('extcommunity', []).\
+                    append(m.groupdict()['extcommunity'])
+                continue
+
+            # Originator: 192.168.1.0 Cluster list: 192.168.101.101
+            m = p14.match(line)
+            if m and path_dict is not None:
+                groups = m.groupdict()
+                path_dict['originatorid'] = groups['originatorid']
+                path_dict['clusterlist'] = groups['clusterlist'].split()
+                section = None
+                continue
+
+            # Path-id 1 advertised to peers:
+            m = p15.match(line)
+            if m and prefix_dict is not None:
+                path_id = int(m.groupdict()['path_id'])
+                advertised_path_dict = path_by_id.get(path_id)
+                section = 'advertisedto'
+                continue
+
+            # Path-id 1 not advertised to any peer
+            m = p17.match(line)
+            if m and prefix_dict is not None:
+                path_id = int(m.groupdict()['path_id'])
+                advertised_path_dict = path_by_id.get(path_id)
+                if advertised_path_dict is not None:
+                    advertised_path_dict['not_advertised'] = True
+                section = None
+                continue
+
+            # 30::2
+            m = p16.match(line)
+            if (m and advertised_path_dict is not None and
+                    section == 'advertisedto'):
+                peers = m.groupdict()['advertisedto'].split()
+                advertised_path_dict.setdefault('advertisedto', []).extend(peers)
+                continue
+
+        return ret_dict
 
 class ShowBgpIpv4UnicastPrefixSchema(MetaParser):
     """Schema for:
@@ -8413,3 +9038,65 @@ class ShowBgpIpMvpn(ShowBgpIpMvpnRouteType):
             cmd = ""
 
         return super().cli(cmd=cmd,output=output)
+
+
+# ======================================================================
+# Parser for 'show bgp ipv4 unicast path-attribute unknown'
+# ======================================================================
+class ShowBgpIpv4UnicastPathAttributeUnknownSchema(MetaParser):
+    """Schema for show bgp ipv4 unicast path-attribute unknown"""
+
+    schema = {
+        'network': {
+            Any(): {
+                'next_hop': str,
+            },
+        },
+    }
+
+
+class ShowBgpIpv4UnicastPathAttributeUnknown(
+        ShowBgpIpv4UnicastPathAttributeUnknownSchema):
+    """Parser for:
+        show bgp ipv4 unicast path-attribute unknown
+    """
+
+    cli_command = 'show bgp ipv4 unicast path-attribute unknown'
+
+    def cli(self, command, output=None):
+        if output is None:
+            output = self.device.execute(command)
+
+        ret_dict = {}
+
+        # Network            Next Hop
+        p1 = re.compile(r'^Network +Next +Hop$')
+
+        # 2.2.2.2/32         20.1.1.1
+        p2 = re.compile(
+            r'^(?P<network>(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)'
+            r'(?:\.(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}'
+            r'/(?:3[0-2]|[12]?\d)) +(?P<next_hop>'
+            r'(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)'
+            r'(?:\.(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3})$')
+
+        for line in output.splitlines():
+            line = line.strip()
+            if not line:
+                continue
+
+            # Network            Next Hop
+            m = p1.match(line)
+            if m:
+                continue
+
+            # 2.2.2.2/32         20.1.1.1
+            m = p2.match(line)
+            if m:
+                groups = m.groupdict()
+                network_dict = ret_dict.setdefault('network', {}) \
+                    .setdefault(groups['network'], {})
+                network_dict.update({'next_hop': groups['next_hop']})
+                continue
+
+        return ret_dict

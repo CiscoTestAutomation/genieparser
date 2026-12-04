@@ -605,6 +605,21 @@ class ShowCefInterfaceInternalSchema(MetaParser):
                     }
                 },
                 Optional('ip_unicast_rpf_check'): bool,
+                Optional('unicast_rpf'): {
+                    Optional('ipv4'): {
+                        'via': str,
+                        'acl': str,
+                        'drop': int,
+                        'sdrop': int,
+                        Optional('table'): str,
+                    },
+                    Optional('ipv6'): {
+                        'via': str,
+                        'acl': str,
+                        'drop': int,
+                        'sdrop': int,
+                    },
+                },
             }
         }
     }
@@ -684,6 +699,21 @@ class ShowCefInterfaceInternal(ShowCefInterfaceInternalSchema):
 
         # IP unicast RPF check is enabled
         p22 = re.compile(r'^IP unicast RPF check is enabled$')
+
+        # ip verify: via=rx, acl=20, drop=10, sdrop=20, table IPv4:Default
+        p23 = re.compile(
+            r'^ip verify:\s+via=(?P<via>\S+?)'
+            r'(?:\s+\(allow default\))?,?\s+acl=(?P<acl>\S+?),?\s+'
+            r'drop=(?P<drop>\d+),?\s+sdrop=(?P<sdrop>\d+)'
+            r'(?:,?\s+allow self-ping)?'
+            r'(?:,?\s+table\s+(?P<table>\S+))?$')
+
+        # IPv6 unicast RPF: via=rx acl=v6acl, drop=10, sdrop=20
+        p24 = re.compile(
+            r'^IPv6 unicast RPF:\s+via=(?P<via>\S+)'
+            r'(?:\s+\(allow default\))?\s+'
+            r'acl=(?P<acl>\S+?),?\s+drop=(?P<drop>\d+),?\s+'
+            r'sdrop=(?P<sdrop>\d+)$')
 
         ret_dict = dict()
         subblock_flag = False
@@ -835,6 +865,31 @@ class ShowCefInterfaceInternal(ShowCefInterfaceInternalSchema):
             m = p22.match(line)
             if m:
                 int_dict.update({'ip_unicast_rpf_check': True})
+                continue
+
+            m = p23.match(line)
+            if m:
+                stats = m.groupdict()
+                ipv4 = {
+                    'via': stats['via'].rstrip(','),
+                    'acl': stats['acl'].rstrip(','),
+                    'drop': int(stats['drop']),
+                    'sdrop': int(stats['sdrop']),
+                }
+                if stats['table']:
+                    ipv4['table'] = stats['table']
+                int_dict.setdefault('unicast_rpf', {})['ipv4'] = ipv4
+                continue
+
+            m = p24.match(line)
+            if m:
+                stats = m.groupdict()
+                int_dict.setdefault('unicast_rpf', {})['ipv6'] = {
+                    'via': stats['via'],
+                    'acl': stats['acl'].rstrip(','),
+                    'drop': int(stats['drop']),
+                    'sdrop': int(stats['sdrop']),
+                }
                 continue
 
         return ret_dict

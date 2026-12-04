@@ -1,0 +1,39 @@
+IP Multicast Routing Table for VRF "default"
+
+(*, 225.1.1.1/32), uptime: 11:39:19, static ip pim
+  Incoming interface: Ethernet1/18, RPF nbr: 10.1.8.1
+  Outgoing interface list: (count: 1)
+    Ethernet1/28, uptime: 11:39:19, static
+
+
+(*, 232.0.0.0/8), uptime: 1w0d, pim ip
+  Incoming interface: Null, RPF nbr: 0.0.0.0
+  Outgoing interface list: (count: 0)
+
+
+
+IP Multicast Routing Table for VRF "BLUE"
+
+(*, 225.1.1.1/32), uptime: 11:02:34, static ip pim
+  Incoming interface: loopback11, RPF nbr: 11.11.11.11
+  Outgoing interface list: (count: 1)
+    Ethernet1/40, uptime: 11:02:34, static
+
+
+(*, 232.0.0.0/8), uptime: 11:02:43, pim ip
+  Incoming interface: Null, RPF nbr: 0.0.0.0
+  Outgoing interface list: (count: 0)
+
+
+
+IP Multicast Routing Table for VRF "RED"
+
+(*, 225.1.1.1/32), uptime: 11:02:30, static ip pim
+  Incoming interface: loopback22, RPF nbr: 22.22.22.22
+  Outgoing interface list: (count: 1)
+    Ethernet1/41, uptime: 11:02:30, static
+
+
+(*, 232.0.0.0/8), uptime: 11:02:37, pim ip
+  Incoming interface: Null, RPF nbr: 0.0.0.0
+  Outgoing interface list: (count: 0)

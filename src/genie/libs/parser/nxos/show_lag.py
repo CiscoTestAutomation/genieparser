@@ -419,14 +419,15 @@ class ShowPortChannelDatabase(ShowPortChannelDatabaseSchema):
         parsed_dict = {}
         intf_dict = {}
         # port-channel1
-        p1 = re.compile(r'^port-channel\d+$')
+        # Service-Port-Channel512
+        p1 = re.compile(r'^(?:port-channel|[Ss]ervice-[Pp]ort-[Cc]hannel|SPo)\d+$')
         # Last membership update is successful
         p2 = re.compile(r'^Last +membership +update +is +(?P<last_update_status>\w+)$')
         # 2 ports in total, 2 ports up
         p3 = re.compile(
             r'^(?P<total_ports>\d+) +ports +in +total, +(?P<up_ports>\d+) +ports +up$')
         # First operational port is Ethernet1/1
-        p4 = re.compile(r'^First +operational +port +is +(?P<first_oper_port>[\w/]+)$')
+        p4 = re.compile(r'^First +operational +port +is +(?P<first_oper_port>[\w/-]+)$')
         # Age of the port-channel is 0d:02h:31m:22s
         p5 = re.compile(
             r'^Age +of +the +port-channel +is +(?P<port_channel_age>[0-9:smhd]+)$')
@@ -434,20 +435,20 @@ class ShowPortChannelDatabase(ShowPortChannelDatabaseSchema):
         p6 = re.compile(
             r'^Time +since +last +bundle +is +(?P<time_last_bundle>[0-9:smhd]+)$')
         # Last bundled member is Ethernet1/2
-        p7 = re.compile(r'^Last +bundled +member +is +(?P<last_bundled_member>[\w/]+)$')
+        p7 = re.compile(r'^Last +bundled +member +is +(?P<last_bundled_member>[\w/-]+)$')
         # Time since last unbundle is 0d:00h:14m:05s
         p8 = re.compile(
             r'^Time +since +last +unbundle +is +(?P<time_last_unbundle>[0-9:smhd]+)$')
         # Last unbundled member is Ethernet1/5
         p9 = re.compile(
-            r'^Last +unbundled +member +is +(?P<last_unbundled_member>[\w/]+)$')
+            r'^Last +unbundled +member +is +(?P<last_unbundled_member>[\w/-]+)$')
         #     Ports:   Ethernet1/3     [passive] [up]
         #              Ethernet1/4     [passive] [up] *
         #              Ethernet1/5     [passive] [hot-standy]
         #     Ports:   Ethernet1/25    [on] [up]
         #              Ethernet1/26    [on] [up] *
         p10 = re.compile(
-            r'^(Ports:)?\s*(?P<interface>[\w/]+)\s+\[(?P<activity>(passive|active|on|off)) *\] '
+            r'^(Ports:)?\s*(?P<interface>[\w/-]+)\s+\[(?P<activity>(passive|active|on|off)) *\] '
             r'+\['
             r'(?P<status>[\w-]+)\](?P<fop>\s+\*)*$')
 

@@ -1,0 +1,116 @@
+
+!Command: show running-config security all
+!Running configuration last done at: Wed Sep 16 10:56:04 2026
+!Time: Wed Sep 16 12:00:01 2026
+
+version 10.7(1) Bios:version 05.54
+feature ssh
+feature nxapi
+feature bash-shell
+feature scp-server
+
+password strength-check
+service password-recovery
+username test_admin password 5 $5$syntheticadmin$0000000000000000000000000000000000000000000  role network-admin
+username test_admin shelltype vsh
+username test_md5_aes password 5 $5$syntheticmd5$1111111111111111111111111111111111111111111  role network-admin
+username test_md5_aes shelltype vsh
+username test_md5_aes passphrase  lifetime 99999 warntime 14 gracetime 3
+username test_sha512_des password 5 $5$syntheticsha512$2222222222222222222222222222222222222222222  role network-admin
+username test_sha512_des shelltype vsh
+username test_sha512_des passphrase  lifetime 99999 warntime 14 gracetime 3
+ssh key rsa 1024
+no ssh key dsa
+no ssh key ecdsa
+password secure-mode
+ssh login-gracetime 120
+
+
+banner motd #User Access Verification
+#
+
+
+banner exec #
+#
+
+ssh login-attempts 3
+
+no ssh cipher-mode weak
+
+no ssh kexalgos all
+
+no ssh ciphers all
+
+no ssh macs all
+
+no ssh keytypes all
+
+ssh ciphers aes128-ctr
+ssh ciphers aes256-ctr
+ssh ciphers aes256-gcm@openssh.com
+ssh ciphers aes128-gcm@openssh.com
+ssh ciphers chacha20-poly1305@openssh.com
+no ssh ciphers aes192-ctr
+no ssh ciphers aes128-cbc
+no ssh ciphers aes192-cbc
+no ssh ciphers aes256-cbc
+
+
+ssh macs hmac-sha2-256-etm@openssh.com
+ssh macs hmac-sha2-512-etm@openssh.com
+ssh macs hmac-sha1-etm@openssh.com
+ssh macs hmac-sha2-256
+ssh macs hmac-sha2-512
+ssh macs hmac-sha1
+
+
+ssh kexalgos curve25519-sha256
+ssh kexalgos curve25519-sha256@libssh.org
+ssh kexalgos ecdh-sha2-nistp256
+ssh kexalgos ecdh-sha2-nistp384
+ssh kexalgos ecdh-sha2-nistp521
+ssh kexalgos diffie-hellman-group16-sha512
+ssh kexalgos diffie-hellman-group14-sha1
+ssh kexalgos diffie-hellman-group14-sha256
+no ssh kexalgos sntrup761x25519-sha512
+no ssh kexalgos mlkem768x25519-sha256
+no ssh kexalgos mlkem512-sha256
+no ssh kexalgos mlkem768-sha256
+no ssh kexalgos mlkem1024-sha384
+no ssh kexalgos mlkem768nistp256-sha256
+no ssh kexalgos mlkem1024nistp384-sha384
+
+
+ssh keytypes ecdsa-sha2-nistp521-cert-v01@openssh.com
+ssh keytypes ecdsa-sha2-nistp384-cert-v01@openssh.com
+ssh keytypes ecdsa-sha2-nistp256-cert-v01@openssh.com
+ssh keytypes rsa-sha2-512-cert-v01@openssh.com
+ssh keytypes rsa-sha2-256-cert-v01@openssh.com
+ssh keytypes ssh-rsa-cert-v01@openssh.com
+ssh keytypes ecdsa-sha2-nistp256
+ssh keytypes ecdsa-sha2-nistp384
+ssh keytypes ecdsa-sha2-nistp521
+ssh keytypes rsa-sha2-512
+ssh keytypes rsa-sha2-256
+ssh keytypes ssh-rsa
+no ssh keytypes ssh-dss
+
+
+telnet login-attempts 3
+
+no password prompt username
+userpassphrase min-length 8 max-length 127
+
+userpassphrase default-warntime 14
+
+userpassphrase default-gracetime 3
+
+userpassphrase default-lifetime 99999
+
+
+nxapi http port 80
+nxapi https port 443
+nxapi ssl ciphers weak
+nxapi ssl protocols TLSv1
+no nxapi client certificate authentication
+nxapi idle-timeout 10

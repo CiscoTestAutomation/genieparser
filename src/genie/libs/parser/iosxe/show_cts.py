@@ -2603,6 +2603,9 @@ class ShowCtsRolebasedSgtMapIp(ShowCtsRolebasedSgtMapIpSchema):
             else:
                 cmd = self.cli_command[0].format(ip=ip)
             output = self.device.execute(cmd)
+
+        if not output.strip():
+            return {}
         return oper_fill_tabular(
             header_fields=['IP Address', 'SGT', 'Source'],
             label_fields= ['ip', 'sgt', 'source'],

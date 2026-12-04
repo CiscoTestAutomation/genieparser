@@ -68,7 +68,7 @@ class ShowPolicyMapTypeSchema(MetaParser):
                             Optional('class_map'): {
                                 Any(): {
                                     'match_evaluation': str,
-                                    'match': ListOf(str),
+                                    Optional('match'): ListOf(str),
                                     Optional('match_stats'): {
                                         Any(): {
                                             Optional('packets'): int,
@@ -499,6 +499,8 @@ class ShowPolicyMapTypeSchema(MetaParser):
                                                                         Optional('police_bps'): int,
                                                                         Optional('police_limit'): int,
                                                                         Optional('extended_limit'): int,
+                                                                        Optional('rate_bps'): int,
+                                                                        Optional('burst_bytes'): int,
                                                                         Optional('bandwidth_remaining_ratio'): int,
                                                                         Optional('conformed'): {
                                                                             Optional('packets'): int,
@@ -3759,13 +3761,13 @@ class ShowPolicyMapTypePacketService(ShowPolicyMapTypePacketServiceSchema):
         return ret_dict
 
 class ShowPolicyMapTypeInspectPmapSchema(MetaParser):
-    """Schema for show policy-map type inspect pmap"""
+    """Schema for show policy-map type inspect [pmap]."""
     schema = {
         'policy_map': {
             str: {  # Policy map name
                 'class': {
                     str: {  # Class name
-                        'action': str,  # Action taken (e.g., 'Inspect', 'Drop log')
+                        Optional('action'): str,  # Inspection action
                     }
                 }
             }
@@ -3774,13 +3776,16 @@ class ShowPolicyMapTypeInspectPmapSchema(MetaParser):
 
 
 class ShowPolicyMapTypeInspectPmap(ShowPolicyMapTypeInspectPmapSchema):
-    """Parser for show policy-map type inspect pmap"""
+    """Parser for both inspect policy-map command forms."""
 
-    cli_command = 'show policy-map type inspect pmap'
+    cli_command = [
+        'show policy-map type inspect pmap',
+        'show policy-map type inspect',
+    ]
 
-    def cli(self, output=None):
+    def cli(self, command, output=None):
         if output is None:
-            output = self.device.execute(self.cli_command)
+            output = self.device.execute(command)
 
         # Initialize the parsed dictionary
         parsed_dict = {}

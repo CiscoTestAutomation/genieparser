@@ -1,0 +1,9 @@
+{
+    "type":"1",
+    "sourceip": "2001:DB8:168:191::11",
+    "destinationip": "2001:DB8:168:195::11",
+    "sourceport": "22250",
+    "destinationport": "80",
+    "protocol": "6",
+    "ip_type": "ipv6"
+}

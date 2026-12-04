@@ -1,0 +1,15 @@
+
+node01# show segment-routing mpls ipv4 connected-prefix-sid-map
+            Segment-Routing Mpls Prefix-SID Mappings
+Prefix-SID mappings for VRF default Table base
+
+Prefix             SID   Type Range SRGB
+13.11.2.0/24       713   Indx 1     Y
+30.7.7.7/32        730   Indx 1     Y
+59.3.24.0/30       759   Indx 1     Y
+150.101.1.0/24     801   Indx 1     Y
+150.101.1.1/32     802   Indx 1     Y
+150.101.2.0/24     803   Indx 1     Y
+1.1.1.1/32         16013 Abs  1     Y
+*SRGB - Indicates whether Prefix-Sid is within configured SRGB
+node01#

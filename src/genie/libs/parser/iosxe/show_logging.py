@@ -112,7 +112,7 @@ class ShowLoggingSchema(MetaParser):
                 Optional('status'): str,  # 'enabled'|'disabled'
                 Optional('size_bytes'): int,  # 4096
             },
-            'persistent': {
+            Optional('persistent'): {
                 Optional('status'): str,  # 'enabled'|'disabled'
                 Optional('url'): str,
                 Optional('disk_space_bytes'): int,
@@ -211,6 +211,14 @@ class ShowLogging(ShowLoggingSchema):
             out = output
 
         # Init vars
+        # IOS wrapped summary example:
+        # Syslog logging: enabled (11 messages dropped, 1 messages rate-limited,
+        #                 0 flushes, 0 overruns, xml disabled,
+        #                 filtering disabled)
+        # Join the wrapped record so the summary expression can match it.
+        out = re.sub(
+            r'(?m)^(Syslog +logging:.*),\r?\n\s+(?=\d+ +flushes,)',
+            r'\1, ', out)
         log_lines = []
 
         # Syslog logging: enabled (0 messages dropped, 0 messages rate-limited, 0 flushes, 0 overruns, xml disabled, filtering disabled)
@@ -239,6 +247,9 @@ class ShowLogging(ShowLoggingSchema):
         # Exception Logging: size (4096 bytes)
         # Exception Logging: Disabled
         p6 = re.compile(r'^Exception +Logging:\s+((?P<disabled>[Dd]isabled)|size\s+\((?P<size_bytes>\d+) +bytes\))$')
+        # Logging Exception size (8192 bytes)
+        p6_ios = re.compile(
+            r'^Logging +Exception +size +\((?P<size_bytes>\d+) +bytes\)$')
 
         # Count and timestamp logging messages: disabled
         p7 = re.compile(r'^Count +and +timestamp +logging +messages: '
@@ -313,6 +324,9 @@ class ShowLogging(ShowLoggingSchema):
         p24 = re.compile(r'^Log +Buffer +\((?P<vrf>\d+) +bytes+\):$')
 
         ret_dict = {}
+        logging_entry = ret_dict.setdefault("logging", {})
+        current_tag = None
+        current_logging_to = None
         logging_dict = {}
         outer_logging_dict = {}
         outer_logging_sources_dict = {}
@@ -402,6 +416,13 @@ class ShowLogging(ShowLoggingSchema):
                 else:
                     exception_dict = {'size_bytes': int(group['size_bytes'])}
                 logging_entry['exception'] = exception_dict
+                continue
+
+            # Logging Exception size (8192 bytes)
+            m = p6_ios.match(line)
+            if m:
+                logging_entry['exception'] = {
+                    'size_bytes': int(m.group('size_bytes'))}
                 continue
 
             # Count and timestamp logging messages: disabled
@@ -619,6 +640,11 @@ class ShowLogging(ShowLoggingSchema):
             ):
                 log_lines.append(line)
                 ret_dict['logs'] = log_lines
+        # Do not return an empty logging section for filtered log output or an
+        # empty command response. The schema requires the regular logging
+        # fields whenever the logging section is present.
+        if not logging_entry:
+            ret_dict.pop('logging', None)
         return ret_dict
 
 

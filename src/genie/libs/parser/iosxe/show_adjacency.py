@@ -443,6 +443,9 @@ class ShowAdjacencyTunnelTunnelInternal(ShowAdjacencyTunnelTunnelInternalSchema)
         else:
             out = output
 
+        if not out.strip():
+            return {}
+
         ret_dict = {}
         
 

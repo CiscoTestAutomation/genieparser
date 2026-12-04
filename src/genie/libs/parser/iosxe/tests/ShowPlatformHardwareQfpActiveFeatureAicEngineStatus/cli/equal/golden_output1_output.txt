@@ -1,0 +1,5 @@
+AIC imap engine status
+Number of default sigs: 32
+Number of reg tables: 6
+Number of states: 264
+Imap engine size: 140448

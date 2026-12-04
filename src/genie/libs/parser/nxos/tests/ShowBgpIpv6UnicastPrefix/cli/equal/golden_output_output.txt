@@ -1,0 +1,27 @@
+BGP routing table information for VRF default, address family IPv6 Unicast
+BGP routing table entry for 2001:DB8:1::1/64, version 13
+Paths: (2 available, best #1)
+Flags: (0x08041a) on xmit-list, is in u6rib, is best u6rib route, is in HW
+
+  Advertised path-id 1
+  Path type: internal, path is valid, is best path
+             Imported from 192.168.3.3:3:2001:DB8:1::1/64 (VRF vni100)
+  AS-Path: 150 , path sourced external to AS
+    ::ffff:192.168.1.0 (metric 81) from 192.168.101.101 (192.168.101.101)
+      Origin incomplete, MED 0, localpref 100, weight 0
+      Received label 100
+      Extcommunity:
+          RT:100:100
+          ENCAP:8
+          Router MAC:5254.004e.a437
+      Originator: 192.168.1.0 Cluster list: 192.168.101.101
+
+  Advertised path-id 2
+  Path type: external, path is valid
+  AS-Path: 65000 , path sourced external to AS
+    2001:DB8:2::1 (metric 0) from 2001:DB8:2::2 (192.168.102.102)
+      Origin IGP, MED 10, localpref 100, weight 0
+
+  Path-id 1 advertised to peers:
+    30::2
+  Path-id 2 not advertised to any peer

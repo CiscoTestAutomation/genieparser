@@ -4,7 +4,11 @@ expected_output = {
         'feature_name': 'Reserved-Scale',
         'unicast_mac_addresses_count': 65536,
         'fib_host_route': 131072,
-        'l3_muticast_entries': 32768,
+        'l3_muticast_entries': 65536,
+        'l3_multicast_entries_stats': {
+            'disabled': 65536,
+            'enabled': 32768,
+        },
         'l2_muticast_entries': 8192,
         'vlan_count': 4094,
         'overflow_mac_addresses_count': 512,

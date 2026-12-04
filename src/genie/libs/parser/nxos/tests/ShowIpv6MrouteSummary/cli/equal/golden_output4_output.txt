@@ -1,0 +1,7 @@
+IPv6 Multicast Routing Table for VRF "default"
+
+Total number of routes: 2
+Total number of (*,G) routes: 1
+Total number of (S,G) routes: 0
+Total number of (*,G-prefix) routes: 1
+Group count: 1, rough average sources per group: 0.0

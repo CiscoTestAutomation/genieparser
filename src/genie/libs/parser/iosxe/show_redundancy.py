@@ -807,6 +807,9 @@ class ShowRedundancyrpr(ShowRedundancyrprSchema):
             out = self.device.execute(self.cli_command)
         else:
             out = output
+
+        if not out.strip():
+            return {}
         res={}
         res['switch']={}
         
