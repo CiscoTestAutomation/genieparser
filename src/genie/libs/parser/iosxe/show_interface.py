@@ -1775,7 +1775,7 @@ class ShowIpInterfaceBrief(ShowIpInterfaceBriefSchema):
         return merged_output
 
 
-class ShowIpInterfaceBriefPipeVlan(ShowIpInterfaceBriefSchema):
+class ShowIpInterfaceBriefPipeVlan(ShowIpInterfaceBrief):
     """Parser for:
      show ip interface brief | include Vlan
      parser class implements detail parsing mechanisms for cli and yang output.
@@ -1809,8 +1809,9 @@ class ShowIpInterfaceBriefPipeVlan(ShowIpInterfaceBriefSchema):
         else:
             out = output
 
+        interface_dict = {}
+
         if out:
-            interface_dict = {}
 
             # GigabitEthernet0/0     10.1.18.80      YES manual up                    up
             p = re.compile(r'^\s*(?P<interface>[a-zA-Z0-9\/\.\-]+) '
