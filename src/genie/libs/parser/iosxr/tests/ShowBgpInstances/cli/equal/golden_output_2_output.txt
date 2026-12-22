@@ -1,0 +1,6 @@
+Sun Dec 20 23:43:16.587 UTC
+
+Number of BGP instances: 0
+
+ID  Placed-Grp  Name              AS        VRFs    Address Families
+--------------------------------------------------------------------------------
