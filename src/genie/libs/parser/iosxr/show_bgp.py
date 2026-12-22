@@ -202,7 +202,7 @@ class ShowBgpInstancesSchema(MetaParser):
     """Schema for show bgp instances"""
 
     schema = {
-        'instance':{
+        Optional('instance'): {
             Any(): {
                 'bgp_id': Or(int, str),
                 'instance_id': int,
