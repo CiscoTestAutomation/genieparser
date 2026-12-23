@@ -73447,7 +73447,7 @@
           "os": "iosxe"
         },
         "uid": "show_logging_onboard_rp_rp_clilog",
-        "url": "https://github.com/CiscoTestAutomation/genieparser/tree/master/src/genie/libs/parser/iosxe/show_platform_obfl.py#L927"
+        "url": "https://github.com/CiscoTestAutomation/genieparser/tree/master/src/genie/libs/parser/iosxe/show_platform_obfl.py#L929"
       }
     }
   },

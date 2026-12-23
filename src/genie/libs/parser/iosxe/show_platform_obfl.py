@@ -828,9 +828,10 @@ class ShowEnvironmentPowerAll(ShowEnvironmentPowerAllSchema):
         p0 = re.compile(r'^Switch:(?P<sw>\d+)$')
 
         # 1A  PWR-C1-1100WAC  FDO2134L0LB  OK      Yes     0       1100
+        # 1B  Unknown             Unknown      No Input Power  Bad      n/a      Unknown
         p1 = re.compile(
-            r'^(?P<sw>\d\S+)\s+(?P<pid>\S+)\s+(?P<serial>\S+)\s+(?P<status>\S+)\s+'
-            r'(?P<sys_pwr>\w+)\s+(?P<poe_pwr>\S+)\s+(?P<watts>\d+)$'
+            r'^(?P<sw>\d\S+)\s+(?P<pid>\S+)\s+(?P<serial>\S+)\s+(?P<status>\S+(?: \S+)*)\s+'
+            r'(?P<sys_pwr>\w+)\s+(?P<poe_pwr>\S+)\s+(?P<watts>\d+|Unknown)$'
         )
 
         # 1A  Not Present
@@ -868,7 +869,8 @@ class ShowEnvironmentPowerAll(ShowEnvironmentPowerAllSchema):
                 sub_dict['status'] = group['status']
                 sub_dict['sys_pwr'] = group['sys_pwr']
                 sub_dict['poe_pwr'] = group['poe_pwr']
-                sub_dict['watts'] = int(group['watts'])
+                if group['watts'].isdigit():
+                    sub_dict['watts'] = int(group['watts'])
                 continue
 
             # 1A  Not Present
