@@ -114051,6 +114051,34 @@
       }
     }
   },
+  "show stack-power": {
+    "folders": {
+      "ios": {
+        "class": "ShowStackPower",
+        "doc": "Parser for show stack-power",
+        "module_name": "ios.show_power",
+        "package": "genie.libs.parser",
+        "schema": "{\n    'power_stack': {\n        Any('*'): {\n            'mode': str,\n            'topology': str,\n            'total_power': int,\n            'reserved_power': int,\n            'allocated_power': int,\n            Optional('unused_power'): int,\n            Optional('available_power'): int,\n            'switch_num': int,\n            'power_supply_num': int,\n            Optional('power_stack_detail'): {\n                'stack_mode': str,\n                'stack_topology': str,\n                Optional('Stack_total_input_power'): int,\n                Optional('stack_auto_off'): str,\n                Optional('power_supply_auto_off'): str,\n                'switch': {\n                    Any('*'): {\n                        'power_budget': int,\n                        'power_allocated': int,\n                        'low_port_priority_value': int,\n                        'high_port_priority_value': int,\n                        'switch_priority_value': int,\n                        'port_1_status': str,\n                        'port_2_status': str,\n                        'neighbor_on_port_1': str,\n                        'neighbor_on_port_2': str,\n                        Optional('auto_off'): str,\n                        Optional('capacity'): str,\n                    },\n                },\n            },\n            Optional('switches'): {\n                Any('*'): {\n                    'power_supply_a': Or (<class 'int'>, <class 'float'>),\n                    'power_supply_b': Or (<class 'int'>, <class 'float'>),\n                    Optional('power_supply_c'): Or (<class 'int'>, <class 'float'>),\n                    'power_budget': Or (<class 'int'>, <class 'float'>),\n                    'allocated_power': Or (<class 'int'>, <class 'float'>),\n                    'available_power': Or (<class 'int'>, <class 'float'>),\n                    'consumed_power_sys': Or (<class 'int'>, <class 'float'>),\n                    'consumed_power_poe': Or (<class 'int'>, <class 'float'>),\n                },\n            },\n        },\n    },\n    Optional('totals'): {\n        'total_allocated_power': Or (<class 'int'>, <class 'float'>),\n        'total_available_power': Or (<class 'int'>, <class 'float'>),\n        'total_consumed_power_sys': Or (<class 'int'>, <class 'float'>),\n        'total_consumed_power_poe': Or (<class 'int'>, <class 'float'>),\n    },\n}",
+        "tokens": {
+          "os": "ios"
+        },
+        "uid": "show_stack-power",
+        "url": "https://github.com/CiscoTestAutomation/genieparser/tree/master/src/genie/libs/parser/ios/show_power.py#L8"
+      },
+      "iosxe": {
+        "class": "ShowStackPower",
+        "doc": "Parser for \n        * show stack-power\n        * show stack-power budgeting\n    ",
+        "module_name": "iosxe.show_power",
+        "package": "genie.libs.parser",
+        "schema": "{\n    'power_stack': {\n        Any('*'): {\n            'mode': str,\n            'topology': str,\n            'total_power': int,\n            'reserved_power': int,\n            'allocated_power': int,\n            Optional('unused_power'): int,\n            Optional('available_power'): int,\n            'switch_num': int,\n            'power_supply_num': int,\n            Optional('power_stack_detail'): {\n                'stack_mode': str,\n                'stack_topology': str,\n                Optional('Stack_total_input_power'): int,\n                Optional('stack_auto_off'): str,\n                Optional('power_supply_auto_off'): str,\n                'switch': {\n                    Any('*'): {\n                        'power_budget': int,\n                        'power_allocated': int,\n                        'low_port_priority_value': int,\n                        'high_port_priority_value': int,\n                        'switch_priority_value': int,\n                        'port_1_status': str,\n                        'port_2_status': str,\n                        'neighbor_on_port_1': str,\n                        'neighbor_on_port_2': str,\n                        Optional('auto_off'): str,\n                        Optional('capacity'): str,\n                    },\n                },\n            },\n            Optional('switches'): {\n                Any('*'): {\n                    'power_supply_a': Or (<class 'int'>, <class 'float'>),\n                    'power_supply_b': Or (<class 'int'>, <class 'float'>),\n                    Optional('power_supply_c'): Or (<class 'int'>, <class 'float'>),\n                    'power_budget': Or (<class 'int'>, <class 'float'>),\n                    'allocated_power': Or (<class 'int'>, <class 'float'>),\n                    'available_power': Or (<class 'int'>, <class 'float'>),\n                    'consumed_power_sys': Or (<class 'int'>, <class 'float'>),\n                    'consumed_power_poe': Or (<class 'int'>, <class 'float'>),\n                },\n            },\n        },\n    },\n    Optional('totals'): {\n        'total_allocated_power': Or (<class 'int'>, <class 'float'>),\n        'total_available_power': Or (<class 'int'>, <class 'float'>),\n        'total_consumed_power_sys': Or (<class 'int'>, <class 'float'>),\n        'total_consumed_power_poe': Or (<class 'int'>, <class 'float'>),\n    },\n}",
+        "tokens": {
+          "os": "iosxe"
+        },
+        "uid": "show_stack-power",
+        "url": "https://github.com/CiscoTestAutomation/genieparser/tree/master/src/genie/libs/parser/iosxe/show_power.py#L95"
+      }
+    }
+  },
   "show stack-power budgeting": {
     "folders": {
       "iosxe": {
@@ -114112,34 +114140,6 @@
         },
         "uid": "show_stack-power_load-shedding",
         "url": "https://github.com/CiscoTestAutomation/genieparser/tree/master/src/genie/libs/parser/iosxe/show_stack_power_load_shedding.py#L50"
-      }
-    }
-  },
-  "show stack-power, show stack-power budgeting": {
-    "folders": {
-      "ios": {
-        "class": "ShowStackPower",
-        "doc": "Parser for show stack-power",
-        "module_name": "ios.show_power",
-        "package": "genie.libs.parser",
-        "schema": "{\n    'power_stack': {\n        Any('*'): {\n            'mode': str,\n            'topology': str,\n            'total_power': int,\n            'reserved_power': int,\n            'allocated_power': int,\n            Optional('unused_power'): int,\n            Optional('available_power'): int,\n            'switch_num': int,\n            'power_supply_num': int,\n            Optional('power_stack_detail'): {\n                'stack_mode': str,\n                'stack_topology': str,\n                Optional('Stack_total_input_power'): int,\n                Optional('stack_auto_off'): str,\n                Optional('power_supply_auto_off'): str,\n                'switch': {\n                    Any('*'): {\n                        'power_budget': int,\n                        'power_allocated': int,\n                        'low_port_priority_value': int,\n                        'high_port_priority_value': int,\n                        'switch_priority_value': int,\n                        'port_1_status': str,\n                        'port_2_status': str,\n                        'neighbor_on_port_1': str,\n                        'neighbor_on_port_2': str,\n                        Optional('auto_off'): str,\n                        Optional('capacity'): str,\n                    },\n                },\n            },\n            Optional('switches'): {\n                Any('*'): {\n                    'power_supply_a': Or (<class 'int'>, <class 'float'>),\n                    'power_supply_b': Or (<class 'int'>, <class 'float'>),\n                    Optional('power_supply_c'): Or (<class 'int'>, <class 'float'>),\n                    'power_budget': Or (<class 'int'>, <class 'float'>),\n                    'allocated_power': Or (<class 'int'>, <class 'float'>),\n                    'available_power': Or (<class 'int'>, <class 'float'>),\n                    'consumed_power_sys': Or (<class 'int'>, <class 'float'>),\n                    'consumed_power_poe': Or (<class 'int'>, <class 'float'>),\n                },\n            },\n        },\n    },\n    Optional('totals'): {\n        'total_allocated_power': Or (<class 'int'>, <class 'float'>),\n        'total_available_power': Or (<class 'int'>, <class 'float'>),\n        'total_consumed_power_sys': Or (<class 'int'>, <class 'float'>),\n        'total_consumed_power_poe': Or (<class 'int'>, <class 'float'>),\n    },\n}",
-        "tokens": {
-          "os": "ios"
-        },
-        "uid": "show_stack-power,_show_stack-power_budgeting",
-        "url": "https://github.com/CiscoTestAutomation/genieparser/tree/master/src/genie/libs/parser/ios/show_power.py#L8"
-      },
-      "iosxe": {
-        "class": "ShowStackPower",
-        "doc": "Parser for \n        * show stack-power\n        * show stack-power budgeting\n    ",
-        "module_name": "iosxe.show_power",
-        "package": "genie.libs.parser",
-        "schema": "{\n    'power_stack': {\n        Any('*'): {\n            'mode': str,\n            'topology': str,\n            'total_power': int,\n            'reserved_power': int,\n            'allocated_power': int,\n            Optional('unused_power'): int,\n            Optional('available_power'): int,\n            'switch_num': int,\n            'power_supply_num': int,\n            Optional('power_stack_detail'): {\n                'stack_mode': str,\n                'stack_topology': str,\n                Optional('Stack_total_input_power'): int,\n                Optional('stack_auto_off'): str,\n                Optional('power_supply_auto_off'): str,\n                'switch': {\n                    Any('*'): {\n                        'power_budget': int,\n                        'power_allocated': int,\n                        'low_port_priority_value': int,\n                        'high_port_priority_value': int,\n                        'switch_priority_value': int,\n                        'port_1_status': str,\n                        'port_2_status': str,\n                        'neighbor_on_port_1': str,\n                        'neighbor_on_port_2': str,\n                        Optional('auto_off'): str,\n                        Optional('capacity'): str,\n                    },\n                },\n            },\n            Optional('switches'): {\n                Any('*'): {\n                    'power_supply_a': Or (<class 'int'>, <class 'float'>),\n                    'power_supply_b': Or (<class 'int'>, <class 'float'>),\n                    Optional('power_supply_c'): Or (<class 'int'>, <class 'float'>),\n                    'power_budget': Or (<class 'int'>, <class 'float'>),\n                    'allocated_power': Or (<class 'int'>, <class 'float'>),\n                    'available_power': Or (<class 'int'>, <class 'float'>),\n                    'consumed_power_sys': Or (<class 'int'>, <class 'float'>),\n                    'consumed_power_poe': Or (<class 'int'>, <class 'float'>),\n                },\n            },\n        },\n    },\n    Optional('totals'): {\n        'total_allocated_power': Or (<class 'int'>, <class 'float'>),\n        'total_available_power': Or (<class 'int'>, <class 'float'>),\n        'total_consumed_power_sys': Or (<class 'int'>, <class 'float'>),\n        'total_consumed_power_poe': Or (<class 'int'>, <class 'float'>),\n    },\n}",
-        "tokens": {
-          "os": "iosxe"
-        },
-        "uid": "show_stack-power,_show_stack-power_budgeting",
-        "url": "https://github.com/CiscoTestAutomation/genieparser/tree/master/src/genie/libs/parser/iosxe/show_power.py#L95"
       }
     }
   },
@@ -114838,7 +114838,7 @@
           "os": "iosxe"
         },
         "uid": "show_switch_stack-bandwidth",
-        "url": "https://github.com/CiscoTestAutomation/genieparser/tree/master/src/genie/libs/parser/iosxe/show_switch.py#L154"
+        "url": "https://github.com/CiscoTestAutomation/genieparser/tree/master/src/genie/libs/parser/iosxe/show_switch.py#L160"
       }
     }
   },
@@ -114870,7 +114870,7 @@
           "os": "iosxe"
         },
         "uid": "show_switch_stack-ports",
-        "url": "https://github.com/CiscoTestAutomation/genieparser/tree/master/src/genie/libs/parser/iosxe/show_switch.py#L109"
+        "url": "https://github.com/CiscoTestAutomation/genieparser/tree/master/src/genie/libs/parser/iosxe/show_switch.py#L115"
       }
     }
   },
@@ -114966,12 +114966,12 @@
         },
         "module_name": "iosxe.show_switch",
         "package": "genie.libs.parser",
-        "schema": "{\n    'stackports': {\n        Any('*'): {\n            'stackport_id': str,\n            'port_status': str,\n            'neighbor': int,\n            'cable_length': str,\n            'link_ok': str,\n            'link_active': str,\n            'sync_ok': str,\n            'link_changes_count': int,\n            'in_loopback': str,\n        },\n    },\n}",
+        "schema": "{\n    'stackports': {\n        Any('*'): {\n            'stackport_id': str,\n            'port_status': str,\n            Optional('neighbor'): int,\n            Optional('neighbor_port'): int,\n            'cable_length': str,\n            'link_ok': str,\n            'link_active': str,\n            'sync_ok': str,\n            'link_changes_count': int,\n            'in_loopback': str,\n        },\n    },\n}",
         "tokens": {
           "os": "iosxe"
         },
         "uid": "show_switch_stack-ports_summary",
-        "url": "https://github.com/CiscoTestAutomation/genieparser/tree/master/src/genie/libs/parser/iosxe/show_switch.py#L31"
+        "url": "https://github.com/CiscoTestAutomation/genieparser/tree/master/src/genie/libs/parser/iosxe/show_switch.py#L32"
       }
     }
   },

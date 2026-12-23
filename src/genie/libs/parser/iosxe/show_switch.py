@@ -5,7 +5,7 @@ show switch stack-ports
 import re
 
 from genie.metaparser import MetaParser
-from genie.metaparser.util.schemaengine import Any
+from genie.metaparser.util.schemaengine import Any, Optional
 
 # import parser utils
 
@@ -17,7 +17,8 @@ class ShowSwitchStackPortsSummarySchema(MetaParser):
             Any(): {
                 'stackport_id': str,
                 'port_status': str,
-                'neighbor': int,
+                Optional('neighbor'): int,
+                Optional('neighbor_port'): int,
                 'cable_length': str,
                 'link_ok': str,
                 'link_active': str,
@@ -51,10 +52,12 @@ class ShowSwitchStackPortsSummary(ShowSwitchStackPortsSummarySchema):
         
         # index = 0
 
+        # 1/1        OK           2/2           50cm        Yes       Yes           Yes       1    No
+        # 1/1        DOWN         NONE/NONE     No cable    No        No            No        0    Yes
         p1 = re.compile(r"^(?P<stackport_id>\S+)"
                         r" +(?P<port_status>\w+)"
-                        r" +(?P<neighbor>[\d+])"
-                        r" +(?P<cable_length>\w+)"
+                        r" +(?P<neighbor>\d+|NONE)(?:/(?P<neighbor_port>\d+|NONE))?"
+                        r" +(?P<cable_length>No cable|\w+)"
                         r" +(?P<link_ok>\w+)"
                         r" +(?P<link_active>\w+)"
                         r" +(?P<sync_ok>\w+)"
@@ -81,7 +84,10 @@ class ShowSwitchStackPortsSummary(ShowSwitchStackPortsSummarySchema):
 
                 ret_dict['stackports'][stackport_id]['stackport_id'] = stackport_id
                 ret_dict['stackports'][stackport_id]['port_status'] = m.groupdict()['port_status']
-                ret_dict['stackports'][stackport_id]['neighbor'] = int(m.groupdict()['neighbor'])
+                for key in ('neighbor', 'neighbor_port'):
+                    value = m.groupdict()[key]
+                    if value and value != 'NONE':
+                        ret_dict['stackports'][stackport_id][key] = int(value)
                 ret_dict['stackports'][stackport_id]['cable_length'] = m.groupdict()['cable_length']
                 ret_dict['stackports'][stackport_id]['link_ok'] = m.groupdict()['link_ok']
                 ret_dict['stackports'][stackport_id]['link_active'] = m.groupdict()['link_active']
