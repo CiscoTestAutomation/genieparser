@@ -1,0 +1,8 @@
+Device-ID           Local Intrfce  Hldtme Capability  Platform      Port ID
+distribution.example.net
+                    Eth1/44        137    R S I     C9500-48Y4C
+                                                            TwentyFiveGigE1/0/43
+access.example.net
+                    Eth1/11        160    S I       C9300-24P        Ten1/1/1
+
+Total entries displayed: 2

@@ -89,7 +89,7 @@ class ShowCdpNeighbors(ShowCdpNeighborsSchema):
         p4 = re.compile(r'^(?P<local_interface>[a-zA-Z]+[\s]*[\d\/\.]+) +'
                         r'(?P<hold_time>\d+) +(?P<capability>[RTBSHIVDrs\s]+) +'
                         r'(?P<platform>[\S\s]+) +'
-                        r'(?P<port_id>(vmnic|Eth|Te|Gig|Fas|Lo|Po|Tu|mgmt|cont)[a-zA-Z0-9\/\-]+)$')
+                        r'(?P<port_id>(vmnic|Eth|Te|TwentyFiveGigE|Gig|Fas|Lo|Po|Tu|mgmt|cont)[a-zA-Z0-9\/\-]+)$')
 
         # p3 and p5: If Port Id is not on same line
         # 1111-2222-3333      Eth1/3         130    S         HPE 2200AF-48
@@ -119,7 +119,10 @@ class ShowCdpNeighbors(ShowCdpNeighborsSchema):
 
         parsed_dict = {}
 
-        for line in out.splitlines():
+        # NX-OS may wrap a long remote port onto a third line after
+        # the device ID and local interface. Only join a valid p4 row.
+        lines = out.splitlines()
+        for index, line in enumerate(lines):
             line = line.strip()
 
             result = p1.match(line)
@@ -153,6 +156,11 @@ class ShowCdpNeighbors(ShowCdpNeighborsSchema):
                 continue
 
             result = p3.match(line)
+            if result and index and device_id_index and 'local_interface' not in device_dict:
+                wrapped = p4.match(lines[index - 1].strip() + ' ' + line)
+                if wrapped:
+                    line = wrapped.group()
+                    result = None
             if result:
                 group = result.groupdict()
                 if 'Eth' not in group['device_id']:
