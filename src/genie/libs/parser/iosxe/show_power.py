@@ -98,12 +98,12 @@ class ShowStackPower(ShowStackPowerSchema):
         * show stack-power budgeting
     """
 
-    cli_command = ['show stack-power, show stack-power budgeting']
+    cli_command = ['show stack-power']
 
     def cli(self,output=None):
         if output is None:
             # get output from device
-            out = self.device.execute(self.cli_command)
+            out = self.device.execute(self.cli_command[0])
         else:
             out = output
 
