@@ -1,0 +1,80 @@
+
+Current bootup diagnostic level: minimal
+
+switch 1:   SerialNo : FOC1234A0BC
+
+  Overall Diagnostic Result for switch 1 : PASS
+  Diagnostic level at card bootup: minimal
+
+  Test results: (. = Pass, F = Fail, U = Untested)
+
+    1) DiagGoldPktTest: 
+
+   Port  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
+   ----------------------------------------------------------------------------
+         U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U 
+
+   Port 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48
+   ----------------------------------------------------------------------------
+         U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U 
+
+   Port 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65
+   -------------------------------------------------------
+         U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U 
+
+
+    2) DiagThermalTest -----------------> .
+    3) DiagFanTest ---------------------> .
+    4) DiagPhyLoopbackTest: 
+
+   Port  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
+   ----------------------------------------------------------------------------
+         U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U 
+
+   Port 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48
+   ----------------------------------------------------------------------------
+         U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U 
+
+   Port 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65
+   -------------------------------------------------------
+         U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U 
+
+
+    5) DiagScratchRegisterTest ---------> .
+    6) TestUnusedPortLoopback: 
+
+   Port  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
+   ----------------------------------------------------------------------------
+         U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U 
+
+   Port 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48
+   ----------------------------------------------------------------------------
+         U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U 
+
+   Port 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65
+   -------------------------------------------------------
+         U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U 
+
+
+    7) TestPortTxMonitoring: 
+
+   Port  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
+   ----------------------------------------------------------------------------
+         .  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U 
+
+   Port 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48
+   ----------------------------------------------------------------------------
+         U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U 
+
+   Port 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65
+   -------------------------------------------------------
+         U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  . 
+
+
+    8) TestConsistencyCheckL2 ----------> .
+    9) TestConsistencyCheckL3 ----------> .
+   10) TestConsistencyCheckMcast -------> .
+   11) TestConsistencyCheckL2m ---------> U
+   12) TestConsistencyCheckL3m ---------> U
+   13) DiagStackCableTest --------------> U
+   14) DiagMemoryTest ------------------> U

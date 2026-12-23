@@ -27234,7 +27234,7 @@
           "os": "iosxe"
         },
         "uid": "show_diagnostic_content_module",
-        "url": "https://github.com/CiscoTestAutomation/genieparser/tree/master/src/genie/libs/parser/iosxe/show_diagnostic.py#L152"
+        "url": "https://github.com/CiscoTestAutomation/genieparser/tree/master/src/genie/libs/parser/iosxe/show_diagnostic.py#L153"
       }
     }
   },
@@ -27250,7 +27250,7 @@
           "os": "iosxe"
         },
         "uid": "show_diagnostic_content_module_mod_num",
-        "url": "https://github.com/CiscoTestAutomation/genieparser/tree/master/src/genie/libs/parser/iosxe/show_diagnostic.py#L152"
+        "url": "https://github.com/CiscoTestAutomation/genieparser/tree/master/src/genie/libs/parser/iosxe/show_diagnostic.py#L153"
       },
       "nxos": {
         "class": "ShowDiagnosticContentModule",
@@ -27278,7 +27278,7 @@
           "os": "iosxe"
         },
         "uid": "show_diagnostic_description_module_include_test_all",
-        "url": "https://github.com/CiscoTestAutomation/genieparser/tree/master/src/genie/libs/parser/iosxe/show_diagnostic.py#L90"
+        "url": "https://github.com/CiscoTestAutomation/genieparser/tree/master/src/genie/libs/parser/iosxe/show_diagnostic.py#L91"
       }
     }
   },
@@ -27294,7 +27294,7 @@
           "os": "iosxe"
         },
         "uid": "show_diagnostic_events",
-        "url": "https://github.com/CiscoTestAutomation/genieparser/tree/master/src/genie/libs/parser/iosxe/show_diagnostic.py#L38"
+        "url": "https://github.com/CiscoTestAutomation/genieparser/tree/master/src/genie/libs/parser/iosxe/show_diagnostic.py#L39"
       }
     }
   },
@@ -27310,7 +27310,7 @@
           "os": "iosxe"
         },
         "uid": "show_diagnostic_post",
-        "url": "https://github.com/CiscoTestAutomation/genieparser/tree/master/src/genie/libs/parser/iosxe/show_diagnostic.py#L810"
+        "url": "https://github.com/CiscoTestAutomation/genieparser/tree/master/src/genie/libs/parser/iosxe/show_diagnostic.py#L811"
       }
     }
   },
@@ -27326,7 +27326,7 @@
           "os": "iosxe"
         },
         "uid": "show_diagnostic_result_module_mod_num_test_include_detail",
-        "url": "https://github.com/CiscoTestAutomation/genieparser/tree/master/src/genie/libs/parser/iosxe/show_diagnostic.py#L229"
+        "url": "https://github.com/CiscoTestAutomation/genieparser/tree/master/src/genie/libs/parser/iosxe/show_diagnostic.py#L230"
       },
       "nxos": {
         "class": "ShowDiagnosticResultModuleTestDetail",
@@ -27342,6 +27342,22 @@
       }
     }
   },
+  "show diagnostic result switch {switch_number}": {
+    "folders": {
+      "iosxe": {
+        "class": "ShowDiagnosticResultSwitch",
+        "doc": "Parser for show diagnostic result switch {switch_number}",
+        "module_name": "iosxe.show_diagnostic",
+        "package": "genie.libs.parser",
+        "schema": "{\n    Optional('current_bootup_diagnostic_level'): str,\n    'switch': {\n        Any('*'): {\n            'serial_number': str,\n            Optional('overall_result'): str,\n            Optional('bootup_diagnostic_level'): str,\n            Optional('tests'): {\n                Any('*'): {\n                    'test_name': str,\n                    Optional('result'): str,\n                    Optional('ports'): {\n                        Any('*'): str,\n                    },\n                },\n            },\n        },\n    },\n}",
+        "tokens": {
+          "os": "iosxe"
+        },
+        "uid": "show_diagnostic_result_switch_switch_number",
+        "url": "https://github.com/CiscoTestAutomation/genieparser/tree/master/src/genie/libs/parser/iosxe/show_diagnostic.py#L917"
+      }
+    }
+  },
   "show diagnostic result switch {switch_number} test {include} detail": {
     "folders": {
       "iosxe": {
@@ -27354,7 +27370,7 @@
           "os": "iosxe"
         },
         "uid": "show_diagnostic_result_switch_switch_number_test_include_detail",
-        "url": "https://github.com/CiscoTestAutomation/genieparser/tree/master/src/genie/libs/parser/iosxe/show_diagnostic.py#L616"
+        "url": "https://github.com/CiscoTestAutomation/genieparser/tree/master/src/genie/libs/parser/iosxe/show_diagnostic.py#L617"
       }
     }
   },
@@ -27370,7 +27386,7 @@
           "os": "iosxe"
         },
         "uid": "show_diagnostic_result_switch_switch_num_module_mod_num_test_include_detail",
-        "url": "https://github.com/CiscoTestAutomation/genieparser/tree/master/src/genie/libs/parser/iosxe/show_diagnostic.py#L419"
+        "url": "https://github.com/CiscoTestAutomation/genieparser/tree/master/src/genie/libs/parser/iosxe/show_diagnostic.py#L420"
       }
     }
   },
@@ -117185,7 +117201,7 @@
         "doc": "Parser for \n        * show udld neighbor\n    ",
         "module_name": "iosxe.show_udld",
         "package": "genie.libs.parser",
-        "schema": "{\n    'interfaces': {\n        Any('*'): {\n            'device_name': str,\n            'device_id': str,\n            'port_id': str,\n            'neighbor_state': str,\n        },\n    },\n    'total_number_of_bidirectional_entries_displayed': int,\n}",
+        "schema": "{\n    Optional('interfaces'): {\n        Any('*'): {\n            'device_name': str,\n            'device_id': str,\n            'port_id': str,\n            'neighbor_state': str,\n        },\n    },\n    'total_number_of_bidirectional_entries_displayed': int,\n}",
         "tokens": {
           "os": "iosxe"
         },
