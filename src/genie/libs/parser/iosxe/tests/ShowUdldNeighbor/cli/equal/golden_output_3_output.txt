@@ -1,0 +1,4 @@
+Port           Device Name     Device ID    Port ID         Neighbor State
+----           -----------     ---------    -------         --------------
+
+Total number of bidirectional entries displayed: 0

@@ -292,7 +292,7 @@ class ShowUdldNeighborSchema(MetaParser):
     """
 
     schema = {
-        'interfaces': {
+        Optional('interfaces'): {
             Any() : {
                 'device_name' : str,
                 'device_id' : str,

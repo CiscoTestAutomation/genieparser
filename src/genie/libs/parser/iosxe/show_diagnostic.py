@@ -6,6 +6,7 @@
      * show diagnostic content module
      * show diagnostic result module {mod_num} test {include} detail
      * show diagnostic result switch {switch_number} test {include} detail
+     * show diagnostic result switch {switch_number}
      * show diagnostic post
 """
 
@@ -878,6 +879,139 @@ class ShowDiagnosticPost(ShowDiagnosticPostSchema):
                 test_dict = switch_dict.setdefault('test', {}).setdefault(test_name, {})
                 test_dict['final_state'] = m.groupdict()['final_state']
                 test_dict['status'] = m.groupdict()['status']
+                continue
+
+        return ret_dict
+
+
+# ==================================================
+# Schema for 'show diagnostic result switch {switch_number}'
+# ==================================================
+class ShowDiagnosticResultSwitchSchema(MetaParser):
+    """Schema for show diagnostic result switch {switch_number}"""
+
+    schema = {
+        Optional('current_bootup_diagnostic_level'): str,
+        'switch': {
+            Any(): {
+                'serial_number': str,
+                Optional('overall_result'): str,
+                Optional('bootup_diagnostic_level'): str,
+                Optional('tests'): {
+                    Any(): {
+                        'test_name': str,
+                        Optional('result'): str,
+                        Optional('ports'): {
+                            Any(): str,
+                        },
+                    },
+                },
+            },
+        },
+    }
+
+
+# ==================================================
+# Parser for 'show diagnostic result switch {switch_number}'
+# ==================================================
+class ShowDiagnosticResultSwitch(ShowDiagnosticResultSwitchSchema):
+    """Parser for show diagnostic result switch {switch_number}"""
+
+    cli_command = 'show diagnostic result switch {switch_number}'
+
+    def cli(self, switch_number='', output=None):
+        if output is None:
+            output = self.device.execute(self.cli_command.format(switch_number=switch_number))
+
+        # Test results: (. = Pass, F = Fail, U = Untested)
+        results = {'.': 'pass', 'F': 'fail', 'U': 'untested'}
+
+        # Current bootup diagnostic level: minimal
+        p1 = re.compile(r'^Current +bootup +diagnostic +level: +(?P<level>.+)$')
+
+        # switch 1:   SerialNo : FOC1234A0BC
+        p2 = re.compile(r'^[Ss]witch +(?P<switch>\d+): +SerialNo *: *(?P<serial_number>\S+)$')
+
+        # Overall Diagnostic Result for switch 1 : PASS
+        p3 = re.compile(r'^Overall +Diagnostic +Result +for +switch +\d+ *: *(?P<result>.+)$')
+
+        # Diagnostic level at card bootup: minimal
+        p4 = re.compile(r'^Diagnostic +level +at +card +bootup: +(?P<level>.+)$')
+
+        # 2) DiagThermalTest -----------------> .
+        p5 = re.compile(r'^(?P<test_id>\d+)\) +(?P<test_name>\S+) +-+> +(?P<result>[.FU])$')
+
+        # 1) DiagGoldPktTest:
+        p6 = re.compile(r'^(?P<test_id>\d+)\) +(?P<test_name>[^\s:]+):$')
+
+        # Port  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
+        p7 = re.compile(r'^Port +(?P<ports>\d+( +\d+)*)$')
+
+        # .  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U
+        p8 = re.compile(r'^(?P<results>[.FU]( +[.FU])*)$')
+
+        ret_dict = {}
+        switch_dict = {}
+        test_dict = {}
+        ports = []
+
+        for line in output.splitlines():
+            line = line.strip()
+
+            # Current bootup diagnostic level: minimal
+            m = p1.match(line)
+            if m:
+                ret_dict['current_bootup_diagnostic_level'] = m.group('level')
+                continue
+
+            # switch 1:   SerialNo : FOC1234A0BC
+            m = p2.match(line)
+            if m:
+                switch_dict = ret_dict.setdefault('switch', {}).setdefault(int(m.group('switch')), {})
+                switch_dict['serial_number'] = m.group('serial_number')
+                continue
+
+            # Overall Diagnostic Result for switch 1 : PASS
+            m = p3.match(line)
+            if m:
+                switch_dict['overall_result'] = m.group('result').lower()
+                continue
+
+            # Diagnostic level at card bootup: minimal
+            m = p4.match(line)
+            if m:
+                switch_dict['bootup_diagnostic_level'] = m.group('level')
+                continue
+
+            # 2) DiagThermalTest -----------------> .
+            m = p5.match(line)
+            if m:
+                switch_dict.setdefault('tests', {})[int(m.group('test_id'))] = {
+                    'test_name': m.group('test_name'),
+                    'result': results[m.group('result')],
+                }
+                continue
+
+            # 1) DiagGoldPktTest:
+            m = p6.match(line)
+            if m:
+                test_dict = switch_dict.setdefault('tests', {}).setdefault(int(m.group('test_id')), {})
+                test_dict['test_name'] = m.group('test_name')
+                ports = []
+                continue
+
+            # Port  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
+            m = p7.match(line)
+            if m:
+                ports = [int(port) for port in m.group('ports').split()]
+                continue
+
+            # .  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U  U
+            m = p8.match(line)
+            if m and ports:
+                port_results = [results[result] for result in m.group('results').split()]
+                test_dict.setdefault('ports', {}).update(zip(ports, port_results))
+                ports = []
                 continue
 
         return ret_dict

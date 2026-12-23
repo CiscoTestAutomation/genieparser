@@ -1,0 +1,31 @@
+Current bootup diagnostic level: minimal
+
+switch 1:   SerialNo : FOC1234A0BC
+
+  Overall Diagnostic Result for switch 1 : PASS
+  Diagnostic level at card bootup: minimal
+
+  Test results: (. = Pass, F = Fail, U = Untested)
+
+    1) DiagGoldPktTest: 
+
+   Port  1  2  3  4
+   ----------------
+         .  .  U  U 
+
+    2) DiagThermalTest -----------------> .
+
+switch 2:   SerialNo : FOC1234A0BD
+
+  Overall Diagnostic Result for switch 2 : FAIL
+  Diagnostic level at card bootup: minimal
+
+  Test results: (. = Pass, F = Fail, U = Untested)
+
+    1) DiagGoldPktTest: 
+
+   Port  1  2  3  4
+   ----------------
+         .  F  U  U 
+
+    2) DiagThermalTest -----------------> F

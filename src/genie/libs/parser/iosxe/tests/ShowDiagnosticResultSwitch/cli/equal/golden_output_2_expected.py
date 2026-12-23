@@ -1,0 +1,13 @@
+expected_output = {'current_bootup_diagnostic_level': 'minimal',
+ 'switch': {1: {'bootup_diagnostic_level': 'minimal',
+                'overall_result': 'pass',
+                'serial_number': 'FOC1234A0BC',
+                'tests': {1: {'ports': {1: 'pass', 2: 'pass', 3: 'untested', 4: 'untested'},
+                              'test_name': 'DiagGoldPktTest'},
+                          2: {'result': 'pass', 'test_name': 'DiagThermalTest'}}},
+            2: {'bootup_diagnostic_level': 'minimal',
+                'overall_result': 'fail',
+                'serial_number': 'FOC1234A0BD',
+                'tests': {1: {'ports': {1: 'pass', 2: 'fail', 3: 'untested', 4: 'untested'},
+                              'test_name': 'DiagGoldPktTest'},
+                          2: {'result': 'fail', 'test_name': 'DiagThermalTest'}}}}}
