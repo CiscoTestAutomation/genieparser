@@ -1,0 +1,14 @@
+REP Segment 50
+DEVICE_NAME, Te0/0/6 (Intermediate)
+  Failed Port, Reason: Physical link down
+  Bridge MAC: 7488.bb58.39bf
+  Port Number: 00C
+  Port Priority: 800
+  Effective Port Priority: 80000C7488BB5839BF
+  Neighbor Number: Not available
+DEVICE_NAME, Te0/0/7 (Intermediate)
+  Open Port, all vlans forwarding
+  Bridge MAC: 7488.bb58.39bf
+  Port Number: 00D
+  Port Priority: 800
+  Neighbor Number: 2 / [-3]

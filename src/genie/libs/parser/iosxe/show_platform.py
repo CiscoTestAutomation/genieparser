@@ -10157,7 +10157,8 @@ class ShowRepTopologyDetail(ShowRepTopologyDetailSchema):
 
         # Open Port, all vlans forwarding
         # Alternate Port, some vlans blocked
-        p3 = re.compile(r'^(?P<role>(Open|Alternate)) Port, (?P<vlan_status>.+)$')
+        # Failed Port, Reason: Physical link down
+        p3 = re.compile(r'^(?P<role>(Open|Alternate|Failed)) Port, (?P<vlan_status>.+)$')
 
         # Bridge MAC: f80b.cb8f.7bbf
         p4 = re.compile(r'^Bridge MAC: (?P<bridge_mac>[\w\d\.]+)$')
