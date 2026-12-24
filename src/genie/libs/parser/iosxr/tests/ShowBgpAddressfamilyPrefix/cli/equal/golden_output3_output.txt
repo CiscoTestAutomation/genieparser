@@ -1,0 +1,17 @@
+Mon Dec 21 02:46:04.053 UTC
+BGP routing table entry for 198.51.100.0/24
+Versions:
+  Process           bRIB/RIB   SendTblVer
+  Speaker                  7            7
+Last Modified: Dec 21 02:45:13.919 for 00:00:50
+Paths: (1 available, best #1)
+  Advertised IPv4 Unicast paths to update-groups (with more than one peer):
+    0.2
+  Path #1: Received by speaker 0
+  Advertised IPv4 Unicast paths to update-groups (with more than one peer):
+    0.2
+  65100, (Received from a RR-client)
+    10.255.0.1 (metric 2) from 10.255.0.1 (10.255.0.1)
+      Origin IGP, metric 0, localpref 200, valid, internal, best, group-best
+      Received Path ID 0, Local Path ID 1, version 7
+      Community: 65001:100

@@ -1,0 +1,23 @@
+BGP routing table entry for 192.0.2.0/24
+Versions:
+  Process           bRIB/RIB   SendTblVer
+  Speaker                 12           12
+Last Modified: Dec 21 03:00:00.000 for 00:05:00
+Paths: (2 available, best #1)
+  Advertised IPv4 Unicast paths to update-groups (with more than one peer):
+    0.2
+  Path #1: Received by speaker 0
+  Advertised IPv4 Unicast paths to update-groups (with more than one peer):
+    0.2
+  Local, (Received from a RR-client)
+    10.255.0.1 (metric 2) from 10.255.0.1 (10.255.0.1)
+      Origin IGP, metric 0, localpref 200, valid, internal, multipath, best, group-best
+      Received Path ID 0, Local Path ID 1, version 12
+      Community: 65001:100 65001:200 no-export
+      Extended community: RT:65001:100
+  Path #2: Received by speaker 0
+  Not advertised to any peer
+  65100 65200 {65300 65301}
+    10.0.25.1 from 10.0.25.1 (10.255.0.2)
+      Origin IGP, localpref 100, valid, external
+      Received Path ID 0, Local Path ID 0, version 0

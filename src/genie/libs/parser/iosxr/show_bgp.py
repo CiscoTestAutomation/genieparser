@@ -9477,9 +9477,13 @@ class ShowBgpAddressfamilyPrefixSchema(MetaParser):
                                             'bgp_peer_neighbor_ip': str,
                                             Optional('originator'): str,
                                             Optional('received_label'): str,
-                                            'origin_metric': int,
+                                            Optional('origin_metric'): int,
                                             Optional('weight'): int,
-                                            'localpref': int,
+                                            Optional('localpref'): int,
+                                            Optional('route_status'): str,
+                                            Optional('multipath'): bool,
+                                            Optional('community'): ListOf(str),
+                                            Optional('extended_community'): str,
                                             'origin_codes': str,
                                             'status_codes': str,
                                             'received_path_id': int,
@@ -9552,12 +9556,24 @@ class ShowBgpAddressfamilyPrefix(ShowBgpAddressfamilyPrefixSchema):
         # Advertised to CE peers (in unique update groups):
         p5 = re.compile(r'^Advertised\s+to\s+(?P<peer_name>[a-zA-Z0-9]+)\s+peers\s+\(in\s+unique\s+update\s+groups\):$')
 
+        # Advertised IPv4 Unicast paths to update-groups (with more than one peer):
+        # Advertised IPv4 Unicast paths to peers (in unique update groups):
+        p5_1 = re.compile(r'^Advertised\s+.*:$')
+
         # Path #1: Received by speaker 0
         p6 = re.compile(r'^Path\s+#(?P<path_num>\d+):.*$')
 
         # 7000
         # Local
-        p7 = re.compile(r'^(?P<as_path>[a-zA-Z0-9]+)$')
+        # 65001 65001 65001
+        # 200 33299 {27016}
+        # Local, (Received from a RR-client)
+        # 65100, (Received from a RR-client)
+        p7 = re.compile(
+            r'^(?P<as_path>Local|(?:(?:\d+(?:\.\d+)?|\{[\d\s.]+\}|\([\d\s.]+\))'
+            r'(?:\s+(?:\d+(?:\.\d+)?|\{[\d\s.]+\}|\([\d\s.]+\)))*))'
+            r'(?:,\s*(?P<route_status>\(.+\)))?$'
+        )
 
         # 50.1.1.1 (metric 4) from 50.1.1.8 (50.1.1.1)
         # 2000:90:33:1::2 from 2000:90:33:1::2 (70.3.3.3)
@@ -9576,6 +9592,7 @@ class ShowBgpAddressfamilyPrefix(ShowBgpAddressfamilyPrefixSchema):
                          r'(?: +(?P<valid>valid?),)?'
                          r'(?: (?P<redistributed>redistributed?),)?'
                          r'(?: +(?P<state>(internal|external|local)?),)?(\,*)?'
+                         r'(?: +(?P<multipath>multipath),?)?'
                          r'(?: (?P<best>best))?(\,*)?'
                          r'(?: (?P<group_best>group-best?),*)?'
                          r'(?: (?P<backup>backup),*)?'
@@ -9590,6 +9607,10 @@ class ShowBgpAddressfamilyPrefix(ShowBgpAddressfamilyPrefixSchema):
 
         # Extended community: RT:100:1001
         p11 = re.compile(r'^Extended\s+community:(?:\s+(?P<extended_community>.*))?$')
+
+        # Community: 65001:100
+        # Community: 65001:100 65001:200 no-export
+        p11_1 = re.compile(r'^Community:\s*(?P<community>.+)$')
 
         # Originator: 50.1.1.1, Cluster list: 50.1.1.8
         # Originator: 10.0.0.3, Cluster list: 10.0.0.11, 10.0.0.13
@@ -9611,14 +9632,28 @@ class ShowBgpAddressfamilyPrefix(ShowBgpAddressfamilyPrefixSchema):
         # Initialize dictionary
 
         next_line_update_group = False
+        adv_indent = None
+        each_path_dict = None
+        as_path_dict = None
+        next_hop_dict = None
+        route_status = None
         if address_family:
             if 'ipv4' in address_family:
                 address_family = 'ipv4 unicast'
             elif 'ipv6' in address_family:
                 address_family = 'ipv6 unicast'
 
-        for line in out.splitlines():
-            line = line.strip()
+        for raw_line in out.splitlines():
+            indent = len(raw_line) - len(raw_line.lstrip(' '))
+            line = raw_line.strip()
+            if not line:
+                continue
+
+            if next_line_update_group:
+                if adv_indent is not None and indent > adv_indent:
+                    continue
+                next_line_update_group = False
+                adv_indent = None
 
             # BGP routing table entry for 101.0.0.1/32
             m = p1.match(line)
@@ -9650,6 +9685,7 @@ class ShowBgpAddressfamilyPrefix(ShowBgpAddressfamilyPrefixSchema):
             m = p4.match(line)
             if m:
                 next_line_update_group = False
+                adv_indent = None
                 continue
 
             # Advertised to PE peers (in unique update groups):
@@ -9659,6 +9695,15 @@ class ShowBgpAddressfamilyPrefix(ShowBgpAddressfamilyPrefixSchema):
                 group = m.groupdict()
                 peer_name = group['peer_name']
                 next_line_update_group = True
+                adv_indent = indent
+                continue
+
+            # Advertised IPv4 Unicast paths to update-groups (with more than one peer):
+            # Advertised IPv4 Unicast paths to peers (in unique update groups):
+            m = p5_1.match(line)
+            if m:
+                next_line_update_group = True
+                adv_indent = indent
                 continue
 
             # Path #1: Received by speaker 0
@@ -9666,32 +9711,51 @@ class ShowBgpAddressfamilyPrefix(ShowBgpAddressfamilyPrefixSchema):
             if m:
                 group = m.groupdict()
                 path = int(group['path_num'])
-                each_path_dict = paths_dict.setdefault('path', {}).setdefault(path,{})
+                each_path_dict = paths_dict.setdefault('path', {}).setdefault(path, {})
+                as_path_dict = None
+                next_hop_dict = None
+                route_status = None
+                next_line_update_group = False
+                adv_indent = None
                 continue
 
             # 7000
             # Local
-            m = p7.match(line)
-            if m:
-                group = m.groupdict()
-                as_path = group['as_path']
-                as_path_dict = each_path_dict.setdefault('as_path', {}).setdefault(as_path, {})
-                continue
+            # 65001 65001 65001
+            # 200 33299 {27016}
+            # Local, (Received from a RR-client)
+            # 65100, (Received from a RR-client)
+            if each_path_dict is not None and as_path_dict is None:
+                m = p7.match(line)
+                if m:
+                    group = m.groupdict()
+                    as_path = ' '.join(group['as_path'].split())
+                    as_path_dict = each_path_dict.setdefault('as_path', {}).setdefault(as_path, {})
+                    raw_status = group.get('route_status')
+                    if raw_status:
+                        single_paren = re.fullmatch(r'\(([^()]+)\)', raw_status.strip())
+                        route_status = single_paren.group(1).strip() if single_paren else raw_status.strip()
+                    else:
+                        route_status = None
+                    continue
 
             # 50.1.1.1 (metric 4) from 50.1.1.8 (50.1.1.1)
             # 2000:90:33:1::2 from 2000:90:33:1::2 (70.3.3.3)
             # :: from :: (50.1.1.4)
-            m = p8.match(line)
-            if m:
-                group = m.groupdict()
-                bgp_peer_neighbor_ip = group['bgp_peer_neighbor_ip']
-                next_hop_dict = as_path_dict.setdefault('bgp_peer_neighbor_ip', {}).setdefault(bgp_peer_neighbor_ip, {})
-                if group['metric']:
-                    next_hop_dict['metric'] = int(group['metric'])
-                next_hop_dict['bgp_peer_neighbor_ip'] = bgp_peer_neighbor_ip
-                next_hop_dict['origin_neighbors_ip'] = group['origin_neighbors_ip']
-                next_hop_dict['origin_router_id'] = group['origin_router_id']
-                continue
+            if as_path_dict is not None:
+                m = p8.match(line)
+                if m:
+                    group = m.groupdict()
+                    bgp_peer_neighbor_ip = group['bgp_peer_neighbor_ip']
+                    next_hop_dict = as_path_dict.setdefault('bgp_peer_neighbor_ip', {}).setdefault(bgp_peer_neighbor_ip, {})
+                    if group['metric']:
+                        next_hop_dict['metric'] = int(group['metric'])
+                    next_hop_dict['bgp_peer_neighbor_ip'] = bgp_peer_neighbor_ip
+                    next_hop_dict['origin_neighbors_ip'] = group['origin_neighbors_ip']
+                    next_hop_dict['origin_router_id'] = group['origin_router_id']
+                    if route_status:
+                        next_hop_dict['route_status'] = route_status
+                    continue
 
             # Origin incomplete, metric 0, localpref 100, valid, internal, best, group-best, import-candidate, imported
             # Origin IGP, metric 0, localpref 100, valid, external, best, group-best, import-candidate
@@ -9718,6 +9782,8 @@ class ShowBgpAddressfamilyPrefix(ShowBgpAddressfamilyPrefixSchema):
 
                 if group['valid']:
                     status_codes += '*'
+                if group['multipath']:
+                    next_hop_dict['multipath'] = True
                 if group['best']:
                     status_codes = status_codes.rstrip()
                     status_codes += '>'
@@ -9742,7 +9808,16 @@ class ShowBgpAddressfamilyPrefix(ShowBgpAddressfamilyPrefixSchema):
             if m:
                 group = m.groupdict()
                 value = group['extended_community']
-                next_hop_dict['extended_community'] = value
+                if value:
+                    next_hop_dict['extended_community'] = value.strip()
+                continue
+
+            # Community: 65001:100
+            m = p11_1.match(line)
+            if m:
+                communities = m.groupdict()['community'].split()
+                if communities:
+                    next_hop_dict['community'] = communities
                 continue
 
             # Originator: 50.1.1.1, Cluster list: 50.1.1.8
