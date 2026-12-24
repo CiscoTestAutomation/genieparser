@@ -76,7 +76,6 @@ expected_output = {
                                             "status_codes": "*>",
                                             "refresh_epoch": 1,
                                             "route_info": "150",
-                                            "route_status": "received-only",
                                             "ext_community": "RT:23456:210010 ENCAP:8 EVPN Mcast Flags:1",
                                             "pmsi": {
                                                 "tun_type": "IR",
@@ -138,7 +137,6 @@ expected_output = {
                                             "status_codes": "* ",
                                             "refresh_epoch": 1,
                                             "route_info": "150",
-                                            "route_status": "received-only",
                                             "ext_community": "RT:23456:200051 ENCAP:8 EVPN Mcast Flags:1",
                                             "pmsi": {
                                                 "tun_type": "IR",
@@ -184,7 +182,6 @@ expected_output = {
                                             "status_codes": "*>",
                                             "refresh_epoch": 1,
                                             "route_info": "150",
-                                            "route_status": "received-only",
                                             "ext_community": "RT:23456:200051 ENCAP:8 EVPN Mcast Flags:1",
                                             "pmsi": {
                                                 "tun_type": "IR",
@@ -246,7 +243,6 @@ expected_output = {
                                             "status_codes": "* ",
                                             "refresh_epoch": 1,
                                             "route_info": "150",
-                                            "route_status": "received-only",
                                             "ext_community": "RT:23456:200052 ENCAP:8 EVPN Mcast Flags:1",
                                             "pmsi": {
                                                 "tun_type": "IR",
@@ -292,7 +288,6 @@ expected_output = {
                                             "status_codes": "*>",
                                             "refresh_epoch": 1,
                                             "route_info": "150",
-                                            "route_status": "received-only",
                                             "ext_community": "RT:23456:200052 ENCAP:8 EVPN Mcast Flags:1",
                                             "pmsi": {
                                                 "tun_type": "IR",
@@ -354,7 +349,6 @@ expected_output = {
                                             "status_codes": "* ",
                                             "refresh_epoch": 1,
                                             "route_info": "150",
-                                            "route_status": "received-only",
                                             "ext_community": "RT:23456:200053 ENCAP:8 EVPN Mcast Flags:1",
                                             "pmsi": {
                                                 "tun_type": "IR",
@@ -400,7 +394,6 @@ expected_output = {
                                             "status_codes": "*>",
                                             "refresh_epoch": 1,
                                             "route_info": "150",
-                                            "route_status": "received-only",
                                             "ext_community": "RT:23456:200053 ENCAP:8 EVPN Mcast Flags:1",
                                             "pmsi": {
                                                 "tun_type": "IR",
@@ -462,7 +455,6 @@ expected_output = {
                                             "status_codes": "* ",
                                             "refresh_epoch": 1,
                                             "route_info": "150",
-                                            "route_status": "received-only",
                                             "ext_community": "RT:23456:200054 ENCAP:8 EVPN Mcast Flags:1",
                                             "pmsi": {
                                                 "tun_type": "IR",
@@ -508,7 +500,6 @@ expected_output = {
                                             "status_codes": "*>",
                                             "refresh_epoch": 1,
                                             "route_info": "150",
-                                            "route_status": "received-only",
                                             "ext_community": "RT:23456:200054 ENCAP:8 EVPN Mcast Flags:1",
                                             "pmsi": {
                                                 "tun_type": "IR",
@@ -570,7 +561,6 @@ expected_output = {
                                             "status_codes": "* ",
                                             "refresh_epoch": 1,
                                             "route_info": "150",
-                                            "route_status": "received-only",
                                             "ext_community": "RT:23456:200064 ENCAP:8 EVPN Mcast Flags:1",
                                             "pmsi": {
                                                 "tun_type": "IR",
@@ -616,7 +606,6 @@ expected_output = {
                                             "status_codes": "*>",
                                             "refresh_epoch": 1,
                                             "route_info": "150",
-                                            "route_status": "received-only",
                                             "ext_community": "RT:23456:200064 ENCAP:8 EVPN Mcast Flags:1",
                                             "pmsi": {
                                                 "tun_type": "IR",
@@ -678,7 +667,6 @@ expected_output = {
                                             "status_codes": "* ",
                                             "refresh_epoch": 1,
                                             "route_info": "150",
-                                            "route_status": "received-only",
                                             "ext_community": "RT:23456:200069 ENCAP:8 EVPN Mcast Flags:1",
                                             "pmsi": {
                                                 "tun_type": "IR",
@@ -724,7 +712,6 @@ expected_output = {
                                             "status_codes": "*>",
                                             "refresh_epoch": 1,
                                             "route_info": "150",
-                                            "route_status": "received-only",
                                             "ext_community": "RT:23456:200069 ENCAP:8 EVPN Mcast Flags:1",
                                             "pmsi": {
                                                 "tun_type": "IR",

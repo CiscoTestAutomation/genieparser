@@ -968,10 +968,13 @@ class ShowBgpDetailSuperParser(ShowBgpAllDetailSchema):
         # 4210105002 4210105502 4210105001 4210105507 4210105007 4210105220 65000 65151 65501, (aggregated by 65251 10.160.0.61), (received & used)
         # 4210105002 4210105502 4210105001 4210105507 4210105007 4210105220 65000 65151 65501, (aggregated by 65251 2001:db8:4::1), (received & used)
         # 4210105002 4210105502 4210105001 4210105507 4210105007 4210105220 65000 65151 65501, (aggregated by 65251 FE80:CD00:0:CDE:1257:0:211E:729C), (received & used)
-        p17 = re.compile(r'^(?P<route_info>[a-zA-Z0-9\-\.\{\}\s\(\)\/\:\[\]]+)'
-                       r'(\,)?(?: +\(aggregated +by +(?P<aggregated_by>[\w\s\.\:]'
-                       r'+)\)(\,))?(?: +(?P<route_status>[A-Za-z0-9\.\:\/\(\)\s'
-                       r'\[\]\-\&]+))?$')
+        as_token = r'(?:\d+(?:\.\d+)?|\{[\d\.,\s]+\}|\([\d\.\s]+\)|\[[\d\.,\s]+\])'
+        p17 = re.compile(
+            r'^(?P<route_info>Local|' + as_token + r'(?:\s+' + as_token + r')*)'
+            r'(?:,(?!$)(?: +\(aggregated +by +(?P<aggregated_by>[\w\s\.\:]+)\),?)?'
+            r'(?: +(?P<route_status>(?:\([\w\.\:\/\(\)\s\[\]\-\&]+\)|'
+            r'imported +(?:safety +)?path +from +[\w\.\:\/\(\)\s\[\]\-\&\*]+)))?)?$'
+        )
         
         # mpls labels in/out nolabel/64402
         p18 = re.compile(r'^mpls +labels +in\/out +(?P<in>\w+)\/(?P<out>\w+)$')
@@ -1119,6 +1122,13 @@ class ShowBgpDetailSuperParser(ShowBgpAllDetailSchema):
             if m:
                 update_group = 0
                 index = 0
+                refresh_epoch = None
+                route_info = ''
+                route_status = ''
+                imported_path_from = ''
+                imported_safety_path = False
+                aggregated_by_as = ''
+                aggregated_by_address = ''
                 prefixes = m.groupdict()['router_id']
                 prefixes = prefixes.replace('[', '')
                 prefixes = prefixes.replace(']', '')
@@ -1130,6 +1140,13 @@ class ShowBgpDetailSuperParser(ShowBgpAllDetailSchema):
             if m:
                 update_group = 0
                 index = 0
+                refresh_epoch = None
+                route_info = ''
+                route_status = ''
+                imported_path_from = ''
+                imported_safety_path = False
+                aggregated_by_as = ''
+                aggregated_by_address = ''
                 prefixes = m.groupdict()['router_id']
                 prefixes = prefixes.replace('[', '')
                 prefixes = prefixes.replace(']', '')
@@ -1154,6 +1171,13 @@ class ShowBgpDetailSuperParser(ShowBgpAllDetailSchema):
                 nlri_data = {}
                 update_group = 0
                 index = 0
+                refresh_epoch = None
+                route_info = ''
+                route_status = ''
+                imported_path_from = ''
+                imported_safety_path = False
+                aggregated_by_as = ''
+                aggregated_by_address = ''
                 prefixes = m.groupdict()['router_id']
                 if prefixes.startswith('[6]'):
                     # BGP routing table entry for [6][7.7.7.7:11][0][32][10.10.10.10][32][19.0.101.1][32][224.0.0.1]/27, version 27
@@ -1486,6 +1510,14 @@ class ShowBgpDetailSuperParser(ShowBgpAllDetailSchema):
                 if aggregated_by_address:
                     subdict['aggregated_by_address'] = aggregated_by_address
 
+                refresh_epoch = None
+                route_info = ''
+                route_status = ''
+                imported_path_from = ''
+                imported_safety_path = False
+                aggregated_by_as = ''
+                aggregated_by_address = ''
+
                 continue
 
             # Advertised to update-groups:
@@ -1522,6 +1554,12 @@ class ShowBgpDetailSuperParser(ShowBgpAllDetailSchema):
             if m:
                 refresh_epoch_flag = True
                 refresh_epoch = int(m.groupdict()['refresh_epoch'])
+                route_info = ''
+                route_status = ''
+                imported_path_from = ''
+                imported_safety_path = False
+                aggregated_by_as = ''
+                aggregated_by_address = ''
                 continue
 
             # Extended Community: RT:65535:1 ENCAP:8 Router MAC:001E.7AFF.FCD2
@@ -1699,27 +1737,33 @@ class ShowBgpDetailSuperParser(ShowBgpAllDetailSchema):
             # 4210105002 4210105502 4210105001 4210105507 4210105007 4210105220 65000 65151 65501, (aggregated by 65251 2001:db8:4::1), (received & used)
             # 4210105002 4210105502 4210105001 4210105507 4210105007 4210105220 65000 65151 65501, (aggregated by 65251 FE80:CD00:0:CDE:1257:0:211E:729C), (received & used)
             m = p17.match(line)
-            if m and refresh_epoch_flag or m and m.groupdict()['route_info']:
+            if m:
                 group = m.groupdict()
                 route_info = group['route_info']
+                route_status = ''
+                imported_path_from = ''
+                imported_safety_path = False
+                aggregated_by_as = ''
+                aggregated_by_address = ''
 
                 if group['route_status']:
                     temp_route_status = group['route_status'].strip(' ')
                     if temp_route_status.startswith('(') and temp_route_status.endswith(')'):
                         route_status = temp_route_status.strip("()")
-                    elif 'imported path from' in temp_route_status:
-                        imported_path_from = temp_route_status.lstrip('imported path from')
+                    elif temp_route_status.startswith('imported path from'):
+                        imported_path_from = re.sub(r'^imported +path +from +', '', temp_route_status)
                         imported_safety_path = False
                         route_status = ''
-                    elif 'imported safety path from' in temp_route_status:
-                        imported_path_from = temp_route_status.lstrip('imported safety path from')
+                    elif temp_route_status.startswith('imported safety path from'):
+                        imported_path_from = re.sub(r'^imported +safety +path +from +', '', temp_route_status)
                         imported_safety_path = True
                         route_status = ''
 
                 if group['aggregated_by']:
-                    output = group['aggregated_by'].split(' ')
-                    aggregated_by_as = output[0]
-                    aggregated_by_address = output[1]
+                    agg_parts = group['aggregated_by'].split()
+                    if len(agg_parts) >= 2:
+                        aggregated_by_as = agg_parts[0]
+                        aggregated_by_address = agg_parts[1]
 
                 refresh_epoch_flag = False
                 continue

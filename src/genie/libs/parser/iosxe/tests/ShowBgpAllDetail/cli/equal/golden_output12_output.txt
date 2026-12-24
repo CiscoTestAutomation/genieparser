@@ -1,0 +1,35 @@
+show bgp all detail
+For address family: IPv4 Unicast
+
+BGP routing table entry for 10.1.0.0/24, version 5
+Paths: (2 available, best #1, table default)
+  Advertised to update-groups:
+     1
+  Refresh Epoch 1
+  65000.10 33299 {27016} (65001 65002), (aggregated by 65251 10.160.0.61), (received & used)
+    10.0.0.1 from 10.0.0.1 (1.1.1.1)
+      Origin IGP, metric 0, localpref 100, valid, external, best
+      rx pathid: 0, tx pathid: 0x0
+      Updated on Jun 7 2021 16:17:01 UTC
+  Refresh Epoch 2
+  Local
+    0.0.0.0 from 0.0.0.0 (2.2.2.2)
+      Origin incomplete, localpref 100, weight 32768, valid, sourced, local
+      rx pathid: 0, tx pathid: 0
+      Updated on Jun 7 2021 16:17:02 UTC
+BGP routing table entry for 10.2.0.0/24, version 6
+Paths: (2 available, best #1, table default)
+  Advertised to update-groups:
+     1
+  Refresh Epoch 1
+  65000.10, imported path from 100:1:10.2.0.0/24 (VRF_1)
+    10.0.0.2 from 10.0.0.2 (3.3.3.3)
+      Origin IGP, metric 0, localpref 100, valid, external, best
+      rx pathid: 0, tx pathid: 0x0
+      Updated on Jun 7 2021 16:17:03 UTC
+  Refresh Epoch 2
+  Local
+    0.0.0.0 from 0.0.0.0 (4.4.4.4)
+      Origin incomplete, localpref 100, weight 32768, valid, sourced, local
+      rx pathid: 0, tx pathid: 0
+      Updated on Jun 7 2021 16:17:04 UTC

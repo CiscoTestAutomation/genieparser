@@ -35,7 +35,8 @@ expected_output = {
                                             "origin_codes": "?",
                                             "status_codes": "*>",
                                             "refresh_epoch": 1,
-                                            "route_info": "show ip bgp l2vpn evpn evi 5 route-type 6",
+                                            "route_info": "Local",
+                                            "imported_path_from": "[6][1.1.1.2:5][0][0][*][32][239.1.105.1][32][1.1.1.3]/23 (global)",
                                             "igmpmld": {
                                                 "version": "v2"
                                             },
