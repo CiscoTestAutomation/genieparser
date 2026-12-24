@@ -4734,7 +4734,7 @@ class ShowBgpInstanceSummary(ShowBgpInstanceSummarySchema):
                          r' *(?P<bgp_table_version>[0-9]+)$')
         p13 = re.compile(r'^\s*BGP *NSR *Initial *initsync *version'
                          r' *(?P<nsr_initial_initsync_version>[0-9]+)'
-                         r' *\((?P<nsr_initial_init_ver_status>[a-zA-Z]+)\)$')
+                         r' *\((?P<nsr_initial_init_ver_status>[a-zA-Z\s]+)\)$')
         p14 = re.compile(r'^\s*BGP *NSR/ISSU *Sync-Group *versions'
                          r' *(?P<nsr_issu_sync_group_versions>[0-9\/]+)$')
         p15 = re.compile(
@@ -4804,29 +4804,28 @@ class ShowBgpInstanceSummary(ShowBgpInstanceSummarySchema):
             m = p2.match(line)
             if m:
                 vrf = m.groupdict()['vrf']
-                if 'vrf' not in bgp_instance_summary_dict['instance'][instance]:
-                    bgp_instance_summary_dict['instance'][instance]['vrf'] = {}
-                if vrf not in bgp_instance_summary_dict['instance'][instance]['vrf']:
-                    bgp_instance_summary_dict['instance'][instance]['vrf'][vrf] = {}
+                vrf_dict = bgp_instance_summary_dict.setdefault('instance', {}) \
+                    .setdefault(instance, {}) \
+                    .setdefault('vrf', {}) \
+                    .setdefault(vrf, {})
                 # Address family is default - init af dictionary here
                 if vrf_type == 'vrf' and af_default:
                     address_family = af_default
                     original_address_family = address_family
-                    if 'address_family' not in bgp_instance_summary_dict['instance'][instance]['vrf'][vrf]:
-                        bgp_instance_summary_dict['instance'][instance]['vrf'][vrf]['address_family'] = {}
-                    if address_family not in bgp_instance_summary_dict['instance'][instance]['vrf'][vrf]['address_family']:
-                        bgp_instance_summary_dict['instance'][instance]['vrf'][vrf]['address_family'][address_family] = {}
-                        continue
+                    vrf_dict.setdefault('address_family', {}).setdefault(address_family, {})
+                continue
 
             # Address Family: VPNv4 Unicast
 
             m = p3.match(line)
             if m:
                 address_family = m.groupdict()['address_family'].lower()
-                if 'address_family' not in bgp_instance_summary_dict['instance'][instance]['vrf'][vrf]:
-                    bgp_instance_summary_dict['instance'][instance]['vrf'][vrf]['address_family'] = {}
-                if address_family not in bgp_instance_summary_dict['instance'][instance]['vrf'][vrf]['address_family']:
-                    bgp_instance_summary_dict['instance'][instance]['vrf'][vrf]['address_family'][address_family] = {}
+                bgp_instance_summary_dict.setdefault('instance', {}) \
+                    .setdefault(instance, {}) \
+                    .setdefault('vrf', {}) \
+                    .setdefault(vrf, {}) \
+                    .setdefault('address_family', {}) \
+                    .setdefault(address_family, {})
                 continue
 
             # BGP VRF VRF1, state: Active
@@ -4835,17 +4834,18 @@ class ShowBgpInstanceSummary(ShowBgpInstanceSummarySchema):
             m = p4.match(line)
             if m:
                 if not vrf:
-                    vrf_dict = bgp_instance_summary_dict.setdefault('instance', {}).setdefault(instance, {}).setdefault('vrf', {}).setdefault(input_vrf,{})
+                    vrf_dict = bgp_instance_summary_dict.setdefault('instance', {}).setdefault(instance, {}).setdefault('vrf', {}).setdefault(input_vrf, {})
                     if vrf_type == 'vrf' and af_default:
                         address_family = af_default
                         vrf_dict.setdefault('address_family', {}).setdefault(address_family, {})
                     vrf = input_vrf
                 else:
-                    vrf_dict = bgp_instance_summary_dict['instance'][instance]['vrf'][vrf]
+                    vrf_dict = bgp_instance_summary_dict.setdefault('instance', {}).setdefault(instance, {}).setdefault('vrf', {}).setdefault(vrf, {})
                 bgp_vrf = m.groupdict()['bgp_vrf'].lower()
                 vrf_state = m.groupdict()['vrf_state'].lower()
-                vrf_dict['address_family'][address_family]['bgp_vrf'] = bgp_vrf
-                vrf_dict['address_family'][address_family]['vrf_state'] = vrf_state
+                af_dict = vrf_dict.setdefault('address_family', {}).setdefault(address_family, {})
+                af_dict['bgp_vrf'] = bgp_vrf
+                af_dict['vrf_state'] = vrf_state
                 continue
 
             # BGP Route Distinguisher: 200:1
@@ -4853,7 +4853,13 @@ class ShowBgpInstanceSummary(ShowBgpInstanceSummarySchema):
             m = p5.match(line)
             if m:
                 route_distinguisher = str(m.groupdict()['route_distinguisher'])
-                bgp_instance_summary_dict['instance'][instance]['vrf'][vrf]['address_family'][address_family]['route_distinguisher'] = route_distinguisher
+                af_dict = bgp_instance_summary_dict.setdefault('instance', {}) \
+                    .setdefault(instance, {}) \
+                    .setdefault('vrf', {}) \
+                    .setdefault(vrf, {}) \
+                    .setdefault('address_family', {}) \
+                    .setdefault(address_family, {})
+                af_dict['route_distinguisher'] = route_distinguisher
                 continue
 
             # VRF ID: 0x60000001
@@ -4861,7 +4867,13 @@ class ShowBgpInstanceSummary(ShowBgpInstanceSummarySchema):
             m = p6.match(line)
             if m:
                 vrf_id = str(m.groupdict()['vrf_id'])
-                bgp_instance_summary_dict['instance'][instance]['vrf'][vrf]['address_family'][address_family]['vrf_id'] = vrf_id
+                af_dict = bgp_instance_summary_dict.setdefault('instance', {}) \
+                    .setdefault(instance, {}) \
+                    .setdefault('vrf', {}) \
+                    .setdefault(vrf, {}) \
+                    .setdefault('address_family', {}) \
+                    .setdefault(address_family, {})
+                af_dict['vrf_id'] = vrf_id
                 continue
 
             # BGP router identifier 10.229.11.11, local AS number 100
@@ -4928,7 +4940,7 @@ class ShowBgpInstanceSummary(ShowBgpInstanceSummarySchema):
             m = p13.match(line)
             if m:
                 nsr_initial_initsync_version = int(m.groupdict()['nsr_initial_initsync_version'])
-                nsr_initial_init_ver_status = str(m.groupdict()['nsr_initial_init_ver_status']).lower()
+                nsr_initial_init_ver_status = str(m.groupdict()['nsr_initial_init_ver_status']).strip().lower()
                 bgp_instance_summary_dict['instance'][instance]['vrf'][vrf]['address_family'][address_family]['nsr_initial_initsync_version'] = nsr_initial_initsync_version
                 bgp_instance_summary_dict['instance'][instance]['vrf'][vrf]['address_family'][address_family]['nsr_initial_init_ver_status'] = nsr_initial_init_ver_status
                 continue
@@ -4979,14 +4991,10 @@ class ShowBgpInstanceSummary(ShowBgpInstanceSummarySchema):
             # 2001:db8:20:1:5::5
 
             m = p17_1.match(line)
-            if m:
+            if m and ('.' in m.groupdict()['neighbor'] or ':' in m.groupdict()['neighbor']):
                 neighbor = str(m.groupdict()['neighbor'])
                 data_on_nextline = True
-                if 'neighbor' not in bgp_instance_summary_dict['instance'][instance]['vrf'][vrf]:
-                    bgp_instance_summary_dict['instance'][instance]['vrf'][vrf]['neighbor'] = {}
-                if neighbor not in bgp_instance_summary_dict['instance'][instance]['vrf'][vrf]['neighbor']:
-                    bgp_instance_summary_dict['instance'][instance]['vrf'][vrf]['neighbor'][neighbor] = {}
-                    continue
+                continue
 
             # Neighbor        Spk    AS         msg_rcvd msg_sent   TblVer  InQ OutQ  Up/Down  St/PfxRcd
             #                   3   200             0       0        0    0    0 00:00:00 Idle
@@ -4996,27 +5004,32 @@ class ShowBgpInstanceSummary(ShowBgpInstanceSummarySchema):
             m = p17_2.match(line)
             if m and data_on_nextline:
                 data_on_nextline = False
-                if 'address_family' not in bgp_instance_summary_dict['instance'][instance]['vrf'][vrf]['neighbor'][neighbor]:
-                    bgp_instance_summary_dict['instance'][instance]['vrf'][vrf]['neighbor'][neighbor]['address_family'] = {}
-                if address_family not in bgp_instance_summary_dict['instance'][instance]['vrf'][vrf]['neighbor'][neighbor]['address_family']:
-                    bgp_instance_summary_dict['instance'][instance]['vrf'][vrf]['neighbor'][neighbor]['address_family'][address_family] = {}
+                nbr_dict = bgp_instance_summary_dict.setdefault('instance', {}) \
+                    .setdefault(instance, {}) \
+                    .setdefault('vrf', {}) \
+                    .setdefault(vrf, {}) \
+                    .setdefault('neighbor', {}) \
+                    .setdefault(neighbor, {})
+                af_nbr_dict = nbr_dict.setdefault('address_family', {}).setdefault(address_family, {})
 
                 try:
-                    bgp_instance_summary_dict['instance'][instance]['vrf'][vrf]['neighbor'][neighbor]['remote_as'] = int(m.groupdict()['remote_as'])
-                except:
-                    bgp_instance_summary_dict['instance'][instance]['vrf'][vrf]['neighbor'][neighbor]['remote_as'] = m.groupdict()['remote_as']
+                    nbr_dict['remote_as'] = int(m.groupdict()['remote_as'])
+                except ValueError:
+                    nbr_dict['remote_as'] = m.groupdict()['remote_as']
 
                 if route_distinguisher is not None:
-                        bgp_instance_summary_dict['instance'][instance]['vrf'][vrf]['neighbor'][neighbor]['address_family'][address_family]['route_distinguisher'] =  route_distinguisher
-                bgp_instance_summary_dict['instance'][instance]['vrf'][vrf]['neighbor'][neighbor]['address_family'][address_family]['spk'] = int(m.groupdict()['spk'])
-                bgp_instance_summary_dict['instance'][instance]['vrf'][vrf]['neighbor'][neighbor]['address_family'][address_family]['msg_rcvd'] = int(m.groupdict()['msg_rcvd'])
-                bgp_instance_summary_dict['instance'][instance]['vrf'][vrf]['neighbor'][neighbor]['address_family'][address_family]['msg_sent'] = int(m.groupdict()['msg_sent'])
-                bgp_instance_summary_dict['instance'][instance]['vrf'][vrf]['neighbor'][neighbor]['address_family'][address_family]['tbl_ver'] = int(m.groupdict()['tbl_ver'])
-                bgp_instance_summary_dict['instance'][instance]['vrf'][vrf]['neighbor'][neighbor]['address_family'][address_family]['input_queue'] = int(m.groupdict()['input_queue'])
-                bgp_instance_summary_dict['instance'][instance]['vrf'][vrf]['neighbor'][neighbor]['address_family'][address_family]['output_queue'] = int(m.groupdict()['output_queue'])
-                bgp_instance_summary_dict['instance'][instance]['vrf'][vrf]['neighbor'][neighbor]['address_family'][address_family]['up_down'] =  str(m.groupdict()['up_down'])
-                bgp_instance_summary_dict['instance'][instance]['vrf'][vrf]['neighbor'][neighbor]['address_family'][address_family]['state_pfxrcd'] = str(m.groupdict()['state_pfxrcd'])
+                    af_nbr_dict['route_distinguisher'] = route_distinguisher
+                af_nbr_dict['spk'] = int(m.groupdict()['spk'])
+                af_nbr_dict['msg_rcvd'] = int(m.groupdict()['msg_rcvd'])
+                af_nbr_dict['msg_sent'] = int(m.groupdict()['msg_sent'])
+                af_nbr_dict['tbl_ver'] = int(m.groupdict()['tbl_ver'])
+                af_nbr_dict['input_queue'] = int(m.groupdict()['input_queue'])
+                af_nbr_dict['output_queue'] = int(m.groupdict()['output_queue'])
+                af_nbr_dict['up_down'] = str(m.groupdict()['up_down'])
+                af_nbr_dict['state_pfxrcd'] = str(m.groupdict()['state_pfxrcd'])
                 continue
+            if data_on_nextline:
+                data_on_nextline = False
 
             # Neighbor        Spk    AS msg_rcvd msg_sent   TblVer  InQ OutQ  Up/Down  St/PfxRcd
             # 10.1.5.5          0   200      60      62       63    0    0 00:57:32          0
@@ -6882,7 +6895,10 @@ class ShowBgpSummary(ShowBgpInstanceSummary):
         else:
             cmd = self.cli_command[1]
 
-        out = output or self.device.execute(cmd)
+        if output is None:
+            out = self.device.execute(cmd)
+        else:
+            out = output
         if not address_family:
             address_family = 'ipv4 unicast'
 
@@ -6900,7 +6916,10 @@ class ShowBgpL2vpnEvpnSummary(ShowBgpInstanceSummary):
 
     def cli(self, output=None):
 
-        out = self.device.execute(self.cli_command[0])
+        if output is None:
+            out = self.device.execute(self.cli_command[0])
+        else:
+            out = output
 
         # Call super
         return super().cli(output=out, address_family='l2vpn evpn')

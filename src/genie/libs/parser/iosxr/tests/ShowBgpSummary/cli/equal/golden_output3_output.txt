@@ -1,0 +1,44 @@
+Mon Dec 21 02:46:10.129 UTC
+
+Address Family: IPv4 Unicast
+----------------------------
+BGP router identifier 10.255.0.1, local AS number 65001
+BGP generic scan interval 60 secs
+Non-stop routing is enabled
+BGP table state: Active
+Table ID: 0xe0000000   RD version: 7
+BGP main routing table version 7
+BGP NSR Initial initsync version 5 (Reached)
+BGP NSR/ISSU Sync-Group versions 0/0
+BGP scan interval 60 secs
+
+BGP is operating in STANDALONE mode.
+
+
+Process    RcvTblVer     bRIB/RIB     LabelVer    ImportVer    SendTblVer   StandbyVer
+Speaker            7             7             7             7             7             0
+
+Neighbor        Spk    AS MsgRcvd MsgSent       TblVer  InQ OutQ  Up/Down  St/PfxRcd
+10.0.15.2         0 65100       6       7            7    0    0 00:02:22          2
+
+VRF: VRF1
+---------
+BGP VRF VRF1, state: Active
+BGP Route Distinguisher: 65001:100
+VRF ID: 0x60000001
+BGP router identifier 10.255.0.1, local AS number 65001
+Non-stop routing is enabled
+BGP table state: Active
+Table ID: 0xe0011110   RD version: 19
+BGP main routing table version 1
+BGP NSR Initial initsync version 18 (Reached)
+BGP NSR/ISSU Sync-Group versions 0/0
+
+BGP is operating in STANDALONE mode.
+
+
+Process    RcvTblVer   bRIB/RIB   LabelVer  ImportVer  SendTblVer  StandbyVer
+Speaker            1          1          1          1           1           0
+
+Neighbor        Spk    AS MsgRcvd MsgSent       TblVer  InQ OutQ  Up/Down  St/PfxRcd
+10.10.1.2         0 65200       3       4            1    0    0 00:01:00          1
