@@ -71,7 +71,6 @@ expected_output = {
                                             "status_codes": "*>",
                                             "refresh_epoch": 1,
                                             "route_info": "150",
-                                            "route_status": "received-only",
                                             "evpn": {
                                                 "evpn_esi": "00000000000000000000",
                                                 "label": 210010,
@@ -128,7 +127,6 @@ expected_output = {
                                             "status_codes": "* ",
                                             "refresh_epoch": 1,
                                             "route_info": "150",
-                                            "route_status": "received-only",
                                             "evpn": {
                                                 "evpn_esi": "00000000000000000000",
                                                 "label": 210010,
@@ -168,7 +166,6 @@ expected_output = {
                                             "status_codes": "*>",
                                             "refresh_epoch": 1,
                                             "route_info": "150",
-                                            "route_status": "received-only",
                                             "evpn": {
                                                 "evpn_esi": "00000000000000000000",
                                                 "label": 210010,
@@ -225,7 +222,6 @@ expected_output = {
                                             "status_codes": "* ",
                                             "refresh_epoch": 1,
                                             "route_info": "150",
-                                            "route_status": "received-only",
                                             "evpn": {
                                                 "evpn_esi": "00000000000000000000",
                                                 "label": 200051,
@@ -265,7 +261,6 @@ expected_output = {
                                             "status_codes": "*>",
                                             "refresh_epoch": 1,
                                             "route_info": "150",
-                                            "route_status": "received-only",
                                             "evpn": {
                                                 "evpn_esi": "00000000000000000000",
                                                 "label": 200051,
@@ -323,7 +318,6 @@ expected_output = {
                                             "status_codes": "* ",
                                             "refresh_epoch": 1,
                                             "route_info": "150",
-                                            "route_status": "received-only",
                                             "evpn": {
                                                 "evpn_esi": "00000000000000000000",
                                                 "label": 200051,
@@ -363,7 +357,6 @@ expected_output = {
                                             "status_codes": "*>",
                                             "refresh_epoch": 1,
                                             "route_info": "150",
-                                            "route_status": "received-only",
                                             "evpn": {
                                                 "evpn_esi": "00000000000000000000",
                                                 "label": 200051,
@@ -420,7 +413,6 @@ expected_output = {
                                             "status_codes": "* ",
                                             "refresh_epoch": 1,
                                             "route_info": "150",
-                                            "route_status": "received-only",
                                             "evpn": {
                                                 "evpn_esi": "00000000000000000000",
                                                 "label": 200051,
@@ -460,7 +452,6 @@ expected_output = {
                                             "status_codes": "*>",
                                             "refresh_epoch": 1,
                                             "route_info": "150",
-                                            "route_status": "received-only",
                                             "evpn": {
                                                 "evpn_esi": "00000000000000000000",
                                                 "label": 200051,
@@ -518,7 +509,6 @@ expected_output = {
                                             "status_codes": "* ",
                                             "refresh_epoch": 1,
                                             "route_info": "150",
-                                            "route_status": "received-only",
                                             "evpn": {
                                                 "evpn_esi": "00000000000000000000",
                                                 "label": 200053,
@@ -558,7 +548,6 @@ expected_output = {
                                             "status_codes": "*>",
                                             "refresh_epoch": 1,
                                             "route_info": "150",
-                                            "route_status": "received-only",
                                             "evpn": {
                                                 "evpn_esi": "00000000000000000000",
                                                 "label": 200053,

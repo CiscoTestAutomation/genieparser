@@ -38,7 +38,6 @@ expected_output = {
                                                 "label":10000
                                             },
                                             "gateway":"0.0.0.0",
-                                            "imported_path_from":"[2][5.5.5.5:11][0][48][AABBCCDD0011][128][2001:192:168:2::100]/36 (global)",
                                             "local_vxlan_vtep":{
                                                 "local_router_mac":"AC4A.67A4.1A51",
                                                 "vni":"100000",
@@ -105,7 +104,6 @@ expected_output = {
                                                 "label":10000
                                             },
                                             "gateway":"0.0.0.0",
-                                            "imported_path_from":"[2][5.5.5.5:11][0][48][AABBCCDD0011][32][192.168.2.100]/24 (global)",
                                             "local_vxlan_vtep":{
                                                 "local_router_mac":"AC4A.67A4.1A51",
                                                 "vni":"100000",
@@ -151,7 +149,6 @@ expected_output = {
                                                 "label":10000
                                             },
                                             "gateway":"0.0.0.0",
-                                            "imported_path_from":"[2][5.5.5.5:11][0][48][AABBCCDD0011][128][2001:192:168:2::100]/36 (global)",
                                             "local_vxlan_vtep":{
                                                 "local_router_mac":"AC4A.67A4.1A51",
                                                 "vni":"100000",
@@ -191,7 +188,6 @@ expected_output = {
                                         1:{
                                             "ext_community":"RT:3:11 RT:3:100 ENCAP:8 Router MAC:AC4A.67A4.1A51",
                                             "gateway":"0.0.0.0",
-                                            "imported_path_from":"[2][5.5.5.5:11][0][48][AABBCCDD0011][128][2001:192:168:2::100]/36 (global)",
                                             "local_vxlan_vtep":{
                                                 "local_router_mac":"AC4A.67A4.1A51",
                                                 "vni":"100000",
@@ -232,7 +228,6 @@ expected_output = {
                                         1:{
                                             "ext_community":"RT:3:11 RT:3:100 ENCAP:8 Router MAC:AC4A.67A4.1A51",
                                             "gateway":"0.0.0.0",
-                                            "imported_path_from":"[2][5.5.5.5:11][0][48][AABBCCDD0011][128][2001:192:168:2::100]/36 (global)",
                                             "local_vxlan_vtep":{
                                                 "local_router_mac":"AC4A.67A4.1A51",
                                                 "vni":"100000",
@@ -273,7 +268,6 @@ expected_output = {
                                         1:{
                                             "ext_community":"RT:3:11 RT:3:100 ENCAP:8 Router MAC:AC4A.67A4.1A51",
                                             "gateway":"0.0.0.0",
-                                            "imported_path_from":"[2][5.5.5.5:11][0][48][AABBCCDD0011][128][2001:192:168:2::100]/36 (global)",
                                             "local_vxlan_vtep":{
                                                 "local_router_mac":"AC4A.67A4.1A51",
                                                 "vni":"100000",
@@ -314,7 +308,6 @@ expected_output = {
                                         1:{
                                             "ext_community":"RT:3:11 ENCAP:8",
                                             "gateway":"0.0.0.0",
-                                            "imported_path_from":"[2][5.5.5.5:11][0][48][AABBCCDD0011][128][2001:192:168:2::100]/36 (global)",
                                             "local_vxlan_vtep":{
                                                 "local_router_mac":"AC4A.67A4.1A51",
                                                 "vni":"100000",

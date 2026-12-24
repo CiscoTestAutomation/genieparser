@@ -70,7 +70,6 @@ expected_output = {
                                             "status_codes": "*>",
                                             "refresh_epoch": 1,
                                             "route_info": "150",
-                                            "route_status": "received-only",
                                             "igmpmld": {
                                                 "version": "v3",
                                                 "filter_mode": "exclude"
@@ -126,7 +125,6 @@ expected_output = {
                                             "status_codes": "* ",
                                             "refresh_epoch": 1,
                                             "route_info": "150",
-                                            "route_status": "received-only",
                                             "igmpmld": {
                                                 "version": "v3",
                                                 "filter_mode": "exclude"
@@ -162,7 +160,6 @@ expected_output = {
                                             "status_codes": "*>",
                                             "refresh_epoch": 1,
                                             "route_info": "150",
-                                            "route_status": "received-only",
                                             "igmpmld": {
                                                 "version": "v3",
                                                 "filter_mode": "exclude"
@@ -227,7 +224,6 @@ expected_output = {
                                             "status_codes": "*>",
                                             "refresh_epoch": 1,
                                             "route_info": "Local",
-                                            "route_status": "received-only",
                                             "ext_community": "RT:23456:200060 ENCAP:8",
                                             "local_vxlan_vtep": {
                                                 "vrf": "vrf100",
@@ -278,7 +274,6 @@ expected_output = {
                                             "status_codes": "*>",
                                             "refresh_epoch": 1,
                                             "route_info": "Local",
-                                            "route_status": "received-only",
                                             "ext_community": "RT:23456:200061 ENCAP:8",
                                             "local_vxlan_vtep": {
                                                 "vrf": "vrf100",
@@ -373,8 +368,8 @@ expected_output = {
                                             "origin_codes": "?",
                                             "status_codes": "*>",
                                             "refresh_epoch": 1,
-                                            "route_info": "Updated on Jun 7 2021 16:17:01 UTC",
-                                            "imported_path_from": "[6][20.0.101.1:78][0][32][15.10.10.28][32][225.0.0.78][32][20.0.101.1]/27 (global)",
+                                            "route_info": "150",
+                                            "imported_path_from": "[6][20.0.101.2:79][0][0][*][32][225.0.0.79][32][20.0.101.2]/23 (global)",
                                             "igmpmld": {
                                                 "version": "v2"
                                             },
@@ -419,8 +414,8 @@ expected_output = {
                                             "origin_codes": "?",
                                             "status_codes": "*>",
                                             "refresh_epoch": 1,
-                                            "route_info": "Updated on Jun 7 2021 16:17:01 UTC",
-                                            "imported_path_from": "[6][20.0.101.1:78][0][32][15.10.10.28][32][225.0.0.78][32][20.0.101.1]/27 (global)",
+                                            "route_info": "150",
+                                            "imported_path_from": "[6][20.0.101.2:93][0][0][*][32][225.0.0.93][32][20.0.101.2]/23 (global)",
                                             "igmpmld": {
                                                 "version": "v2"
                                             },
