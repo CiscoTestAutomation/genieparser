@@ -1,0 +1,4 @@
+{
+    "address_family": "ipv4",
+    "bgp_prefix": "unicast 198.51.100.0/24"
+}
