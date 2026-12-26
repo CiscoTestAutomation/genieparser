@@ -4416,25 +4416,25 @@ class ShowBgpNeighborsAdvertisedRoutesSuperParser(ShowBgpNeighborsAdvertisedRout
 
         if not vrf:
             vrf = 'default'
-        # Get VRF name by executing 'show bgp all neighbors | i BGP neighbor'
-        out_vrf = self.device.execute('show bgp all neighbors | i BGP neighbor')
-        bgp_neighbor_re = re.compile(r'^BGP +neighbor +is +(?P<bgp_neighbor>[0-9A-Z\:\.]+)'
-                            r'(, +vrf +(?P<vrf>\S+))?, +remote AS '
-                            r'+(?P<remote_as_id>[0-9]+), '
-                            r'+(?P<internal_external_link>[a-z\s]+)$')
-        for line in out_vrf.splitlines():
-            line = line.strip()
-            # BGP neighbor is 10.16.2.2,  remote AS 100, internal link
-            # BGP neighbor is 10.225.10.253,  vrf CE1test,  remote AS 60000, external link
-            # BGP neighbor is 192.168.0.254,  vrf L3VPN_1001,  remote AS 60001, external link
-            m = bgp_neighbor_re.match(line)
-            if m:
-                if m.groupdict()['bgp_neighbor'] == neighbor:
-                    if m.groupdict()['vrf']:
-                        vrf = m.groupdict()['vrf']
-                        break
-                else:
-                    continue
+            # Get VRF name by executing 'show bgp all neighbors | i BGP neighbor'
+            out_vrf = self.device.execute('show bgp all neighbors | i BGP neighbor')
+            bgp_neighbor_re = re.compile(r'^BGP +neighbor +is +(?P<bgp_neighbor>[0-9A-Z\:\.]+)'
+                                r'(, +vrf +(?P<vrf>\S+))?, +remote AS '
+                                r'+(?P<remote_as_id>[0-9]+), '
+                                r'+(?P<internal_external_link>[a-z\s]+)$')
+            for line in out_vrf.splitlines():
+                line = line.strip()
+                # BGP neighbor is 10.16.2.2,  remote AS 100, internal link
+                # BGP neighbor is 10.225.10.253,  vrf CE1test,  remote AS 60000, external link
+                # BGP neighbor is 192.168.0.254,  vrf L3VPN_1001,  remote AS 60001, external link
+                m = bgp_neighbor_re.match(line)
+                if m:
+                    if m.groupdict()['bgp_neighbor'] == neighbor:
+                        if m.groupdict()['vrf']:
+                            vrf = m.groupdict()['vrf']
+                            break
+                    else:
+                        continue
 
         # Init vars
         route_dict = {}
