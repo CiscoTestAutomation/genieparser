@@ -1624,9 +1624,10 @@ class ShowIpRouteWord(ShowIpRouteWordSchema):
         # 0.0.0.0, from 0.0.0.0, 00:00:00 ago, via GigabitEthernet0/0/0
         # * 10.101.146.10, from 10.101.146.10, 2d07h ago
         # * 10.255.207.129
+        # * 198.51.100.1, via Port-channel1.500
         p5 = re.compile(r'^(?:\* +)?(?P<nexthop>[\w\.]+)(\s*\(\w+\))?(?:, +from +(?P<from>[\w\.]+)?, +'
-                        r'(?P<age>[\w\.\:]+) +ago(?:, +via +(?P<interface>\S+))?(?:, +'
-                        r'(?P<rib_labels>prefer-non-rib-labels))?(:?, +(?P<merge_labels>merge-labels))?)?$')
+                        r'(?P<age>[\w\.\:]+) +ago)?(?:, +via +(?P<interface>\S+))?(?:, +'
+                        r'(?P<rib_labels>prefer-non-rib-labels))?(:?, +(?P<merge_labels>merge-labels))?$')
 
         # * directly connected, via GigabitEthernet1.120
         # directly connected via LISP0

@@ -1,0 +1,5 @@
+Routing entry for 192.0.2.10/32
+  Known via "static", distance 1, metric 0
+  Routing Descriptor Blocks:
+  * 198.51.100.1, via Port-channel1.500
+      Route metric is 0, traffic share count is 1
