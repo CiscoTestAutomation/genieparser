@@ -295,6 +295,20 @@ class ShowRunPolicyMap(ShowRunPolicyMapSchema):
         return config_dict
 
 
+_HELPER_ADDRESS = re.compile(
+    r'^ip +helper-address +(?:(?P<reachable_over>global|vrf +\S+) +)?'
+    r'(?P<ip_address>(?:\d{1,3}\.){3}\d{1,3})$'
+)
+
+
+def _add_helper_address(interface, match):
+    """Use the same one-based helper entries as ShowRunningConfigNve."""
+    helpers = interface.setdefault('helper_address', {})
+    helpers[len(helpers) + 1] = {
+        key: value for key, value in match.groupdict().items() if value
+    }
+
+
 # ==================================================
 # Schema for:
 #   * show running-config interface {interface}
@@ -332,6 +346,12 @@ class ShowRunInterfaceSchema(MetaParser):
                 Optional('dot1x_timeout_held_period'): int,
                 Optional('dot1x_credentials'): str,
                 Optional('dot1x_supplicant_eap_profile'): str,
+                Optional('helper_address'): {
+                    Any(): {
+                        'ip_address': str,
+                        Optional('reachable_over'): str,
+                    }
+                },
                 Optional('ip_arp_inspection_limit_rate'): str,
                 Optional('ip_dhcp_snooping_limit_rate'): str,
                 Optional('access_session_host_mode'): str,
@@ -921,6 +941,7 @@ class ShowRunInterface(ShowRunInterfaceSchema):
         # ipv6 tcp adjust-mss 9156
         p126 = re.compile(r'^ipv6 tcp adjust-mss (?P<ipv6_tcp_adjust_mss>\d+)$')
 
+        intf_dict = None
         for line in output.splitlines():
             line = line.strip()
 
@@ -930,6 +951,12 @@ class ShowRunInterface(ShowRunInterfaceSchema):
                 interface = m.groupdict()['interface']
                 intf_dict = config_dict.setdefault('interfaces', {})\
                                        .setdefault(interface, {})
+                continue
+
+            # ip helper-address [global | vrf NAME] ADDRESS
+            m = _HELPER_ADDRESS.match(line)
+            if m and intf_dict is not None:
+                _add_helper_address(intf_dict, m)
                 continue
 
             # description ISE Controlled Port
@@ -2347,6 +2374,12 @@ class ShowRunAllSectionInterfaceSchema(MetaParser):
                 Optional('shutdown'): bool,
                 Optional('medium_p2p'): bool,
                 Optional('ip_access_group'):str,
+                Optional('helper_address'): {
+                    Any(): {
+                        'ip_address': str,
+                        Optional('reachable_over'): str,
+                    }
+                },
                 Optional('ip_arp_inspection_limit_rate'): str,
                 Optional('load_interval'): int,
                 Optional('negotiation_auto'): bool,
@@ -2538,6 +2571,7 @@ class ShowRunAllSectionInterface(ShowRunAllSectionInterfaceSchema):
         # ip mtu 1468
         p46 = re.compile(r'^\s*ip mtu (?P<mtu>\d+)')
 
+        intf_dict = None
         for line in output.splitlines():
             line = line.strip()
 
@@ -2546,6 +2580,12 @@ class ShowRunAllSectionInterface(ShowRunAllSectionInterfaceSchema):
             if m:
                 interface = m.groupdict()['interface']
                 intf_dict = config_dict.setdefault('interfaces', {}).setdefault(interface, {})
+                continue
+
+            # ip helper-address [global | vrf NAME] ADDRESS
+            m = _HELPER_ADDRESS.match(line)
+            if m and intf_dict is not None:
+                _add_helper_address(intf_dict, m)
                 continue
 
             # mvrp timer leave-all 1000
